@@ -14,7 +14,7 @@ What was left out, in general terms: other authors' papers, tables and web pages
 | File | Bytes | SHA-256 (first 12) |
 |---|---:|---|
 | `.gitattributes` | 122 | `159da77f0eb0` |
-| `Citation_check_table.pdf` | 17129 | `65c9a6d0547c` |
+| `Citation_check_table.pdf` | 16855 | `178a2fcc3dbf` |
 | `LICENSE` | 1070 | `0ad420d5f9c9` |
 | `LICENSE-CC-BY-4.0.md` | 1622 | `97f6010993f4` |
 | `MANIFEST.md` | (this file) | |
