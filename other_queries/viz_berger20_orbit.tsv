@@ -1,0 +1,62 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-05T21:17:58 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-05T21:17:58	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2fAJ%2f159%2f280%2ftable2&-out.max=100&-out=KIC%2cMass%2cTeff%2clogg%2cRad%2cE_Rad%2ce_Rad%2cLum%2cAvmag%2cGOF&KIC=3230491%2c3346436%2c4754691%2c5359568%2c5536555%2c5652983%2c5951458%2c6145201%2c7947784%2c8168680%2c8426957%2c8648356%2c9306307%2c9388752%2c9822143%2c10602068%2c10683701%2c10724544%2c10850327	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+
+#RESOURCE=yCat_51590280
+#Name: J/AJ/159/280
+#Title: Gaia-Kepler stellar properties catalog.I. KIC stars (Berger+, 2020)
+#INFO	ivoid=ivo://cds.vizier/j/aj/159/280	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/aj/159/280	    IVOID of underlying data collection
+#INFO	creator=Berger T.A.	    First author or institution
+#INFO	cites=bibcode:2020AJ....159..280B	    Article or Data origin sources
+#INFO	journal=AJ	    Journal name
+#INFO	original_date=2020	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AJ/159/280	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.51590280	    Dataset identifier that can be used for citation
+#INFO	publication_date=2021-02-02	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_AJ_159_280_table2:
+#Name: J/AJ/159/280/table2
+#Title: Gaia-Kepler Stellar output parameters
+#Column	KIC	(I8)	Kepler Input Catalog identifier	[ucd=meta.id;meta.main]
+#Column	Mass	(F6.3)	[0.1/4.99] Isochrone derived stellar mass	[ucd=phys.mass]
+#Column	Teff	(F7.1)	[2475/19044] Isochrone derived effective temperature	[ucd=phys.temperature.effective]
+#Column	logg	(F6.3)	[-0.85/5.24] Isochrone derived surface gravity	[ucd=phys.gravity]
+#Column	Rad	(F7.3)	[0.13/588] Isochrone derived stellar radius	[ucd=phys.size.radius]
+#Column	E_Rad	(F7.3)	[0.001/177] Upper error on Rad	[ucd=stat.error;stat.max]
+#Column	e_Rad	(F8.3)	[-112/-0.001] Lower error on Rad	[ucd=stat.error]
+#Column	Lum	(F6.3)	[-2.87/4.1] Isochrone derived luminosity	[ucd=phys.luminosity]
+#Column	Avmag	(F6.3)	[0/3.26] Isochrone derived V-band extinction	[ucd=phys.absorption]
+#Column	GOF	(F7.4)	[0/1] Combined likelihood goodness-of-fit	[ucd=stat.likelihood]
+KIC	Mass	Teff	logg	Rad	E_Rad	e_Rad	Lum	Avmag	GOF
+ 	Msun	K	[cm/s2]	Rsun	Rsun	Rsun	[Lsun]	mag	
+--------	------	-------	------	-------	-------	--------	------	------	-------
+ 3230491	 0.873	 5628.7	 4.557	  0.813	  0.019	  -0.018	-0.221	 0.372	 1.0000
+ 3346436	 1.481	 6325.6	 3.899	  2.248	  0.072	  -0.070	 0.866	 0.299	 1.0000
+ 5359568	 1.421	 4856.4	 3.034	  5.975	  0.210	  -0.207	 1.254	 0.372	 1.0000
+ 5536555	 1.062	 6034.0	 4.406	  1.066	  0.026	  -0.025	 0.134	 0.341	 1.0000
+ 5652983	 1.566	 5417.1	 3.605	  3.255	  0.091	  -0.105	 0.913	 0.526	 1.0000
+ 5951458	 1.256	 6137.9	 4.030	  1.782	  0.044	  -0.044	 0.611	 0.193	 1.0000
+ 6145201	 1.443	 6742.5	 4.091	  1.783	  0.060	  -0.056	 0.777	 0.371	 1.0000
+ 7947784	 0.961	 5566.1	 4.134	  1.378	  0.080	  -0.075	 0.219	 0.155	 1.0000
+ 8168680	 1.093	 6402.4	 4.194	  1.379	  0.033	  -0.029	 0.462	 0.155	 1.0000
+ 8426957	 1.410	 6089.8	 3.971	  2.020	  0.053	  -0.051	 0.706	 0.341	 1.0000
+ 8648356	 1.788	 8564.4	 4.198	  1.755	  0.048	  -0.048	 1.179	 0.619	 1.0000
+ 9306307	 1.151	 6155.9	 4.283	  1.277	  0.034	  -0.034	 0.327	 0.681	 1.0000
+ 9388752	 1.371	 6093.5	 3.679	  2.790	  0.065	  -0.070	 0.985	 0.155	 1.0000
+ 9822143	 0.888	 5480.4	 3.750	  2.071	  0.054	  -0.053	 0.546	 0.124	 1.0000
+10602068	 0.894	 5497.4	 4.516	  0.863	  0.023	  -0.022	-0.211	 0.217	 1.0000
+10683701	 0.872	 5825.7	 3.968	  1.598	  0.041	  -0.040	 0.426	 0.186	 1.0000
+10724544	 1.100	 5589.0	 3.915	  1.900	  0.091	  -0.088	 0.504	 0.217	 1.0000
+10850327	 1.072	 5994.2	 4.143	  1.453	  0.040	  -0.040	 0.393	 0.003	 1.0000
+

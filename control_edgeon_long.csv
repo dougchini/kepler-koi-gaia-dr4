@@ -1,0 +1,19 @@
+period,eccentricity,significance,n,n_within_3deg,pct_within_3deg,pct_1sigma,isotropic_pct,ratio_to_isotropic,median_inclination_error_deg,median_period_d
+above 1300 d,below 0.5,below 20,12321,571,4.63,0.19,5.23,0.89,5.82,1892
+above 1300 d,below 0.5,20 or more,3951,210,5.32,0.36,5.23,1.02,1.82,1570
+above 1300 d,below 0.5,all,16272,781,4.8,0.17,5.23,0.92,4.67,1778
+above 1300 d,0.5 or more,below 20,8332,437,5.24,0.24,5.23,1.0,6.29,2027
+above 1300 d,0.5 or more,20 or more,1180,60,5.08,0.64,5.23,0.97,1.54,1720
+above 1300 d,0.5 or more,all,9512,497,5.22,0.23,5.23,1.0,5.56,1962
+above 1300 d,all,below 20,20653,1008,4.88,0.15,5.23,0.93,6.0,1938
+above 1300 d,all,20 or more,5131,270,5.26,0.31,5.23,1.01,1.74,1596
+above 1300 d,all,all,25784,1278,4.96,0.14,5.23,0.95,4.99,1838
+1300 d or less,below 0.5,below 20,18532,892,4.81,0.16,5.23,0.92,6.96,662
+1300 d or less,below 0.5,20 or more,9867,505,5.12,0.22,5.23,0.98,2.1,793
+1300 d or less,below 0.5,all,28399,1397,4.92,0.13,5.23,0.94,5.16,709
+1300 d or less,0.5 or more,below 20,6661,389,5.84,0.29,5.23,1.12,6.62,691
+1300 d or less,0.5 or more,20 or more,1647,94,5.71,0.57,5.23,1.09,1.85,761
+1300 d or less,0.5 or more,all,8308,483,5.81,0.26,5.23,1.11,5.58,701
+1300 d or less,all,below 20,25193,1281,5.08,0.14,5.23,0.97,6.87,670
+1300 d or less,all,20 or more,11514,599,5.2,0.21,5.23,0.99,2.06,790
+1300 d or less,all,all,36707,1880,5.12,0.12,5.23,0.98,5.26,707

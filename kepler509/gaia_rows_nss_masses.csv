@@ -1,0 +1,2 @@
+solution_id,source_id,m1,m1_lower,m1_upper,m2,m2_lower,m2_upper,fluxratio,fluxratio_lower,fluxratio_upper,combination_method,m1_ref,flag,exoplanet_candidate_hrd_proba,lowmass_candidate_hrd_proba,correlations
+4329405996008407073,2129495057954829952,1.0911716,1.0740083,1.1149774,,0.013840573,,,,,SB1_M1,FLAME_GSPPHOT,,,,

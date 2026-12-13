@@ -1,0 +1,9 @@
+order,n,pearson_r,median_abs_diff,same_sign_fraction,not_positive_definite
+"data model (gamma, P, K1, ...)",37592,-0.008,0.453,0.501,
+"period first (P, gamma, K1, ...)",37592,0.001,0.472,0.5,
+"data model (gamma, P, K1, ...): corr(gamma, K1) against -e cos(omega)",40000,-0.1,,0.472,
+"data model (gamma, P, K1, ...): corr(gamma, e) against -cos(omega)",40000,0.17,,0.55,
+"period first (P, gamma, K1, ...): corr(gamma, K1) against -e cos(omega)",40000,0.007,,0.502,
+"period first (P, gamma, K1, ...): corr(gamma, e) against -cos(omega)",40000,0.004,,0.501,
+layout: column-major (as documented),40000,,,,0.0
+layout: row-major,40000,,,,37100.0

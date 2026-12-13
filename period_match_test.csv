@@ -1,0 +1,4 @@
+table,kois_tested,koi_gaia_pairs,within_1pct_of_1,within_1pct_of_1/2,within_1pct_of_2,near1_with_errors,near1_z_median,near1_z_p90
+orbit,548,566,75,1,1,74,0.578,1.72
+velocity_orbit,142,142,32,0,0,32,1.06,1.89
+eclipsing_binary,420,420,229,83,14,227,0.649,3.72

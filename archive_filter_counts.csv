@@ -1,0 +1,30 @@
+table,gaia_table,split,group,kepler_stars
+orbit,gaiadr4.nss_two_body_orbit,all,all,781
+velocity_orbit,gaiadr4.rvs_two_body_orbit,all,all,138
+eclipsing_binary,gaiadr4.vari_eclipsing_binary,all,all,415
+any,union of the three,all,all,997
+orbit,gaiadr4.nss_two_body_orbit,disposition,CONFIRMED,15
+velocity_orbit,gaiadr4.rvs_two_body_orbit,disposition,CONFIRMED,0
+eclipsing_binary,gaiadr4.vari_eclipsing_binary,disposition,CONFIRMED,0
+any,union of the three,disposition,CONFIRMED,15
+orbit,gaiadr4.nss_two_body_orbit,disposition,CANDIDATE,91
+velocity_orbit,gaiadr4.rvs_two_body_orbit,disposition,CANDIDATE,20
+eclipsing_binary,gaiadr4.vari_eclipsing_binary,disposition,CANDIDATE,1
+any,union of the three,disposition,CANDIDATE,92
+orbit,gaiadr4.nss_two_body_orbit,disposition,FALSE POSITIVE,675
+velocity_orbit,gaiadr4.rvs_two_body_orbit,disposition,FALSE POSITIVE,118
+eclipsing_binary,gaiadr4.vari_eclipsing_binary,disposition,FALSE POSITIVE,414
+any,union of the three,disposition,FALSE POSITIVE,890
+orbit,gaiadr4.nss_two_body_orbit,solution_type,Orbital,399
+orbit,gaiadr4.nss_two_body_orbit,solution_type,SB1,163
+orbit,gaiadr4.nss_two_body_orbit,solution_type,EclipsingBinary,139
+orbit,gaiadr4.nss_two_body_orbit,solution_type,OrbitalPoorlyConstrained,65
+orbit,gaiadr4.nss_two_body_orbit,solution_type,AstroSpectroSB1,46
+orbit,gaiadr4.nss_two_body_orbit,solution_type,OrbitalAlternative,30
+orbit,gaiadr4.nss_two_body_orbit,solution_type,EclipsingSpectroSB1,18
+orbit,gaiadr4.nss_two_body_orbit,solution_type,SB2,6
+orbit,gaiadr4.nss_two_body_orbit,solution_type,EclipsingSpectroSB2,2
+uploaded,"cumulative KOI table, distinct kepid",all,all,8214
+uploaded,"cumulative KOI table, distinct kepid",disposition,CONFIRMED,1975
+uploaded,"cumulative KOI table, distinct kepid",disposition,CANDIDATE,1636
+uploaded,"cumulative KOI table, distinct kepid",disposition,FALSE POSITIVE,4603

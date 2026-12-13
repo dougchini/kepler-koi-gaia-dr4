@@ -1,0 +1,58 @@
+kic,catalogue,n_visits,first_jd,last_jd,span_d,max_sep_arcsec,rv_mean_kms,rv_std_kms,rv_err_median_kms
+3230491,APOGEE DR17 (III/286/allvis),20,4856932.71,4858295.89,1363.2,0.02,28.34,4.71,0.11
+3230491,"LAMOST DR11 low resolution (V/162 dr11sl, dr11ml, dr11al)",0,,,,,,,
+3230491,LAMOST DR11 medium resolution (V/162 dr11sm),0,,,,,,,
+3346436,APOGEE DR17 (III/286/allvis),0,,,,,,,
+3346436,"LAMOST DR11 low resolution (V/162 dr11sl, dr11ml, dr11al)",1,2456093.5,2456093.5,0.0,0.02,-16.52,,16.43
+3346436,LAMOST DR11 medium resolution (V/162 dr11sm),0,,,,,,,
+4754691,APOGEE DR17 (III/286/allvis),0,,,,,,,
+4754691,"LAMOST DR11 low resolution (V/162 dr11sl, dr11ml, dr11al)",1,2456093.5,2456093.5,0.0,0.03,-32.16,,6.95
+4754691,LAMOST DR11 medium resolution (V/162 dr11sm),0,,,,,,,
+5359568,APOGEE DR17 (III/286/allvis),2,4856456.95,4856457.96,1.0,0.01,-7.55,0.05,0.04
+5359568,"LAMOST DR11 low resolution (V/162 dr11sl, dr11ml, dr11al)",1,2457306.5,2457306.5,0.0,0.02,-16.05,,5.1
+5359568,LAMOST DR11 medium resolution (V/162 dr11sm),0,,,,,,,
+5536555,APOGEE DR17 (III/286/allvis),0,,,,,,,
+5536555,"LAMOST DR11 low resolution (V/162 dr11sl, dr11ml, dr11al)",0,,,,,,,
+5536555,LAMOST DR11 medium resolution (V/162 dr11sm),0,,,,,,,
+5652983,APOGEE DR17 (III/286/allvis),1,4856464.94,4856464.94,0.0,0.01,-46.1,,0.03
+5652983,"LAMOST DR11 low resolution (V/162 dr11sl, dr11ml, dr11al)",0,,,,,,,
+5652983,LAMOST DR11 medium resolution (V/162 dr11sm),0,,,,,,,
+5951458,APOGEE DR17 (III/286/allvis),0,,,,,,,
+5951458,"LAMOST DR11 low resolution (V/162 dr11sl, dr11ml, dr11al)",1,2456561.5,2456561.5,0.0,0.01,-25.28,,3.54
+5951458,LAMOST DR11 medium resolution (V/162 dr11sm),5,2458262.5,2458269.5,7.0,0.41,-20.83,0.56,
+6145201,APOGEE DR17 (III/286/allvis),0,,,,,,,
+6145201,"LAMOST DR11 low resolution (V/162 dr11sl, dr11ml, dr11al)",0,,,,,,,
+6145201,LAMOST DR11 medium resolution (V/162 dr11sm),0,,,,,,,
+7947784,APOGEE DR17 (III/286/allvis),0,,,,,,,
+7947784,"LAMOST DR11 low resolution (V/162 dr11sl, dr11ml, dr11al)",0,,,,,,,
+7947784,LAMOST DR11 medium resolution (V/162 dr11sm),0,,,,,,,
+8168680,APOGEE DR17 (III/286/allvis),0,,,,,,,
+8168680,"LAMOST DR11 low resolution (V/162 dr11sl, dr11ml, dr11al)",1,2457306.5,2457306.5,0.0,0.03,16.12,,3.51
+8168680,LAMOST DR11 medium resolution (V/162 dr11sm),0,,,,,,,
+8426957,APOGEE DR17 (III/286/allvis),0,,,,,,,
+8426957,"LAMOST DR11 low resolution (V/162 dr11sl, dr11ml, dr11al)",2,2456561.5,2457919.5,1358.0,0.03,-52.13,5.43,5.17
+8426957,LAMOST DR11 medium resolution (V/162 dr11sm),0,,,,,,,
+8648356,APOGEE DR17 (III/286/allvis),0,,,,,,,
+8648356,"LAMOST DR11 low resolution (V/162 dr11sl, dr11ml, dr11al)",1,2456560.5,2456560.5,0.0,0.1,-6.15,,2.05
+8648356,LAMOST DR11 medium resolution (V/162 dr11sm),0,,,,,,,
+9306307,APOGEE DR17 (III/286/allvis),0,,,,,,,
+9306307,"LAMOST DR11 low resolution (V/162 dr11sl, dr11ml, dr11al)",0,,,,,,,
+9306307,LAMOST DR11 medium resolution (V/162 dr11sm),0,,,,,,,
+9388752,APOGEE DR17 (III/286/allvis),1,4856938.63,4856938.63,0.0,0.01,-12.62,,0.05
+9388752,"LAMOST DR11 low resolution (V/162 dr11sl, dr11ml, dr11al)",2,2456779.5,2457301.5,522.0,0.03,-20.02,3.48,4.14
+9388752,LAMOST DR11 medium resolution (V/162 dr11sm),0,,,,,,,
+9822143,APOGEE DR17 (III/286/allvis),0,,,,,,,
+9822143,"LAMOST DR11 low resolution (V/162 dr11sl, dr11ml, dr11al)",3,2456797.5,2457172.5,375.0,0.59,-102.45,10.38,6.4
+9822143,LAMOST DR11 medium resolution (V/162 dr11sm),0,,,,,,,
+10602068,APOGEE DR17 (III/286/allvis),0,,,,,,,
+10602068,"LAMOST DR11 low resolution (V/162 dr11sl, dr11ml, dr11al)",1,2458049.5,2458049.5,0.0,0.0,-66.19,,4.97
+10602068,LAMOST DR11 medium resolution (V/162 dr11sm),0,,,,,,,
+10683701,APOGEE DR17 (III/286/allvis),0,,,,,,,
+10683701,"LAMOST DR11 low resolution (V/162 dr11sl, dr11ml, dr11al)",2,2456549.5,2457296.5,747.0,0.64,-85.32,0.83,3.95
+10683701,LAMOST DR11 medium resolution (V/162 dr11sm),0,,,,,,,
+10724544,APOGEE DR17 (III/286/allvis),0,,,,,,,
+10724544,"LAMOST DR11 low resolution (V/162 dr11sl, dr11ml, dr11al)",0,,,,,,,
+10724544,LAMOST DR11 medium resolution (V/162 dr11sm),0,,,,,,,
+10850327,APOGEE DR17 (III/286/allvis),0,,,,,,,
+10850327,"LAMOST DR11 low resolution (V/162 dr11sl, dr11ml, dr11al)",5,2456918.5,2460077.5,3159.0,0.66,12.8,3.55,3.74
+10850327,LAMOST DR11 medium resolution (V/162 dr11sm),0,,,,,,,

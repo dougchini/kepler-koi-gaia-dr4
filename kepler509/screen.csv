@@ -1,0 +1,2 @@
+koi,kic,kepler_name,cumulative_disposition,koi_period_d,koi_period_err_d,koi_duration_h,koi_depth_ppm,dr25,dr25_score,dr25_flags,dr25_comment,dr25sup,dr25sup_flags,dr25sup_comment,other_kois,l23_status,l23_period_d,keb,keb_period_d,keb_morph,arxiv_total
+K00276.01,11133306,Kepler-509,CONFIRMED,41.74598855,4.572e-05,4.6125,421.8,CONFIRMED,0.999,nt0 ss0 co0 ec0,NO_COMMENT,CONFIRMED,nt0 ss0 co0 ec0,,,PPPP,41.74604555,not listed,,,0

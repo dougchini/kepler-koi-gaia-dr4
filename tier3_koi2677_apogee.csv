@@ -1,0 +1,26 @@
+item,value,sigma,a_over_r1,kmin,n_data,n_par,chi2
+APOGEE orbit,P 237.717 d; e 0.4557; omega 329.50 deg; K1 10.580 km/s; m2_min 0.383 Msun; speed at dips 1.3832 x circular (16-84%: 1.3754-1.3914); a/R1 circular 112.32; a/R1 at APOGEE speed 155.41 (16-84%: 154.53-156.33); KMIN 0.2319; r_front/r_dips 1.6016 (16-84%: 1.5870-1.6172); speed ratio dips/front 1.6016,,,,,,
+fit at Gaia (check) speed: free trapezoid,depth 1600 ppm; T14 10.26 h; f 0.335,white,175.1,0.2128,761.0,9.0,936.8
+fit at Gaia (check) speed: front companion,k 0.9000; b 1.8565,white,175.1,0.2128,761.0,8.0,5046.8
+fit at Gaia (check) speed: behind,k 0.2509; b 0.7307; hidden depth fp 1613 ppm,white,175.1,0.2128,761.0,9.0,930.6
+fit at Gaia (check) speed: small body,k 0.0371; b 0.6390,white,175.1,0.2128,761.0,8.0,1145.8
+fit at Gaia (check) speed: free trapezoid,depth 1602 ppm; T14 10.29 h; f 0.336,beta,175.1,0.2128,761.0,9.0,873.6
+fit at Gaia (check) speed: front companion,k 0.9000; b 1.8565,beta,175.1,0.2128,761.0,8.0,4683.9
+fit at Gaia (check) speed: behind,k 0.2518; b 0.7296; hidden depth fp 1615 ppm,beta,175.1,0.2128,761.0,9.0,869.6
+fit at Gaia (check) speed: small body,k 0.0371; b 0.6374,beta,175.1,0.2128,761.0,8.0,1074.2
+fit at APOGEE speed: front companion,k 0.9000; b 1.8558,white,155.41,0.2319,761.0,8.0,4574.4
+fit at APOGEE speed: behind,k 0.2319; b 0.8170; hidden depth fp 1791 ppm,white,155.41,0.2319,761.0,9.0,940.6
+fit at APOGEE speed: small body,k 0.0391; b 0.7538,white,155.41,0.2319,761.0,8.0,1134.2
+"fit at APOGEE speed: behind, speed free",k 0.3240; b 0.6370; hidden depth fp 1613 ppm; a/R1 197.5 (1.271 x APOGEE speed),white,155.41,0.2319,761.0,10.0,929.8
+fit at APOGEE speed: front companion,k 0.9000; b 1.8558,beta,155.41,0.2319,761.0,8.0,4248.9
+fit at APOGEE speed: behind,k 0.2319; b 0.8155; hidden depth fp 1787 ppm,beta,155.41,0.2319,761.0,9.0,879.0
+fit at APOGEE speed: small body,k 0.0391; b 0.7532,beta,155.41,0.2319,761.0,8.0,1064.8
+"fit at APOGEE speed: behind, speed free",k 0.3400; b 0.6149; hidden depth fp 1615 ppm; a/R1 201.7 (1.298 x APOGEE speed),beta,155.41,0.2319,761.0,10.0,868.5
+"fit at APOGEE, Gaia KMIN speed: front companion",k 0.9000; b 1.8558,white,155.41,0.2128,761.0,8.0,4574.4
+"fit at APOGEE, Gaia KMIN speed: behind",k 0.2128; b 0.8019; hidden depth fp 1673 ppm,white,155.41,0.2128,761.0,9.0,935.5
+"fit at APOGEE, Gaia KMIN speed: small body",k 0.0391; b 0.7538,white,155.41,0.2128,761.0,8.0,1134.2
+"fit at APOGEE, Gaia KMIN speed: front companion",k 0.9000; b 1.8558,beta,155.41,0.2128,761.0,8.0,4248.9
+"fit at APOGEE, Gaia KMIN speed: behind",k 0.2128; b 0.8005; hidden depth fp 1670 ppm,beta,155.41,0.2128,761.0,9.0,874.3
+"fit at APOGEE, Gaia KMIN speed: small body",k 0.0391; b 0.7532,beta,155.41,0.2128,761.0,8.0,1064.8
+"behind at APOGEE speed, emcee (white)",k 0.2379 -0.0046 +0.0123; b 0.8241 -0.0110 +0.0145; fp 1842 -61 +112 ppm; k 95% range 0.2320-0.2749; b 95% range 0.8043-0.8680; fully hidden (b + k <= 1) 0.000,white,155.41,0.2319,,,
+"other conjunction (companion in front), from the behind fit at APOGEE speed",best fit: b_front 1.309 against 1 + k = 1.232 -> no graze; posterior with orbit draws: b_front 1.320 -0.021 +0.027; (b_front - 1 - k) 0.081 -0.019 +0.021; P(graze) 0.0000 (0 of 6240 draws); no draw grazes,white,,,,,

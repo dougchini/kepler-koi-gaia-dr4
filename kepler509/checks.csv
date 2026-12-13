@@ -1,0 +1,8 @@
+koi,test,value,unit,phase_deg,control_median_ppm,control_99pct_ppm,note
+K00276.01,K1 / error,6.53,,,,,K1 2.94 +- 0.45 km/s; P 2.43847 +- 0.00015 d; e 0.54 +- 0.13; significance 6.53; gof -2.25; bootstrap_probability 0.7941176; conf_spectro_period 0.9746157; f_statistics 0.9999948; rv_n_good_obs_primary 34; flags 0; m2 >= 0.0138 Msun (M1 1.09)
+K00276.01,expected Doppler beaming at f_Gaia from K1,39.4,ppm,,,,"B = 4.02 (black body, Teff 6081); independent of inclination; 1-sigma range of K1: 33-45 ppm"
+K00276.01,"expected beaming on the eccentric orbit: at f_Gaia, at 2 f_Gaia",27.8; 14.0,ppm,,,,"Fourier terms of the RV curve with e 0.54, omega 326.7: 0.704 and 0.354 of K1; with K1 - 1 sigma: 23.5 ppm at f_Gaia"
+K00276.01,"injection check: the expected beaming added before flattening, recovered",37.4,ppm,,,,
+K00276.01,"Kepler: semi-amplitudes at f_Gaia, 2 f_Gaia (2.438, 1.219 d)",1.0; 0.7,ppm,,0.5,2.7,
+K00276.01,Kepler: strongest periodogram peaks (period d),8.3486; 4.1754; 13.9043; 11.7869; 2.0879,,,,,running median +-5 d removes longer rotation periods
+K00276.01,Kepler: deepest 2-h box at the SB1 period (b transits masked),3.9 ppm at 2.7 sigma,,,,,"over 0.005-d steps of epoch; a 1 RJup body on a 1.1 Rsun star gives about 8,000 ppm"

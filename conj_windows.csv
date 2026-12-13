@@ -1,0 +1,29 @@
+kic,prediction,conjunction,role,cycle,predicted_bkjd,sigma_d,window_bkjd,inside_kepler_span,kepler_coverage,data_at_prediction,dip
+10850327,Gaia alone,B,companion in front,-7,331.2,22.8,285.5 to 376.8,True,0.89,True,no dip at 6 sigma or more (429 ppm for a 0.4-day dip; 3-sigma noise level 215 ppm)
+10850327,Gaia alone,A,companion behind,-6,456.0,18.1,419.9 to 492.2,True,0.65,True,"dip at 470.34: 646 ppm, 7.4 h wide, 8.8 sigma"
+10850327,Gaia alone,B,companion in front,-6,772.4,22.0,728.3 to 816.5,True,0.09,False,no dip at 6 sigma or more (429 ppm for a 0.4-day dip; 3-sigma noise level 215 ppm)
+10850327,Gaia alone,A,companion behind,-5,897.2,17.1,863.1 to 931.3,True,0.95,True,"dip at 910.53: 795 ppm, 7.8 h wide, 9.4 sigma"
+10850327,Gaia alone,B,companion in front,-5,1213.6,21.3,1171.0 to 1256.3,True,0.83,True,no dip at 6 sigma or more (429 ppm for a 0.4-day dip; 3-sigma noise level 215 ppm)
+10850327,Gaia alone,A,companion behind,-4,1338.4,16.3,1305.9 to 1370.9,True,0.97,True,"dip at 1350.69: 1066 ppm, 9.8 h wide, 9.0 sigma"
+10850327,from the event,B,companion in front,-1,345.4,16.0,313.5 to 377.3,True,0.85,True,no dip at 6 sigma or more (429 ppm for a 0.4-day dip; 3-sigma noise level 215 ppm)
+10850327,from the event,A,companion behind,0,470.3,0.0,469.3 to 471.3,True,0.99,True,"dip at 470.34: 646 ppm, 7.4 h wide, 8.8 sigma"
+10850327,from the event,B,companion in front,0,785.5,16.0,753.6 to 817.5,True,0.14,False,no dip at 6 sigma or more (429 ppm for a 0.4-day dip; 3-sigma noise level 215 ppm)
+10850327,from the event,A,companion behind,1,910.5,0.0,909.5 to 911.5,True,0.99,True,"dip at 910.53: 795 ppm, 7.8 h wide, 9.4 sigma"
+10850327,from the event,B,companion in front,1,1225.7,16.0,1193.8 to 1257.6,True,0.95,True,no dip at 6 sigma or more (429 ppm for a 0.4-day dip; 3-sigma noise level 215 ppm)
+10850327,from the event,A,companion behind,2,1350.6,0.0,1349.6 to 1351.6,True,0.99,True,"dip at 1350.69: 1066 ppm, 9.8 h wide, 9.0 sigma"
+8168680,Gaia alone,B,companion behind,-5,442.4,5.9,430.6 to 454.1,True,0.49,True,no dip at 6 sigma or more (177 ppm for a 0.4-day dip; 3-sigma noise level 89 ppm)
+8168680,Gaia alone,A,companion in front,-4,583.1,6.9,569.2 to 596.9,True,0.0,False,no data in the window
+8168680,Gaia alone,B,companion behind,-4,1008.1,5.5,997.2 to 1019.0,True,0.0,False,no data in the window
+8168680,Gaia alone,A,companion in front,-3,1148.8,6.6,1135.6 to 1162.0,True,0.9,True,"dip at 1151.68: 46819 ppm, 11.3 h wide, 1473.2 sigma; dip at 1160.51: 1046 ppm, 1.0 h wide, 8.3 sigma (beside a data gap: likely instrumental)"
+8168680,Gaia alone,B,companion behind,-3,1573.9,5.1,1563.6 to 1584.1,True,0.0,False,no data in the window
+8168680,from the event,B,companion behind,-2,445.2,5.4,434.3 to 456.1,True,0.36,False,no dip at 6 sigma or more (177 ppm for a 0.4-day dip; 3-sigma noise level 89 ppm)
+8168680,from the event,A,companion in front,-1,585.9,0.7,584.5 to 587.3,True,0.0,False,no data in the window
+8168680,from the event,B,companion behind,-1,1010.9,5.4,1000.2 to 1021.6,True,0.0,False,no data in the window
+8168680,from the event,A,companion in front,0,1151.7,0.0,1150.7 to 1152.7,True,1.0,True,"dip at 1151.68: 46819 ppm, 11.3 h wide, 1473.2 sigma"
+8168680,from the event,B,companion behind,0,1576.7,5.4,1565.9 to 1587.5,True,0.0,False,no data in the window
+3346436,Gaia alone,A,not determined,-2,282.1,57.0,168.0 to 396.1,True,0.92,True,"dip at 373.31: 388 ppm, 8.8 h wide, 7.6 sigma; dip at 270.38: 477 ppm, 4.4 h wide, 7.3 sigma; dip at 231.42: 389 ppm, 2.0 h wide, 6.2 sigma (beside a data gap: likely instrumental)"
+3346436,Gaia alone,B,not determined,-2,979.9,29.1,921.6 to 1038.1,True,0.96,True,"dip at 996.33: 154892 ppm, 12.3 h wide, 3236.7 sigma; dip at 970.31: 2109 ppm, 11.3 h wide, 46.9 sigma (beside a data gap: likely instrumental)"
+3346436,Gaia alone,A,not determined,-1,1220.5,53.0,1114.6 to 1326.5,True,0.89,True,no dip at 6 sigma or more (264 ppm for a 0.4-day dip; 3-sigma noise level 132 ppm)
+3346436,from the event,A,not determined,0,299.9,48.0,203.9 to 396.0,True,0.93,True,"dip at 373.31: 388 ppm, 8.8 h wide, 7.6 sigma; dip at 270.38: 477 ppm, 4.4 h wide, 7.3 sigma; dip at 231.42: 389 ppm, 2.0 h wide, 6.2 sigma (beside a data gap: likely instrumental)"
+3346436,from the event,B,not determined,0,996.3,0.0,995.3 to 997.3,True,0.98,True,"dip at 996.33: 154892 ppm, 12.3 h wide, 3236.7 sigma"
+3346436,from the event,A,not determined,1,1238.1,47.1,1143.8 to 1332.3,True,0.89,True,no dip at 6 sigma or more (264 ppm for a 0.4-day dip; 3-sigma noise level 132 ppm)

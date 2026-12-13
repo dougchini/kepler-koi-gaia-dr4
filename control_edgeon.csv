@@ -1,0 +1,21 @@
+solution_type,significance,n,n_within_2deg,pct_within_2deg,pct_2deg_1sigma,n_within_3deg,pct_within_3deg,pct_3deg_1sigma,isotropic_pct_2deg,isotropic_pct_3deg,median_inclination_error_deg
+all solution types,below 5,8392,274,3.27,0.2,403,4.8,0.24,3.49,5.23,7.25
+all solution types,5-10,19296,655,3.39,0.13,954,4.94,0.16,3.49,5.23,7.99
+all solution types,10-25,22087,751,3.4,0.12,1139,5.16,0.15,3.49,5.23,4.66
+all solution types,25+,12716,436,3.43,0.16,662,5.21,0.2,3.49,5.23,1.65
+all solution types,all,62491,2116,3.39,0.07,3158,5.05,0.09,3.49,5.23,5.16
+Orbital,5-10,18830,625,3.32,0.13,913,4.85,0.16,3.49,5.23,8.02
+Orbital,10-25,20836,687,3.3,0.13,1053,5.05,0.16,3.49,5.23,4.73
+Orbital,25+,10517,340,3.23,0.18,519,4.93,0.22,3.49,5.23,1.74
+Orbital,all,50183,1652,3.29,0.08,2485,4.95,0.1,3.49,5.23,5.15
+AstroSpectroSB1,5-10,303,25,8.25,1.65,33,10.89,1.9,3.49,5.23,6.67
+AstroSpectroSB1,10-25,1052,58,5.51,0.72,78,7.41,0.84,3.49,5.23,3.65
+AstroSpectroSB1,25+,1728,80,4.63,0.52,121,7.0,0.64,3.49,5.23,1.25
+AstroSpectroSB1,all,3083,163,5.29,0.41,232,7.53,0.49,3.49,5.23,2.02
+OrbitalAlternative,below 5,169,11,6.51,1.96,13,7.69,2.13,3.49,5.23,10.23
+OrbitalAlternative,5-10,158,5,3.16,1.42,8,5.06,1.79,3.49,5.23,7.18
+OrbitalAlternative,10-25,195,6,3.08,1.26,8,4.1,1.45,3.49,5.23,3.36
+OrbitalAlternative,25+,470,16,3.4,0.85,22,4.68,1.0,3.49,5.23,0.88
+OrbitalAlternative,all,992,38,3.83,0.62,51,5.14,0.72,3.49,5.23,2.47
+OrbitalPoorlyConstrained,below 5,8222,263,3.2,0.2,390,4.74,0.24,3.49,5.23,7.21
+OrbitalPoorlyConstrained,all,8222,263,3.2,0.2,390,4.74,0.24,3.49,5.23,7.21

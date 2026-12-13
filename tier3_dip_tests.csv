@@ -1,0 +1,181 @@
+test,sigma,best_fit,koi,null,alternative,chi2_null,chi2_alt,n_data,extra_par,delta_chi2,p_value,delta_bic
+gaia geometry,,gaia_row Orbital; gaia_period_d 237.2837; gaia_ecc 0.549; gaia_omega_deg 145.4; m1_msun 1.27; r1_rsun 1.7; m2_min_msun 0.345; kmin 0.2128; a_over_r1_gaia 111.32; event_conj A; event_offset_d 1.23; event_offset_sigma_d 7.25; other_offset_d 51.61; other_offset_sigma_d 14.9; speed_factor_event 1.57; aR_at_gaia_speed 175.1; speed_ratio_event_over_other 1.905; b_other_over_b_event 1.905,K02677.01,,,,,,,,,
+depth and duration change,white,,K02677.01,"shared depth, T14, f","free depth and T14, shared f",936.8,921.0,761.0,10.0,15.83,0.105,-50.52
+depth and duration change,beta,,K02677.01,"shared depth, T14, f","free depth and T14, shared f",873.6,858.4,761.0,10.0,15.12,0.128,-51.23
+depth changes,white,,K02677.01,"shared depth, T14, f","free depth, shared T14, f",936.8,931.0,761.0,5.0,5.8,0.326,-27.37
+depth changes,beta,,K02677.01,"shared depth, T14, f","free depth, shared T14, f",873.6,868.0,761.0,5.0,5.56,0.351,-27.61
+duration changes,white,,K02677.01,"shared depth, T14, f","free T14, shared depth, f",936.8,929.0,761.0,5.0,7.76,0.17,-25.41
+duration changes,beta,,K02677.01,"shared depth, T14, f","free T14, shared depth, f",873.6,866.5,761.0,5.0,7.11,0.213,-26.07
+behind against front companion (shape),white,,K02677.01,"front companion (k >= KMIN), speed free","behind (k >= KMIN), speed free",960.2,929.8,761.0,1.0,30.4,3.51e-08,23.77
+behind against front companion (shape),beta,,K02677.01,"front companion (k >= KMIN), speed free","behind (k >= KMIN), speed free",897.3,868.5,761.0,1.0,28.76,8.21e-08,22.12
+"behind against front companion, at Gaia speed",white,,K02677.01,front companion at Gaia speed,behind at Gaia speed,5046.8,930.6,761.0,1.0,4116.17,0.0,4109.54
+"behind against front companion, at Gaia speed",beta,,K02677.01,front companion at Gaia speed,behind at Gaia speed,4683.9,869.6,761.0,1.0,3814.3,0.0,3807.67
+"small body in front against behind, at Gaia speed",white,,K02677.01,behind at Gaia speed,small body in front at Gaia speed,930.6,1145.8,761.0,-1.0,-215.21,,-208.57
+"small body in front against behind, at Gaia speed",beta,,K02677.01,behind at Gaia speed,small body in front at Gaia speed,869.6,1074.2,761.0,-1.0,-204.62,,-197.98
+behind at Gaia speed against free trapezoid,white,,K02677.01,"shared depth, T14, f",behind at Gaia speed,936.8,930.6,761.0,0.0,6.2,,6.2
+behind at Gaia speed against free trapezoid,beta,,K02677.01,"shared depth, T14, f",behind at Gaia speed,873.6,869.6,761.0,0.0,3.96,,3.96
+"fit: shared depth, T14, f",white,0.0016005 0.42764 0.33495 0.0025485,K02677.01,,,,936.8,761.0,9.0,,,
+"fit: free depth, shared T14, f",white,0.0015362 0.0015716 0.0016214 0.0016177,K02677.01,,,,931.0,761.0,14.0,,,
+"fit: free T14, shared depth, f",white,0.0016064 0.43859 0.41683 0.41991,K02677.01,,,,929.0,761.0,14.0,,,
+"fit: free depth and T14, shared f",white,0.0015266 0.0015916 0.0016423 0.0016116,K02677.01,,,,921.0,761.0,19.0,,,
+"fit: front companion (k >= KMIN), speed free",white,0.9 1.8603 62.49 0.0030865,K02677.01,,,,960.2,761.0,9.0,,,
+"fit: behind (k >= KMIN), speed free",white,0.32386 0.63719 197.47 0.0016133,K02677.01,,,,929.8,761.0,10.0,,,
+"fit: small body in front, speed free",white,0.048988 0.94686 78.033 0.0015517,K02677.01,,,,933.8,761.0,9.0,,,
+fit: front companion at Gaia speed,white,0.9 1.8565 -0.051458 0.0059624,K02677.01,,,,5046.8,761.0,8.0,,,
+fit: behind at Gaia speed,white,0.25086 0.73075 0.0016134 0.0017803,K02677.01,,,,930.6,761.0,9.0,,,
+fit: small body in front at Gaia speed,white,0.037108 0.63898 -0.0033792 -0.0069971,K02677.01,,,,1145.8,761.0,8.0,,,
+"fit: shared depth, T14, f",beta,0.0016025 0.42892 0.3355 0.0026204,K02677.01,,,,873.6,761.0,9.0,,,
+"fit: free depth, shared T14, f",beta,0.0015359 0.0015711 0.0016209 0.0016175,K02677.01,,,,868.0,761.0,14.0,,,
+"fit: free T14, shared depth, f",beta,0.0016079 0.43857 0.41682 0.4199,K02677.01,,,,866.5,761.0,14.0,,,
+"fit: free depth and T14, shared f",beta,0.0015269 0.0015918 0.0016425 0.0016118,K02677.01,,,,858.4,761.0,19.0,,,
+"fit: front companion (k >= KMIN), speed free",beta,0.9 1.8603 62.433 0.0031066,K02677.01,,,,897.3,761.0,9.0,,,
+"fit: behind (k >= KMIN), speed free",beta,0.34009 0.61479 201.69 0.0016147,K02677.01,,,,868.5,761.0,10.0,,,
+"fit: small body in front, speed free",beta,0.049021 0.9469 77.877 0.0015873,K02677.01,,,,873.1,761.0,9.0,,,
+fit: front companion at Gaia speed,beta,0.9 1.8565 -0.051454 0.0059684,K02677.01,,,,4683.9,761.0,8.0,,,
+fit: behind at Gaia speed,beta,0.25182 0.72956 0.0016148 0.0018147,K02677.01,,,,869.6,761.0,9.0,,,
+fit: small body in front at Gaia speed,beta,0.037097 0.63741 -0.0034024 -0.0070645,K02677.01,,,,1074.2,761.0,8.0,,,
+joint trapezoid (shared shape),white,depth 1599 -21 +25 ppm; T14 10.28 -0.11 +0.11 h; f 0.336 -0.011 +0.011; 95% upper 0.354; P(f > 0.45) 0.0000,K02677.01,,,,,,,,,
+gaia geometry,,gaia_row SB1; gaia_period_d 8.406; gaia_ecc 0.132; gaia_omega_deg 328.5; m1_msun 0.81; r1_rsun 0.84; m2_min_msun 0.371; kmin 0.4571; a_over_r1_gaia 21.89; event_conj B; event_offset_d 0.17; event_offset_sigma_d 1.37; other_offset_d 3.83; other_offset_sigma_d 1.55; speed_factor_event 1.078; aR_at_gaia_speed 23.61; speed_ratio_event_over_other 1.148; b_other_over_b_event 1.148; alt_row OrbitalAlternative; alt_ecc 0.717; alt_A_offset_d 1.19; alt_B_offset_d 4.2,K04024.01,,,,,,,,,
+depth and duration change,white,,K04024.01,"shared depth, T14, f","free depth and T14, shared f",8668.1,8616.8,7567.0,32.0,51.3,0.0166,-234.51
+depth and duration change,beta,,K04024.01,"shared depth, T14, f","free depth and T14, shared f",7494.1,7447.7,7567.0,32.0,46.37,0.0483,-239.44
+depth changes,white,,K04024.01,"shared depth, T14, f","free depth, shared T14, f",8668.1,8641.1,7567.0,16.0,26.96,0.0419,-115.95
+depth changes,beta,,K04024.01,"shared depth, T14, f","free depth, shared T14, f",7494.1,7471.0,7567.0,16.0,23.09,0.111,-119.81
+duration changes,white,,K04024.01,"shared depth, T14, f","free T14, shared depth, f",8668.1,8638.6,7567.0,16.0,29.46,0.021,-113.45
+duration changes,beta,,K04024.01,"shared depth, T14, f","free T14, shared depth, f",7494.1,7468.4,7567.0,16.0,25.74,0.0578,-117.16
+behind against front companion (shape),white,,K04024.01,"front companion (k >= KMIN), speed free","behind (k >= KMIN), speed free",8898.2,8682.3,7567.0,1.0,215.82,7.37e-49,206.89
+behind against front companion (shape),beta,,K04024.01,"front companion (k >= KMIN), speed free","behind (k >= KMIN), speed free",7706.0,7505.2,7567.0,1.0,200.85,1.3699999999999999e-45,191.91
+"behind against front companion, at Gaia speed",white,,K04024.01,front companion at Gaia speed,behind at Gaia speed,8802.5,8685.7,7567.0,1.0,116.8,3.1700000000000002e-27,107.87
+"behind against front companion, at Gaia speed",beta,,K04024.01,front companion at Gaia speed,behind at Gaia speed,7616.0,7509.4,7567.0,1.0,106.65,5.3e-25,97.72
+"small body in front against behind, at Gaia speed",white,,K04024.01,behind at Gaia speed,small body in front at Gaia speed,8685.7,8676.5,7567.0,-1.0,9.27,,18.2
+"small body in front against behind, at Gaia speed",beta,,K04024.01,behind at Gaia speed,small body in front at Gaia speed,7509.4,7501.1,7567.0,-1.0,8.27,,17.2
+behind at Gaia speed against free trapezoid,white,,K04024.01,"shared depth, T14, f",behind at Gaia speed,8668.1,8685.7,7567.0,0.0,-17.62,,-17.62
+behind at Gaia speed against free trapezoid,beta,,K04024.01,"shared depth, T14, f",behind at Gaia speed,7494.1,7509.4,7567.0,0.0,-15.27,,-15.27
+"fit: shared depth, T14, f",white,0.00017963 0.070017 0.0042366 -0.044616,K04024.01,,,,8668.1,7567.0,20.0,,,
+"fit: free depth, shared T14, f",white,0.00013429 0.00024522 1e-06 0.00024917,K04024.01,,,,8641.1,7567.0,36.0,,,
+"fit: free T14, shared depth, f",white,0.00018205 0.063774 0.079687 0.01555,K04024.01,,,,8638.6,7567.0,36.0,,,
+"fit: free depth and T14, shared f",white,0.00014188 0.00025429 1e-06 0.00022308,K04024.01,,,,8616.8,7567.0,52.0,,,
+"fit: front companion (k >= KMIN), speed free",white,0.45992 1.4097 336.47 0.00090672,K04024.01,,,,8898.2,7567.0,20.0,,,
+"fit: behind (k >= KMIN), speed free",white,0.49931 0.0012256 38.701 0.00019023,K04024.01,,,,8682.3,7567.0,21.0,,,
+"fit: small body in front, speed free",white,0.012507 0.32183 33.488 -0.0045419,K04024.01,,,,8676.2,7567.0,20.0,,,
+fit: front companion at Gaia speed,white,0.9 1.8848 -0.022384 -0.00056774,K04024.01,,,,8802.5,7567.0,19.0,,,
+fit: behind at Gaia speed,white,0.9 1.6529 0.0033738 -0.05,K04024.01,,,,8685.7,7567.0,20.0,,,
+fit: small body in front at Gaia speed,white,0.013649 0.7464 -0.0050098 0.0053774,K04024.01,,,,8676.5,7567.0,19.0,,,
+"fit: shared depth, T14, f",beta,0.00018013 0.070285 0.0032275 -0.041473,K04024.01,,,,7494.1,7567.0,20.0,,,
+"fit: free depth, shared T14, f",beta,0.00013408 0.00024405 1e-06 0.00024808,K04024.01,,,,7471.0,7567.0,36.0,,,
+"fit: free T14, shared depth, f",beta,0.00017989 0.062282 0.076126 0.015551,K04024.01,,,,7468.4,7567.0,36.0,,,
+"fit: free depth and T14, shared f",beta,0.00014182 0.00025477 4.0885e-05 0.00022268,K04024.01,,,,7447.7,7567.0,52.0,,,
+"fit: front companion (k >= KMIN), speed free",beta,0.4598 1.4096 340.45 0.00090882,K04024.01,,,,7706.0,7567.0,20.0,,,
+"fit: behind (k >= KMIN), speed free",beta,0.45706 0.0017109 38.364 0.0001889,K04024.01,,,,7505.2,7567.0,21.0,,,
+"fit: small body in front, speed free",beta,0.012491 0.33202 32.768 -0.015417,K04024.01,,,,7501.8,7567.0,20.0,,,
+fit: front companion at Gaia speed,beta,0.9 1.8848 -0.022386 0.025188,K04024.01,,,,7616.0,7567.0,19.0,,,
+fit: behind at Gaia speed,beta,0.9 1.6463 0.0032466 -0.05,K04024.01,,,,7509.4,7567.0,20.0,,,
+fit: small body in front at Gaia speed,beta,0.01365 0.74304 -0.0050964 0.0051211,K04024.01,,,,7501.1,7567.0,19.0,,,
+joint trapezoid (shared shape),white,depth 172 -12 +12 ppm; T14 1.89 -0.14 +0.27 h; f 0.085 -0.062 +0.126; 95% upper 0.295; P(f > 0.45) 0.0031,K04024.01,,,,,,,,,
+gaia geometry,,gaia_row Orbital; gaia_period_d 304.7606; gaia_ecc 0.461; gaia_omega_deg 136.0; m1_msun 1.05; r1_rsun 1.06; m2_min_msun 0.416; kmin 0.3984; a_over_r1_gaia 204.27; event_conj A; event_offset_d -11.86; event_offset_sigma_d 15.41; other_offset_d 75.2; other_offset_sigma_d 27.73; speed_factor_event 1.488; aR_at_gaia_speed 302.47; speed_ratio_event_over_other 1.943; b_other_over_b_event 1.943,K05850.01,,,,,,,,,
+depth and duration change,white,,K05850.01,"shared depth, T14, f","free depth and T14, shared f",196.4,185.7,194.0,6.0,10.71,0.0978,-20.9
+depth and duration change,beta,,K05850.01,"shared depth, T14, f","free depth and T14, shared f",196.4,185.7,194.0,6.0,10.71,0.0978,-20.9
+depth changes,white,,K05850.01,"shared depth, T14, f","free depth, shared T14, f",196.4,187.8,194.0,3.0,8.62,0.0348,-7.18
+depth changes,beta,,K05850.01,"shared depth, T14, f","free depth, shared T14, f",196.4,187.8,194.0,3.0,8.62,0.0348,-7.18
+duration changes,white,,K05850.01,"shared depth, T14, f","free T14, shared depth, f",196.4,187.3,194.0,3.0,9.12,0.0278,-6.69
+duration changes,beta,,K05850.01,"shared depth, T14, f","free T14, shared depth, f",196.4,187.3,194.0,3.0,9.12,0.0278,-6.69
+behind against front companion (shape),white,,K05850.01,"front companion (k >= KMIN), speed free","behind (k >= KMIN), speed free",199.2,198.9,194.0,1.0,0.21,0.649,-5.06
+behind against front companion (shape),beta,,K05850.01,"front companion (k >= KMIN), speed free","behind (k >= KMIN), speed free",199.2,198.9,194.0,1.0,0.21,0.649,-5.06
+"behind against front companion, at Gaia speed",white,,K05850.01,front companion at Gaia speed,behind at Gaia speed,202.1,199.0,194.0,1.0,3.14,0.0764,-2.13
+"behind against front companion, at Gaia speed",beta,,K05850.01,front companion at Gaia speed,behind at Gaia speed,202.1,199.0,194.0,1.0,3.14,0.0764,-2.13
+"small body in front against behind, at Gaia speed",white,,K05850.01,behind at Gaia speed,small body in front at Gaia speed,199.0,201.9,194.0,-1.0,-2.98,,2.29
+"small body in front against behind, at Gaia speed",beta,,K05850.01,behind at Gaia speed,small body in front at Gaia speed,199.0,201.9,194.0,-1.0,-2.98,,2.29
+behind at Gaia speed against free trapezoid,white,,K05850.01,"shared depth, T14, f",behind at Gaia speed,196.4,199.0,194.0,0.0,-2.51,,-2.51
+behind at Gaia speed against free trapezoid,beta,,K05850.01,"shared depth, T14, f",behind at Gaia speed,196.4,199.0,194.0,0.0,-2.51,,-2.51
+"fit: shared depth, T14, f",white,0.0014976 0.067218 0.074137 -0.002009,K05850.01,,,,196.4,194.0,7.0,,,
+"fit: free depth, shared T14, f",white,0.00077981 0.0016723 0.0013005 0.0016142,K05850.01,,,,187.8,194.0,10.0,,,
+"fit: free T14, shared depth, f",white,0.0015824 0.023756 0.074855 0.06062,K05850.01,,,,187.3,194.0,10.0,,,
+"fit: free depth and T14, shared f",white,0.00072744 0.0016457 0.0014067 0.001714,K05850.01,,,,185.7,194.0,13.0,,,
+"fit: front companion (k >= KMIN), speed free",white,0.9 1.8615 387.59 0.0046338,K05850.01,,,,199.2,194.0,7.0,,,
+"fit: behind (k >= KMIN), speed free",white,0.41445 1.39 272.68 0.32197,K05850.01,,,,198.9,194.0,8.0,,,
+"fit: small body in front, speed free",white,0.035811 0.23023 1357.7 0.015161,K05850.01,,,,195.9,194.0,7.0,,,
+fit: front companion at Gaia speed,white,0.39835 1.3559 0.0074829 0.0031129,K05850.01,,,,202.1,194.0,6.0,,,
+fit: behind at Gaia speed,white,0.55477 1.5274 0.49998 0.0049153,K05850.01,,,,199.0,194.0,7.0,,,
+fit: small body in front at Gaia speed,white,0.30631 1.2611 0.007471 0.0031295,K05850.01,,,,201.9,194.0,6.0,,,
+"fit: shared depth, T14, f",beta,0.0014976 0.067218 0.074137 -0.002009,K05850.01,,,,196.4,194.0,7.0,,,
+"fit: free depth, shared T14, f",beta,0.00077981 0.0016723 0.0013005 0.0016142,K05850.01,,,,187.8,194.0,10.0,,,
+"fit: free T14, shared depth, f",beta,0.0015824 0.023756 0.074855 0.06062,K05850.01,,,,187.3,194.0,10.0,,,
+"fit: free depth and T14, shared f",beta,0.00072744 0.0016457 0.0014067 0.001714,K05850.01,,,,185.7,194.0,13.0,,,
+"fit: front companion (k >= KMIN), speed free",beta,0.9 1.8615 387.59 0.0046338,K05850.01,,,,199.2,194.0,7.0,,,
+"fit: behind (k >= KMIN), speed free",beta,0.41445 1.39 272.68 0.32197,K05850.01,,,,198.9,194.0,8.0,,,
+"fit: small body in front, speed free",beta,0.035811 0.23023 1357.7 0.015161,K05850.01,,,,195.9,194.0,7.0,,,
+fit: front companion at Gaia speed,beta,0.39835 1.3559 0.0074829 0.0031129,K05850.01,,,,202.1,194.0,6.0,,,
+fit: behind at Gaia speed,beta,0.55477 1.5274 0.49998 0.0049153,K05850.01,,,,199.0,194.0,7.0,,,
+fit: small body in front at Gaia speed,beta,0.30631 1.2611 0.007471 0.0031295,K05850.01,,,,201.9,194.0,6.0,,,
+joint trapezoid (shared shape),white,depth 1553 -138 +172 ppm; T14 1.87 -0.25 +0.30 h; f 0.225 -0.140 +0.137; 95% upper 0.443; P(f > 0.45) 0.0427,K05850.01,,,,,,,,,
+gaia geometry,,gaia_row OrbitalPoorlyConstrained; gaia_period_d 388.4739; gaia_ecc 0.881; gaia_omega_deg 318.3; m1_msun 0.99; r1_rsun 1.33; m2_min_msun nan; kmin 0.0951; a_over_r1_gaia 167.9; event_conj B; event_offset_d 4.86; event_offset_sigma_d 13.95; other_offset_d 42.78; other_offset_sigma_d 91.95; speed_factor_event 3.352; aR_at_gaia_speed 564.04; speed_ratio_event_over_other 3.838; b_other_over_b_event 3.838,K05284.01,,,,,,,,,
+depth and duration change,white,,K05284.01,"shared depth, T14, f","free depth and T14, shared f",238.3,232.5,197.0,4.0,5.71,0.222,-15.42
+depth and duration change,beta,,K05284.01,"shared depth, T14, f","free depth and T14, shared f",238.3,232.5,197.0,4.0,5.71,0.222,-15.42
+depth changes,white,,K05284.01,"shared depth, T14, f","free depth, shared T14, f",238.3,236.8,197.0,2.0,1.47,0.48,-9.1
+depth changes,beta,,K05284.01,"shared depth, T14, f","free depth, shared T14, f",238.3,236.8,197.0,2.0,1.47,0.48,-9.1
+duration changes,white,,K05284.01,"shared depth, T14, f","free T14, shared depth, f",238.3,235.1,197.0,2.0,3.1,0.212,-7.47
+duration changes,beta,,K05284.01,"shared depth, T14, f","free T14, shared depth, f",238.3,235.1,197.0,2.0,3.1,0.212,-7.47
+behind against front companion (shape),white,,K05284.01,"front companion (k >= KMIN), speed free","behind (k >= KMIN), speed free",237.7,237.6,197.0,1.0,0.09,0.77,-5.2
+behind against front companion (shape),beta,,K05284.01,"front companion (k >= KMIN), speed free","behind (k >= KMIN), speed free",237.7,237.6,197.0,1.0,0.09,0.77,-5.2
+"behind against front companion, at Gaia speed",white,,K05284.01,front companion at Gaia speed,behind at Gaia speed,648.8,237.7,197.0,1.0,411.08,2.14e-91,405.79
+"behind against front companion, at Gaia speed",beta,,K05284.01,front companion at Gaia speed,behind at Gaia speed,648.8,237.7,197.0,1.0,411.08,2.14e-91,405.79
+"small body in front against behind, at Gaia speed",white,,K05284.01,behind at Gaia speed,small body in front at Gaia speed,237.7,259.6,197.0,-1.0,-21.9,,-16.61
+"small body in front against behind, at Gaia speed",beta,,K05284.01,behind at Gaia speed,small body in front at Gaia speed,237.7,259.6,197.0,-1.0,-21.9,,-16.61
+behind at Gaia speed against free trapezoid,white,,K05284.01,"shared depth, T14, f",behind at Gaia speed,238.3,237.7,197.0,0.0,0.57,,0.57
+behind at Gaia speed against free trapezoid,beta,,K05284.01,"shared depth, T14, f",behind at Gaia speed,238.3,237.7,197.0,0.0,0.57,,0.57
+"fit: shared depth, T14, f",white,0.0024816 0.21374 0.36233 0.00047799,K05284.01,,,,238.3,197.0,6.0,,,
+"fit: free depth, shared T14, f",white,0.002407 0.0024589 0.0026213 0.21385,K05284.01,,,,236.8,197.0,8.0,,,
+"fit: free T14, shared depth, f",white,0.0024781 0.22363 0.20043 0.20452,K05284.01,,,,235.1,197.0,8.0,,,
+"fit: free depth and T14, shared f",white,0.0023464 0.0024895 0.0026516 0.22684,K05284.01,,,,232.5,197.0,10.0,,,
+"fit: front companion (k >= KMIN), speed free",white,0.095098 1.0089 231.95 -0.00010354,K05284.01,,,,237.7,197.0,6.0,,,
+"fit: behind (k >= KMIN), speed free",white,0.20911 1.1445 216.86 0.029424,K05284.01,,,,237.6,197.0,7.0,,,
+"fit: small body in front, speed free",white,0.077345 0.98261 242.96 -1.2203e-06,K05284.01,,,,237.6,197.0,6.0,,,
+fit: front companion at Gaia speed,white,0.095098 0.99472 -0.0051534 0.00091149,K05284.01,,,,648.8,197.0,5.0,,,
+fit: behind at Gaia speed,white,0.9 1.5971 0.032399 -0.00015003,K05284.01,,,,237.7,197.0,6.0,,,
+fit: small body in front at Gaia speed,white,0.045738 0.64955 0.0015993 0.0070184,K05284.01,,,,259.6,197.0,5.0,,,
+"fit: shared depth, T14, f",beta,0.0024816 0.21374 0.36233 0.00047799,K05284.01,,,,238.3,197.0,6.0,,,
+"fit: free depth, shared T14, f",beta,0.002407 0.0024589 0.0026213 0.21385,K05284.01,,,,236.8,197.0,8.0,,,
+"fit: free T14, shared depth, f",beta,0.0024781 0.22363 0.20043 0.20452,K05284.01,,,,235.1,197.0,8.0,,,
+"fit: free depth and T14, shared f",beta,0.0023464 0.0024895 0.0026516 0.22684,K05284.01,,,,232.5,197.0,10.0,,,
+"fit: front companion (k >= KMIN), speed free",beta,0.095098 1.0089 231.95 -0.00010354,K05284.01,,,,237.7,197.0,6.0,,,
+"fit: behind (k >= KMIN), speed free",beta,0.20911 1.1445 216.86 0.029424,K05284.01,,,,237.6,197.0,7.0,,,
+"fit: small body in front, speed free",beta,0.077345 0.98261 242.96 -1.2203e-06,K05284.01,,,,237.6,197.0,6.0,,,
+fit: front companion at Gaia speed,beta,0.095098 0.99472 -0.0051534 0.00091149,K05284.01,,,,648.8,197.0,5.0,,,
+fit: behind at Gaia speed,beta,0.9 1.5971 0.032399 -0.00015003,K05284.01,,,,237.7,197.0,6.0,,,
+fit: small body in front at Gaia speed,beta,0.045738 0.64955 0.0015993 0.0070184,K05284.01,,,,259.6,197.0,5.0,,,
+joint trapezoid (shared shape),white,depth 2519 -100 +130 ppm; T14 5.23 -0.22 +0.24 h; f 0.378 -0.031 +0.040; 95% upper 0.457; P(f > 0.45) 0.0619,K05284.01,,,,,,,,,
+gaia geometry,,gaia_row Orbital; gaia_period_d 138.0773; gaia_ecc 0.233; gaia_omega_deg 262.2; m1_msun 0.62; r1_rsun 0.64; m2_min_msun 0.177; kmin 0.3323; a_over_r1_gaia 162.86; event_conj B; event_offset_d 4.1; event_offset_sigma_d 8.86; other_offset_d -62.14; other_offset_sigma_d 13.5; speed_factor_event 1.266; aR_at_gaia_speed 205.89; speed_ratio_event_over_other 1.601; b_other_over_b_event 1.601,K01902.01,,,,,,,,,
+depth and duration change,white,,K01902.01,"shared depth, T14, f","free depth and T14, shared f",451.2,395.6,377.0,14.0,55.54,6.98e-07,-27.51
+depth and duration change,beta,,K01902.01,"shared depth, T14, f","free depth and T14, shared f",451.2,395.6,377.0,14.0,55.54,6.98e-07,-27.51
+depth changes,white,,K01902.01,"shared depth, T14, f","free depth, shared T14, f",451.2,414.3,377.0,7.0,36.85,5.01e-06,-4.68
+depth changes,beta,,K01902.01,"shared depth, T14, f","free depth, shared T14, f",451.2,414.3,377.0,7.0,36.85,5.01e-06,-4.68
+duration changes,white,,K01902.01,"shared depth, T14, f","free T14, shared depth, f",451.2,418.5,377.0,7.0,32.65,3.08e-05,-8.88
+duration changes,beta,,K01902.01,"shared depth, T14, f","free T14, shared depth, f",451.2,418.5,377.0,7.0,32.65,3.08e-05,-8.88
+behind against front companion (shape),white,,K01902.01,"front companion (k >= KMIN), speed free","behind (k >= KMIN), speed free",454.0,450.5,377.0,1.0,3.48,0.0622,-2.46
+behind against front companion (shape),beta,,K01902.01,"front companion (k >= KMIN), speed free","behind (k >= KMIN), speed free",454.0,450.5,377.0,1.0,3.48,0.0622,-2.46
+"behind against front companion, at Gaia speed",white,,K01902.01,front companion at Gaia speed,behind at Gaia speed,455.6,454.6,377.0,1.0,0.96,0.326,-4.97
+"behind against front companion, at Gaia speed",beta,,K01902.01,front companion at Gaia speed,behind at Gaia speed,455.6,454.6,377.0,1.0,0.96,0.326,-4.97
+"small body in front against behind, at Gaia speed",white,,K01902.01,behind at Gaia speed,small body in front at Gaia speed,454.6,455.6,377.0,-1.0,-0.94,,4.99
+"small body in front against behind, at Gaia speed",beta,,K01902.01,behind at Gaia speed,small body in front at Gaia speed,454.6,455.6,377.0,-1.0,-0.94,,4.99
+behind at Gaia speed against free trapezoid,white,,K01902.01,"shared depth, T14, f",behind at Gaia speed,451.2,454.6,377.0,0.0,-3.46,,-3.46
+behind at Gaia speed against free trapezoid,beta,,K01902.01,"shared depth, T14, f",behind at Gaia speed,451.2,454.6,377.0,0.0,-3.46,,-3.46
+"fit: shared depth, T14, f",white,0.0027192 0.0791 0.49139 0.0058422,K01902.01,,,,451.2,377.0,11.0,,,
+"fit: free depth, shared T14, f",white,0.0027769 0.0027167 0.0022174 0.0026646,K01902.01,,,,414.3,377.0,18.0,,,
+"fit: free T14, shared depth, f",white,0.0024959 0.080039 0.066903 0.047098,K01902.01,,,,418.5,377.0,18.0,,,
+"fit: free depth and T14, shared f",white,0.0021756 0.0024651 0.0025606 0.0024426,K01902.01,,,,395.6,377.0,25.0,,,
+"fit: front companion (k >= KMIN), speed free",white,0.33226 1.2733 221.72 0.0055572,K01902.01,,,,454.0,377.0,11.0,,,
+"fit: behind (k >= KMIN), speed free",white,0.9 0.038348 936.16 0.0026697,K01902.01,,,,450.5,377.0,12.0,,,
+"fit: small body in front, speed free",white,0.31903 1.2595 221.63 0.0055568,K01902.01,,,,454.0,377.0,11.0,,,
+fit: front companion at Gaia speed,white,0.33226 1.2747 0.0059672 -0.0011967,K01902.01,,,,455.6,377.0,10.0,,,
+fit: behind at Gaia speed,white,0.41744 1.3733 0.16495 0.0056153,K01902.01,,,,454.6,377.0,11.0,,,
+fit: small body in front at Gaia speed,white,0.30294 1.2441 0.0059641 -0.0012006,K01902.01,,,,455.6,377.0,10.0,,,
+"fit: shared depth, T14, f",beta,0.0027192 0.0791 0.49139 0.0058422,K01902.01,,,,451.2,377.0,11.0,,,
+"fit: free depth, shared T14, f",beta,0.0027769 0.0027167 0.0022174 0.0026646,K01902.01,,,,414.3,377.0,18.0,,,
+"fit: free T14, shared depth, f",beta,0.0024959 0.080039 0.066903 0.047098,K01902.01,,,,418.5,377.0,18.0,,,
+"fit: free depth and T14, shared f",beta,0.0021756 0.0024651 0.0025606 0.0024426,K01902.01,,,,395.6,377.0,25.0,,,
+"fit: front companion (k >= KMIN), speed free",beta,0.33226 1.2733 221.72 0.0055572,K01902.01,,,,454.0,377.0,11.0,,,
+"fit: behind (k >= KMIN), speed free",beta,0.9 0.038348 936.16 0.0026697,K01902.01,,,,450.5,377.0,12.0,,,
+"fit: small body in front, speed free",beta,0.31903 1.2595 221.63 0.0055568,K01902.01,,,,454.0,377.0,11.0,,,
+fit: front companion at Gaia speed,beta,0.33226 1.2747 0.0059672 -0.0011967,K01902.01,,,,455.6,377.0,10.0,,,
+fit: behind at Gaia speed,beta,0.41744 1.3733 0.16495 0.0056153,K01902.01,,,,454.6,377.0,11.0,,,
+fit: small body in front at Gaia speed,beta,0.30294 1.2441 0.0059641 -0.0012006,K01902.01,,,,455.6,377.0,10.0,,,
+joint trapezoid (shared shape),white,depth 2577 -166 +148 ppm; T14 1.89 -0.09 +0.09 h; f 0.465 -0.044 +0.026; 95% upper 0.497; P(f > 0.45) 0.6388,K01902.01,,,,,,,,,

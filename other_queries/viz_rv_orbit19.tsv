@@ -1,0 +1,470 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-06T06:33:24 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-06T06:33:24	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=III/286/allvis,V/162/dr11sl,V/162/dr11ml,V/162/dr11al,V/162/dr11sm&RAJ2000=290.18129..290.18483,292.49502..292.49856,294.01944..294.02306,290.90947..290.91313,292.73768..292.74134,299.67431..299.67799,288.98973..288.99343,297.49330..297.49700,286.84630..286.85014,292.88205..292.88591,290.38621..290.39011,299.12821..299.13212,300.24487..300.24886,283.87378..283.87778,287.47925..287.48329,292.69581..292.69995,298.14889..298.15303,289.15900..289.16316,286.58915..286.59331&DEJ2000=38.32055..38.32333,38.46131..38.46409,39.82320..39.82598,40.59585..40.59863,40.73499..40.73777,40.85510..40.85788,41.22164..41.22442,41.41331..41.41609,43.75454..43.75732,44.06781..44.07059,44.46761..44.47039,44.74328..44.74606,45.77904..45.78182,45.98439..45.98717,46.61369..46.61647,47.87969..47.88247,47.92264..47.92542,48.07118..48.07396,48.21888..48.22166&-out.all&-out.max=5000	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	CatalogsExamined=5	
+#  5 catalogues with potential matches were examined.
+#
+
+#RESOURCE=yCat_3286
+#Name: III/286
+#Title: APOGEE-2 DR17 final allStar catalog (Abdurro'uf+, 2022)
+#INFO	ivoid=ivo://cds.vizier/iii/286	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/iii/286	    IVOID of underlying data collection
+#INFO	creator=Abdurro&apos;uf et al.	    First author or institution
+#INFO	cites=bibcode:2022ApJS..259...35A	    Article or Data origin sources
+#INFO	journal=ApJS	    Journal name
+#INFO	original_date=2022	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/III/286	    Dataset landing page
+#INFO	publication_date=2026-02-17	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	III_286_allvis:
+#Name: III/286/allvis
+#Title: Summary information for every visit of each star in APOGEE-2 DR17
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	APOGEE	(A19)	2MASS-style object name (APOGEE_ID)	[ucd=meta.id;meta.main]
+#Column	Target	(a23)	Target identifier (TARGET_ID)	[ucd=meta.id]
+#Column	Visit	(a56)	Unique apVisit identifier (VISIT_ID) (G1)	[ucd=meta.id]
+#Column	File	(a45)	File name (FILE)	[ucd=meta.id;meta.file]
+#Column	Fiber	(I3)	[1/300] Fiber number (FIBERID)	[ucd=meta.id]
+#Column	CartID	(I2)	[0/25] CARTID (CARTID)	[ucd=meta.id]
+#Column	Plate	(a16)	Plate ID (PLATE)	[ucd=meta.id;instr.plate]
+#Column	MJD	(I5)	[55804/59235] MJD of observation (MJD)	[ucd=time.epoch;obs]
+#Column	Tel	(A6)	Telescope used for observation (apo25m, lco25m, apo1m) (TELESCOPE)	[ucd=instr.setup]
+#Column	Survey	(a14)	Survey-associated with visit (SURVEY)	[ucd=meta.id]
+#Column	Field	(a19)	Field (FIELD)	[ucd=meta.id;obs.field]
+#Column	Prog	(a18)	Program name (PROGRAMNAME)	[ucd=meta.note]
+#Column	AltID	(a47)	Alternate object name, if any (ALT_ID)	[ucd=meta.id]
+#Column	Loc	(I5)	[1/7254]? Field location ID (LOCATION_ID)	[ucd=obs.field]
+#Column	RAJ2000	(F10.6)	? Right ascension (J2000) (RA)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F10.6)	? Declination (J2000) (DEC)	[ucd=pos.eq.dec;meta.main]
+#Column	GLON	(F14.10)	Galactic longitude (GLON)	[ucd=pos.galactic.lon]
+#Column	GLAT	(F14.10)	Galactic latitude (GLAT)	[ucd=pos.galactic.lat]
+#Column	RFlux	(F9.6)	[0.048/1]? RELFLUX value (RELFLUX)	[ucd=phot.flux;arith.ratio]
+#Column	MTPFlux	(F9.6)	[0.08/1]? MTPFLUX value (MTPFLUX)	[ucd=phot.flux;arith.ratio]
+#Column	Jmag	(F9.3)	[5/19]? 2MASS J-band magnitude (J)	[ucd=phot.mag;em.IR.J]
+#Column	e_Jmag	(F9.3)	[0/10]? Uncertainty on the Jmag (J_ERR)	[ucd=stat.error;phot.mag]
+#Column	Hmag	(F9.3)	[0.35/24]? 2MASS H-band magnitude (H)	[ucd=phot.mag;em.IR.H]
+#Column	e_Hmag	(F9.3)	[0/10]? Uncertainty on the Hmag (H_ERR)	[ucd=stat.error;phot.mag]
+#Column	Kmag	(F9.3)	[4.3/24]? 2MASS Ks band magnitude (K)	[ucd=phot.mag;em.IR.K]
+#Column	e_Kmag	(F9.3)	[0/10]? Uncertainty on the Kmag (K_ERR)	[ucd=stat.error;phot.mag]
+#Column	r_Hmag	(a14)	Reference on Hmag (SRC_H)	[ucd=meta.ref;pos.frame]
+#Column	Mmag	(F9.3)	[0/80]? Washington M magnitude (WASH_M)	[ucd=phot.mag;em.opt.V]
+#Column	e_Mmag	(F9.3)	[0/0.8]? Mmag uncertainty (WASH_M_ERR)	[ucd=stat.error;phot.mag]
+#Column	T2mag	(F9.3)	[0/18.3]? Washington T2 magnitude (WASH_T2)	[ucd=phot.mag;em.opt.I]
+#Column	e_T2mag	(F9.3)	[0/0.9]? Uncertainty on the T2mag (WASH_T2_ERR)	[ucd=stat.error;phot.mag]
+#Column	DDO51	(F9.3)	[0/22.2]? DDO 51 magnitude (DDO51)	[ucd=phot.mag]
+#Column	e_DDO51	(F9.3)	[0/0.7]? DDO51 uncertainty (DDO51_ERR)	[ucd=stat.error;phot.mag;em.opt.V]
+#Column	3.6mag	(F9.3)	[0/24]? Spitzer/IRAC 3.6um band magnitude (IRAC_3_6)	[ucd=phot.mag;em.IR.3-4um]
+#Column	e_3.6mag	(F9.3)	[0/24]? Uncertainty on the 3.6mag (IRAC_3_6_ERR)	[ucd=stat.error]
+#Column	4.5mag	(F9.3)	[0/24]? Spitzer/IRAC 4.5um band magnitude (IRAC_4_5)	[ucd=phot.mag;em.IR.4-8um]
+#Column	e_4.5mag	(F9.3)	[0/24]? Uncertainty on the 4.5mag (IRAC_4_5_ERR)	[ucd=stat.error]
+#Column	5.8mag	(F9.3)	[0/24]? Spitzer/IRAC 5.8um band magnitude (IRAC_5_8)	[ucd=phot.flux.density;em.IR.4-8um]
+#Column	e_5.8mag	(F9.3)	[0/24]? Uncertainty on the 5.8mag (IRAC_5_8_ERR)	[ucd=stat.error]
+#Column	8.0mag	(F9.3)	[0/24]? Spitzer/IRAC 8um band magnitude (IRAC_8_0)	[ucd=phot.flux.density;em.IR.8-15um]
+#Column	e_8.0mag	(F9.3)	[0/24]? Uncertainty on the 8.0mag (IRAC_8_0_ERR)	[ucd=stat.error]
+#Column	4.5magW	(F9.3)	[-1.9/18.3]? WISE 4.5um magnitude (WISE_4_5)	[ucd=phot.mag;em.IR.4-8um]
+#Column	e_4.5magW	(F9.3)	[0/0.6]? 4.5magW uncertainty (WISE_4_5_ERR)	[ucd=stat.error]
+#Column	4.5magT	(F9.3)	[-1.9/24]? Target 4.5um magnitude (TARG_4_5)	[ucd=phot.mag;em.IR.4-8um]
+#Column	e_4.5magT	(F9.3)	[0/24]? 4.5magT uncertainty (TARG_4_5_ERR)	[ucd=stat.error]
+#Column	Giant	(I2)	[-1/1] Evolutionary state classification derived from Wash+DDO51 photometry (1=giant, 0=dwarf, -1=no data) (WASH_DDO51_GIANT_FLAG)	[ucd=meta.code]
+#Column	Star	(I1)	[0/1] Star/extended object likelihood based on Washington+DDO51 photometry (0=extended, 1=star-like or no data) (WASH_DDO51_STAR_FLAG)	[ucd=meta.code]
+#Column	pmRA	(F9.3)	[-4328/1451]? Proper motion in right ascension (PMRA)	[ucd=pos.pm;pos.eq.ra]
+#Column	pmDE	(F9.3)	[-1503/1277]? Proper motion in declination (PMDEC)	[ucd=pos.pm;pos.eq.dec]
+#Column	r_pm	(a20)	Reference on pm (PM_SRC)	[ucd=meta.ref;pos.frame]
+#Column	AkT	(F9.3)	[-86.7/17.3]? K-band extinction adopted for targetting (AK_TARG)	[ucd=phys.absorption]
+#Column	n_AkT	(a17)	Method used to get targetting extinction (AK_TARG_METHOD)	[ucd=meta.note]
+#Column	Ak	(F9.3)	[-4/10.2]? WISE all-sky K-band extinction (AK_WISE)	[ucd=phys.absorption]
+#Column	E(B-V)	(F9.3)	[0.002/62.4]? SFD E(B-V) (SFD_EBV)	[ucd=phot.color.excess]
+#Column	Ap1T1	(I11)	First APOGEE Targeting Flag (APOGEE_TARGET1) (G2)	[ucd=meta.code]
+#Column	Ap1T2	(I11)	Second APOGEE Targeting Flag (APOGEE_TARGET2) (G2)	[ucd=meta.code]
+#Column	Ap2T1	(I11)	First APOGEE-2 Targeting Flag (APOGEE2_TARGET1) (G2)	[ucd=meta.code]
+#Column	Ap2T2	(I11)	Second APOGEE-2 Targeting Flag (APOGEE2_TARGET2) (G2)	[ucd=meta.code]
+#Column	Ap2T3	(I11)	Third APOGEE-2 Targeting Flag (APOGEE2_TARGET3) (G2)	[ucd=meta.code]
+#Column	SNR	(F7.2)	[-1.4/1033]? Signal-to-noise ratio (SNR)	[ucd=stat.snr]
+#Column	SFlag	(I8)	[0/61868032] Star-level Flag (STARFLAG) (G2)	[ucd=meta.code]
+#Column	Date	(A19)	Date of observation (DATEOBS)	[ucd=time.epoch]
+#Column	JD	(F11.3)	Julian Date (JD)	[ucd=time.epoch]
+#Column	VLSR	(F10.2)	[-722/549]? Inferred Local Standard of Rest velocity (VLSR)	[ucd=phys.veloc;pos.lsr]
+#Column	VGSR	(F10.2)	[-771/747]? Inferred VGSR (VGSR)	[ucd=meta.note]
+#Column	Chi2	(F9.6)	[0/84] Chi^2^ of fit (CHISQ)	[ucd=stat.fit.chi2]
+#Column	synFile	(A18)	Filename of library of synthetic spectra (SYNTHFILE)	[ucd=meta.id;meta.file]
+#Column	Hmin	(F8.2)	[5/14]? Bright H limit for target selection of this object (MIN_H)	[ucd=phot.mag]
+#Column	Hmax	(F7.2)	[11/15.3]? Faint H limit for target selection of this object (MAX_H)	[ucd=phot.mag]
+#Column	JKmin	(F8.2)	[0/1]? Blue J-K limit for target selection of this object (MIN_JK)	[ucd=phot.mag]
+#Column	JKmax	(F7.2)	[0.8]? Red J-K limit for target selection of this object (MAX_JK)	[ucd=phot.mag]
+#Column	RV	(F11.5)	[-1020/1020]? Derived radial velocity (VREL)	[ucd=phys.veloc;pos.heliocentric]
+#Column	e_RV	(F11.5)	[0/40257]? RV uncertainty (VRELERR)	[ucd=stat.error]
+#Column	VHelio	(F9.3)	[-1045/1050]? Derived barycentric RV (VHELIO)	[ucd=phys.veloc;pos.heliocentric]
+#Column	BC	(F8.4)	[-30.4/30.5]? Barycentric Correction (BC)	[ucd=phys.veloc;pos.barycenter]
+#Column	Teff	(F7.1)	[3500/40000]? Effective temperature (RV_TEFF)	[ucd=phys.temperature]
+#Column	logg	(F6.3)	[0/5]? Log of surface gravity (RV_LOGG)	[ucd=phys.gravity]
+#Column	[Fe/H]	(F6.3)	[-2.5/0.5]? Log of Fe/ abundance (RV_FEH)	[ucd=phys.abund.Fe]
+#Column	VRELxcor	(F11.5)	[-1004/1008]? XCORR on RVEL value (XCORR_VREL)	[ucd=phys.veloc;pos.heliocentric]
+#Column	e_VRELxcor	(F10.5)	[0.0003/5389]? VRELxcor uncertainty (XCORR_VRELERR)	[ucd=stat.error]
+#Column	VHelxcor	(F9.3)	[-1029/1037]? XCOR on VHelio (XCORR_VHELIO)	[ucd=phys.veloc;pos.heliocentric]
+#Column	FWHMCC	(F8.2)	[8.4/10051]? FWHM of cross-correlation peak from combined vs best-match synthetic spectrum (CCFWHM)	[ucd=spect.line.width]
+#Column	FWHM	(F7.2)	[9.5/2576]? Full Width at Half Maximum of auto-correlation of best-match synthetic spectrum (AUTOFWHM)	[ucd=spect.line.width]
+#Column	Chi2RV	(E11.4)	[0.3/5.7e+12]? Chi^2^ from RV fit (RV_CHI2)	[ucd=stat.fit.chi2]
+#Column	Ncomp	(I2)	[0/4]? Number of components identified from RV cross-correlations (N_COMPONENTS)	[ucd=stat.correlation]
+#Column	RVcomp1	(F8.3)	[-556/757] Component 1 RV (RV_COMPONENTS1)	[ucd=phys.veloc;pos.heliocentric]
+#Column	RVcomp2	(F8.3)	[-751/1080] Component 2 RV (RV_COMPONENTS2)	[ucd=phys.veloc;pos.heliocentric]
+#Column	RVcomp3	(F8.3)	[-532/238] Component 3 RV (RV_COMPONENTS3)	[ucd=phys.veloc;pos.heliocentric]
+#Column	FlRV	(I4)	[0/2052] Bitmask for RV determination (RV_FLAG) (G2)	[ucd=meta.code]
+recno	APOGEE	Target	Visit	File	Fiber	CartID	Plate	MJD	Tel	Survey	Field	Prog	AltID	Loc	RAJ2000	DEJ2000	GLON	GLAT	RFlux	MTPFlux	Jmag	e_Jmag	Hmag	e_Hmag	Kmag	e_Kmag	r_Hmag	Mmag	e_Mmag	T2mag	e_T2mag	DDO51	e_DDO51	3.6mag	e_3.6mag	4.5mag	e_4.5mag	5.8mag	e_5.8mag	8.0mag	e_8.0mag	4.5magW	e_4.5magW	4.5magT	e_4.5magT	Giant	Star	pmRA	pmDE	r_pm	AkT	n_AkT	Ak	E(B-V)	Ap1T1	Ap1T2	Ap2T1	Ap2T2	Ap2T3	SNR	SFlag	Date	JD	VLSR	VGSR	Chi2	synFile	Hmin	Hmax	JKmin	JKmax	RV	e_RV	VHelio	BC	Teff	logg	[Fe/H]	VRELxcor	e_VRELxcor	VHelxcor	FWHMCC	FWHM	Chi2RV	Ncomp	RVcomp1	RVcomp2	RVcomp3	FlRV
+ 	 	 	 	 	 	 	 	d	 	 	 	 	 	 	deg	deg	deg	deg	 	 	mag	mag	mag	mag	mag	mag	 	mag	mag	mag	mag	mag	mag	mag	mag	mag	mag	mag	mag	mag	mag	mag	mag	mag	mag	 	 	mas/yr	mas/yr	 	 	 	 	mag	 	 	 	 	 	 	 	s	d	km/s	 	 	 	 	 	 	 	km/s	km/s	km/s	km/s	K	[cm/s2]	[-]	 	 	 	 	km/s	 	 	 	 	 	
+--------	-------------------	-----------------------	--------------------------------------------------------	---------------------------------------------	---	--	----------------	-----	------	--------------	-------------------	------------------	-----------------------------------------------	-----	----------	----------	--------------	--------------	---------	---------	---------	---------	---------	---------	---------	---------	--------------	---------	---------	---------	---------	---------	---------	---------	---------	---------	---------	---------	---------	---------	---------	---------	---------	---------	---------	--	-	---------	---------	--------------------	---------	-----------------	---------	---------	-----------	-----------	-----------	-----------	-----------	-------	--------	-------------------	-----------	----------	----------	---------	------------------	--------	-------	--------	-------	-----------	-----------	---------	--------	-------	------	------	-----------	----------	---------	--------	-------	-----------	--	--------	--------	--------	----
+ 2229144	2M18553018+4559088 	2M18553018+4559088     	apogee.apo25m.dr17.7555.56938.278                       	apVisit-dr17-7555-56938-278.fits             	278	 8	        7555    	56938	apo25m	apogee2       	K07_075+17         	kep_apokasc       	none                                           	 5007	283.875784	+45.985779	 75.8358246710	 18.4793453780	 0.856258	 0.946385	   10.583	    0.021	   10.296	    0.018	   10.273	    0.014	2MASS         	         	         	         	         	         	         	         	         	         	         	         	         	         	         	   10.242	    0.020	   10.242	    0.020	-1	1	    0.000	    0.000	KIC                 	    0.004	RJCE_WISE        	    0.004	    0.058	          0	          0	 -805306368	          0	          0	  96.92	       4	2014-10-08T02:36:33	2456938.632	          	          	 0.000000	                  	        	       	        	       	   -1.60957	    0.04787	  -12.625	-11.0158	 6330.1	 4.234	-0.606	   -1.60957	   0.00952	  -12.625	   24.39	  20.49	 2.4485e+00	 1	   0.000	   0.000	   0.000	   0
+ 2312346	2M19204393+3819190 	2M19204393+3819190     	apogee.apo25m.dr17.8630.58293.215                       	apVisit-dr17-8630-58293-215.fits             	215	 6	        8630    	58293	apo25m	apogee2-manga 	K21_071+10         	kep_koi           	none                                           	 5021	290.183054	+38.321945	 70.4493980639	 11.1713317814	 0.833180	 0.956509	   13.425	    0.022	   13.041	    0.026	   12.971	    0.033	2MASS         	         	         	         	         	         	         	         	         	         	         	         	         	         	         	   12.924	    0.026	   12.924	    0.026	-1	1	    0.700	  -17.000	KIC                 	    0.062	RJCE_WISE        	    0.062	    0.154	          0	          0	          0	          0	-2147483647	  28.17	       4	2018-06-24T08:33:50	2458293.880	          	          	 0.000000	                  	        	       	        	       	   24.82918	    0.08795	   32.176	  7.3464	 5659.0	 4.676	-0.419	   24.82918	   0.08181	   32.176	   26.09	  23.50	 1.1024e+00	 1	   0.000	   0.000	   0.000	   0
+ 2312347	2M19204393+3819190 	2M19204393+3819190     	apogee.apo25m.dr17.8560.57264.212                       	apVisit-dr17-8560-57264-212.fits             	212	 5	        8560    	57264	apo25m	apogee2-manga 	K21_071+10         	kep_koi           	none                                           	 5021	290.183054	+38.321945	 70.4493980639	 11.1713317814	 0.833069	 0.923482	   13.425	    0.022	   13.041	    0.026	   12.971	    0.033	2MASS         	         	         	         	         	         	         	         	         	         	         	         	         	         	         	   12.924	    0.026	   12.924	    0.026	-1	1	    0.700	  -17.000	KIC                 	    0.062	RJCE_WISE        	    0.062	    0.154	          0	          0	          0	          0	-2147483647	  21.35	       4	2015-08-30T03:10:16	2457264.655	          	          	 0.000000	                  	        	       	        	       	   34.68432	    0.12001	   26.192	 -8.4928	 5659.0	 4.676	-0.419	   34.68432	   0.03202	   26.192	   24.74	  23.34	 1.0634e+00	 1	   0.000	   0.000	   0.000	   0
+ 2312348	2M19204393+3819190 	2M19204393+3819190     	apogee.apo25m.dr17.7561.57319.212                       	apVisit-dr17-7561-57319-212.fits             	212	 7	        7561    	57319	apo25m	apogee2       	K21_071+10         	kep_koi           	none                                           	 5021	290.183054	+38.321945	 70.4493980639	 11.1713317814	 0.835738	 1.000000	   13.425	    0.022	   13.041	    0.026	   12.971	    0.033	2MASS         	         	         	         	         	         	         	         	         	         	         	         	         	         	         	   12.924	    0.026	   12.924	    0.026	-1	1	    0.700	  -17.000	KIC                 	    0.062	RJCE_WISE        	    0.062	    0.154	          0	          0	          0	          0	-2147483647	  19.47	       4	2015-10-24T02:58:51	2457319.648	          	          	 0.000000	                  	        	       	        	       	   41.22669	    0.13090	   25.832	-15.3946	 5659.0	 4.676	-0.419	   41.22668	   0.02944	   25.832	   25.71	  23.34	 1.0065e+00	 1	   0.000	   0.000	   0.000	   0
+ 2312349	2M19204393+3819190 	2M19204393+3819190     	apogee.apo25m.dr17.7561.57672.215                       	apVisit-dr17-7561-57672-215.fits             	215	 8	        7561    	57672	apo25m	apogee2       	K21_071+10         	kep_koi           	none                                           	 5021	290.183054	+38.321945	 70.4493980639	 11.1713317814	 0.759429	 0.963451	   13.425	    0.022	   13.041	    0.026	   12.971	    0.033	2MASS         	         	         	         	         	         	         	         	         	         	         	         	         	         	         	   12.924	    0.026	   12.924	    0.026	-1	1	    0.700	  -17.000	KIC                 	    0.062	RJCE_WISE        	    0.062	    0.154	          0	          0	          0	          0	-2147483647	  27.29	       4	2016-10-11T03:37:33	2457672.674	          	          	 0.000000	                  	        	       	        	       	   50.73483	    0.09524	   35.797	-14.9381	 5659.0	 4.676	-0.419	   50.73483	   0.11149	   35.797	   25.90	  23.53	 1.0865e+00	 1	   0.000	   0.000	   0.000	   0
+ 2312350	2M19204393+3819190 	2M19204393+3819190     	apogee.apo25m.dr17.8631.57498.215                       	apVisit-dr17-8631-57498-215.fits             	215	 6	        8631    	57498	apo25m	apogee2-manga 	K21_071+10         	kep_koi           	none                                           	 5021	290.183054	+38.321945	 70.4493980639	 11.1713317814	 0.744158	 0.927264	   13.425	    0.022	   13.041	    0.026	   12.971	    0.033	2MASS         	         	         	         	         	         	         	         	         	         	         	         	         	         	         	   12.924	    0.026	   12.924	    0.026	-1	1	    0.700	  -17.000	KIC                 	    0.062	RJCE_WISE        	    0.062	    0.154	          0	          0	          0	          0	-2147483647	  19.33	       4	2016-04-20T11:09:54	2457498.977	          	          	 0.000000	                  	        	       	        	       	    8.64255	    0.12895	   23.748	 15.1058	 5659.0	 4.676	-0.419	    8.64255	   0.10683	   23.748	   26.08	  23.25	 1.0097e+00	 1	   0.000	   0.000	   0.000	   0
+ 2312351	2M19204393+3819190 	2M19204393+3819190     	apogee.apo25m.dr17.8631.57527.221                       	apVisit-dr17-8631-57527-221.fits             	221	 1	        8631    	57527	apo25m	apogee2-manga 	K21_071+10         	kep_koi           	none                                           	 5021	290.183054	+38.321945	 70.4493980639	 11.1713317814	 0.852163	 0.933720	   13.425	    0.022	   13.041	    0.026	   12.971	    0.033	2MASS         	         	         	         	         	         	         	         	         	         	         	         	         	         	         	   12.924	    0.026	   12.924	    0.026	-1	1	    0.700	  -17.000	KIC                 	    0.062	RJCE_WISE        	    0.062	    0.154	          0	          0	          0	          0	-2147483647	  37.03	       4	2016-05-19T09:53:44	2457527.947	          	          	 0.000000	                  	        	       	        	       	    9.76347	    0.06712	   23.229	 13.4651	 5659.0	 4.676	-0.419	    9.76347	   0.05341	   23.229	   25.61	  23.24	 1.1477e+00	 1	   0.000	   0.000	   0.000	   0
+ 2312352	2M19204393+3819190 	2M19204393+3819190     	apogee.apo25m.dr17.8631.58295.212                       	apVisit-dr17-8631-58295-212.fits             	212	 6	        8631    	58295	apo25m	apogee2-manga 	K21_071+10         	kep_koi           	none                                           	 5021	290.183054	+38.321945	 70.4493980639	 11.1713317814	 0.855257	 0.952745	   13.425	    0.022	   13.041	    0.026	   12.971	    0.033	2MASS         	         	         	         	         	         	         	         	         	         	         	         	         	         	         	   12.924	    0.026	   12.924	    0.026	-1	1	    0.700	  -17.000	KIC                 	    0.062	RJCE_WISE        	    0.062	    0.154	          0	          0	          0	          0	-2147483647	  22.97	       4	2018-06-26T08:46:34	2458295.889	          	          	 0.000000	                  	        	       	        	       	   25.36476	    0.10954	   32.243	  6.8779	 5659.0	 4.676	-0.419	   25.36476	   0.02850	   32.243	   25.12	  23.53	 1.0621e+00	 1	   0.000	   0.000	   0.000	   0
+ 2312353	2M19204393+3819190 	2M19204393+3819190     	apogee.apo25m.dr17.7561.56932.212                       	apVisit-dr17-7561-56932-212.fits             	212	 7	        7561    	56932	apo25m	apogee2       	K21_071+10         	kep_koi           	none                                           	 5021	290.183054	+38.321945	 70.4493980639	 11.1713317814	 0.798361	 1.000000	   13.425	    0.022	   13.041	    0.026	   12.971	    0.033	2MASS         	         	         	         	         	         	         	         	         	         	         	         	         	         	         	   12.924	    0.026	   12.924	    0.026	-1	1	    0.700	  -17.000	KIC                 	    0.062	RJCE_WISE        	    0.062	    0.154	          0	          0	          0	          0	-2147483647	  26.17	       4	2014-10-02T04:23:34	2456932.706	          	          	 0.000000	                  	        	       	        	       	   41.91859	    0.10227	   27.768	-14.1508	 5659.0	 4.676	-0.419	   41.91859	   0.03424	   27.768	   24.51	  23.41	 1.0400e+00	 1	   0.000	   0.000	   0.000	   0
+ 2312354	2M19204393+3819190 	2M19204393+3819190     	apogee.apo25m.dr17.7561.57643.215                       	apVisit-dr17-7561-57643-215.fits             	215	 7	        7561    	57643	apo25m	apogee2       	K21_071+10         	kep_koi           	none                                           	 5021	290.183054	+38.321945	 70.4493980639	 11.1713317814	 0.806527	 1.000000	   13.425	    0.022	   13.041	    0.026	   12.971	    0.033	2MASS         	         	         	         	         	         	         	         	         	         	         	         	         	         	         	   12.924	    0.026	   12.924	    0.026	-1	1	    0.700	  -17.000	KIC                 	    0.062	RJCE_WISE        	    0.062	    0.154	          0	          0	          0	          0	-2147483647	  12.05	       4	2016-09-12T05:08:43	2457643.738	          	          	 0.000000	                  	        	       	        	       	   42.19920	    0.22079	   30.807	-11.3925	 5659.0	 4.676	-0.419	   42.19920	   0.05714	   30.807	   25.98	  23.52	 9.1265e-01	 1	   0.000	   0.000	   0.000	   0
+ 2312355	2M19204393+3819190 	2M19204393+3819190     	apogee.apo25m.dr17.8580.57199.212                       	apVisit-dr17-8580-57199-212.fits             	212	 8	        8580    	57199	apo25m	apogee2       	K21_071+10         	kep_koi           	none                                           	 5021	290.183054	+38.321945	 70.4493980639	 11.1713317814	         	 0.957308	   13.425	    0.022	   13.041	    0.026	   12.971	    0.033	2MASS         	         	         	         	         	         	         	         	         	         	         	         	         	         	         	   12.924	    0.026	   12.924	    0.026	-1	1	    0.700	  -17.000	KIC                 	    0.062	RJCE_WISE        	    0.062	    0.154	          0	          0	          0	          0	-2147483647	  13.03	       4	2015-06-26T05:12:37	2457199.740	          	          	 0.000000	                  	        	       	        	       	   19.25698	    0.20449	   26.490	  7.2331	 5659.0	 4.676	-0.419	   19.25698	   0.12772	   26.490	   25.67	  23.40	 8.9642e-01	 1	   0.000	   0.000	   0.000	   0
+ 2312356	2M19204393+3819190 	2M19204393+3819190     	apogee.apo25m.dr17.8631.57850.221                       	apVisit-dr17-8631-57850-221.fits             	221	 2	        8631    	57850	apo25m	apogee2-manga 	K21_071+10         	kep_koi           	none                                           	 5021	290.183054	+38.321945	 70.4493980639	 11.1713317814	 0.736336	 0.876700	   13.425	    0.022	   13.041	    0.026	   12.971	    0.033	2MASS         	         	         	         	         	         	         	         	         	         	         	         	         	         	         	   12.924	    0.026	   12.924	    0.026	-1	1	    0.700	  -17.000	KIC                 	    0.062	RJCE_WISE        	    0.062	    0.154	          0	          0	          0	          0	-2147483647	  22.84	       4	2017-04-07T11:21:16	2457850.993	          	          	 0.000000	                  	        	       	        	       	   20.66038	    0.10784	   35.329	 14.6684	 5659.0	 4.676	-0.419	   20.66038	   0.07213	   35.329	   25.33	  23.38	 1.0460e+00	 1	   0.000	   0.000	   0.000	   0
+ 2312357	2M19204393+3819190 	2M19204393+3819190     	apogee.apo25m.dr17.8580.57142.212                       	apVisit-dr17-8580-57142-212.fits             	212	 7	        8580    	57142	apo25m	apogee2       	K21_071+10         	kep_koi           	none                                           	 5021	290.183054	+38.321945	 70.4493980639	 11.1713317814	 0.858312	 0.987782	   13.425	    0.022	   13.041	    0.026	   12.971	    0.033	2MASS         	         	         	         	         	         	         	         	         	         	         	         	         	         	         	   12.924	    0.026	   12.924	    0.026	-1	1	    0.700	  -17.000	KIC                 	    0.062	RJCE_WISE        	    0.062	    0.154	          0	          0	          0	          0	-2147483647	  27.97	       4	2015-04-30T07:55:49	2457142.860	          	          	 0.000000	                  	        	       	        	       	   11.62716	    0.09335	   26.778	 15.1510	 5659.0	 4.676	-0.419	   11.62716	   0.06203	   26.778	   25.07	  23.40	 1.0613e+00	 1	   0.000	   0.000	   0.000	   0
+ 2312358	2M19204393+3819190 	2M19204393+3819190     	apogee.apo25m.dr17.7561.57265.221                       	apVisit-dr17-7561-57265-221.fits             	221	 7	        7561    	57265	apo25m	apogee2       	K21_071+10         	kep_koi           	none                                           	 5021	290.183054	+38.321945	 70.4493980639	 11.1713317814	 0.842615	 0.962558	   13.425	    0.022	   13.041	    0.026	   12.971	    0.033	2MASS         	         	         	         	         	         	         	         	         	         	         	         	         	         	         	   12.924	    0.026	   12.924	    0.026	-1	1	    0.700	  -17.000	KIC                 	    0.062	RJCE_WISE        	    0.062	    0.154	          0	          0	          0	          0	-2147483647	  30.06	       4	2015-08-31T06:10:43	2457265.792	          	          	 0.000000	                  	        	       	        	       	   35.04328	    0.08494	   26.075	 -8.9683	 5659.0	 4.676	-0.419	   35.04329	   0.02974	   26.075	   24.55	  23.24	 1.0932e+00	 1	   0.000	   0.000	   0.000	   0
+ 2312359	2M19204393+3819190 	2M19204393+3819190     	apogee.apo25m.dr17.7561.57701.212                       	apVisit-dr17-7561-57701-212.fits             	212	 9	        7561    	57701	apo25m	apogee2       	K21_071+10         	kep_koi           	none                                           	 5021	290.183054	+38.321945	 70.4493980639	 11.1713317814	 0.800676	 0.944562	   13.425	    0.022	   13.041	    0.026	   12.971	    0.033	2MASS         	         	         	         	         	         	         	         	         	         	         	         	         	         	         	   12.924	    0.026	   12.924	    0.026	-1	1	    0.700	  -17.000	KIC                 	    0.062	RJCE_WISE        	    0.062	    0.154	          0	          0	          0	          0	-2147483647	  19.08	       0	2016-11-09T00:51:55	2457701.553	          	          	 0.000000	                  	        	       	        	       	   51.65034	    0.13955	   36.799	-14.8510	 5659.0	 4.676	-0.419	   51.65034	   0.05696	   36.799	   24.79	  24.10	 9.9312e-01	 1	   0.000	   0.000	   0.000	   0
+ 2312360	2M19204393+3819190 	2M19204393+3819190     	apogee.apo25m.dr17.8580.57831.215                       	apVisit-dr17-8580-57831-215.fits             	215	 9	        8580    	57831	apo25m	apogee2       	K21_071+10         	kep_koi           	none                                           	 5021	290.183054	+38.321945	 70.4493980639	 11.1713317814	 0.615965	 0.864944	   13.425	    0.022	   13.041	    0.026	   12.971	    0.033	2MASS         	         	         	         	         	         	         	         	         	         	         	         	         	         	         	   12.924	    0.026	   12.924	    0.026	-1	1	    0.700	  -17.000	KIC                 	    0.062	RJCE_WISE        	    0.062	    0.154	          0	          0	          0	          0	-2147483647	  14.43	       0	2017-03-19T11:24:59	2457831.993	          	          	 0.000000	                  	        	       	        	       	   22.74799	    0.17565	   35.485	 12.7368	 5659.0	 4.676	-0.419	   22.74799	   0.02369	   35.485	   25.87	  23.52	 9.5398e-01	 1	   0.000	   0.000	   0.000	   0
+ 2312361	2M19204393+3819190 	2M19204393+3819190     	apogee.apo25m.dr17.7561.57266.221                       	apVisit-dr17-7561-57266-221.fits             	221	 7	        7561    	57266	apo25m	apogee2       	K21_071+10         	kep_koi           	none                                           	 5021	290.183054	+38.321945	 70.4493980639	 11.1713317814	 0.830743	 0.961435	   13.425	    0.022	   13.041	    0.026	   12.971	    0.033	2MASS         	         	         	         	         	         	         	         	         	         	         	         	         	         	         	   12.924	    0.026	   12.924	    0.026	-1	1	    0.700	  -17.000	KIC                 	    0.062	RJCE_WISE        	    0.062	    0.154	          0	          0	          0	          0	-2147483647	  25.42	       4	2015-09-01T05:53:12	2457266.780	          	          	 0.000000	                  	        	       	        	       	   35.20928	    0.09924	   26.051	 -9.1586	 5659.0	 4.676	-0.419	   35.20928	   0.03391	   26.051	   24.38	  23.24	 1.0718e+00	 1	   0.000	   0.000	   0.000	   0
+ 2312362	2M19204393+3819190 	2M19204393+3819190     	apogee.apo25m.dr17.8630.57562.221                       	apVisit-dr17-8630-57562-221.fits             	221	 1	        8630    	57562	apo25m	apogee2-manga 	K21_071+10         	kep_koi           	none                                           	 5021	290.183054	+38.321945	 70.4493980639	 11.1713317814	 0.828273	 0.928014	   13.425	    0.022	   13.041	    0.026	   12.971	    0.033	2MASS         	         	         	         	         	         	         	         	         	         	         	         	         	         	         	   12.924	    0.026	   12.924	    0.026	-1	1	    0.700	  -17.000	KIC                 	    0.062	RJCE_WISE        	    0.062	    0.154	          0	          0	          0	          0	-2147483647	  20.55	       4	2016-06-23T08:16:14	2457562.868	          	          	 0.000000	                  	        	       	        	       	   15.41941	    0.12009	   22.908	  7.4888	 5659.0	 4.676	-0.419	   15.41940	   0.02376	   22.908	   25.31	  23.25	 1.0550e+00	 1	   0.000	   0.000	   0.000	   0
+ 2312363	2M19204393+3819190 	2M19204393+3819190     	apogee.apo25m.dr17.7561.57294.215                       	apVisit-dr17-7561-57294-215.fits             	215	 8	        7561    	57294	apo25m	apogee2       	K21_071+10         	kep_koi           	none                                           	 5021	290.183054	+38.321945	 70.4493980639	 11.1713317814	 0.781083	 0.961605	   13.425	    0.022	   13.041	    0.026	   12.971	    0.033	2MASS         	         	         	         	         	         	         	         	         	         	         	         	         	         	         	   12.924	    0.026	   12.924	    0.026	-1	1	    0.700	  -17.000	KIC                 	    0.062	RJCE_WISE        	    0.062	    0.154	          0	          0	          0	          0	-2147483647	  29.73	       4	2015-09-29T04:10:36	2457294.703	          	          	 0.000000	                  	        	       	        	       	   39.95770	    0.08619	   26.194	-13.7639	 5659.0	 4.676	-0.419	   39.95770	   0.03519	   26.194	   24.35	  23.25	 1.1053e+00	 1	   0.000	   0.000	   0.000	   0
+ 2312364	2M19204393+3819190 	2M19204393+3819190     	apogee.apo25m.dr17.8631.57554.221                       	apVisit-dr17-8631-57554-221.fits             	221	 5	        8631    	57554	apo25m	apogee2-manga 	K21_071+10         	kep_koi           	none                                           	 5021	290.183054	+38.321945	 70.4493980639	 11.1713317814	 0.821730	 0.948002	   13.425	    0.022	   13.041	    0.026	   12.971	    0.033	2MASS         	         	         	         	         	         	         	         	         	         	         	         	         	         	         	   12.924	    0.026	   12.924	    0.026	-1	1	    0.700	  -17.000	KIC                 	    0.062	RJCE_WISE        	    0.062	    0.154	          0	          0	          0	          0	-2147483647	  20.22	       4	2016-06-15T07:12:07	2457554.812	          	          	 0.000000	                  	        	       	        	       	   13.21078	    0.12191	   22.507	  9.2958	 5659.0	 4.676	-0.419	   13.21078	   0.08331	   22.507	   26.05	  23.24	 1.0248e+00	 1	   0.000	   0.000	   0.000	   0
+ 2312365	2M19204393+3819190 	2M19204393+3819190     	apogee.apo25m.dr17.8580.57471.218                       	apVisit-dr17-8580-57471-218.fits             	218	 9	        8580    	57471	apo25m	apogee2       	K21_071+10         	kep_koi           	none                                           	 5021	290.183054	+38.321945	 70.4493980639	 11.1713317814	 0.794816	 0.918330	   13.425	    0.022	   13.041	    0.026	   12.971	    0.033	2MASS         	         	         	         	         	         	         	         	         	         	         	         	         	         	         	   12.924	    0.026	   12.924	    0.026	-1	1	    0.700	  -17.000	KIC                 	    0.062	RJCE_WISE        	    0.062	    0.154	          0	          0	          0	          0	-2147483647	  17.37	       4	2016-03-24T11:51:04	2457472.005	          	          	 0.000000	                  	        	       	        	       	   11.03207	    0.14268	   24.430	 13.3980	 5659.0	 4.676	-0.419	   11.03207	   0.12506	   24.430	   26.29	  23.24	 9.9553e-01	 1	   0.000	   0.000	   0.000	   0
+ 2321421	2M19233871+4035500 	2M19233871+4035500     	apogee.apo25m.dr17.6997.56457.151                       	apVisit-dr17-6997-56457-151.fits             	151	 6	        6997    	56457	apo25m	apogee        	K17_072+13         	apogee            	none                                           	 4465	290.911302	+40.597240	 72.7882417008	 11.6582752971	 0.675195	 0.861621	   11.498	    0.022	   10.972	    0.022	   10.878	    0.019	2MASS         	         	         	         	         	         	         	         	         	         	         	         	         	         	         	   10.868	    0.020	   10.868	    0.020	-1	1	   10.100	   -0.700	UCAC4               	    0.050	RJCE_WISE        	    0.050	    0.109	-2013265920	          0	          0	          0	          0	  37.42	       0	2013-06-14T10:44:03	2456457.959	          	          	 0.000000	                  	        	       	        	       	  -16.72017	    0.04680	   -7.579	  9.1407	 5055.7	 3.308	-0.219	  -16.72017	   0.01705	   -7.579	   21.24	  19.49	 1.1933e+00	 1	   0.000	   0.000	   0.000	   0
+ 2321422	2M19233871+4035500 	2M19233871+4035500     	apogee.apo25m.dr17.6997.56456.151                       	apVisit-dr17-6997-56456-151.fits             	151	 6	        6997    	56456	apo25m	apogee        	K17_072+13         	apogee            	none                                           	 4465	290.911302	+40.597240	 72.7882417008	 11.6582752971	 0.682322	 0.860956	   11.498	    0.022	   10.972	    0.022	   10.878	    0.019	2MASS         	         	         	         	         	         	         	         	         	         	         	         	         	         	         	   10.868	    0.020	   10.868	    0.020	-1	1	   10.100	   -0.700	UCAC4               	    0.050	RJCE_WISE        	    0.050	    0.109	-2013265920	          0	          0	          0	          0	  66.98	       0	2013-06-13T10:20:27	2456456.948	          	          	 0.000000	                  	        	       	        	       	  -16.86115	    0.02781	   -7.513	  9.3483	 5055.7	 3.308	-0.219	  -16.86115	   0.02074	   -7.513	   21.44	  19.49	 1.4924e+00	 1	   0.000	   0.000	   0.000	   0
+ 2428191	2M19584227+4051233 	2M19584227+4051233     	apogee.apo25m.dr17.7025.56464.169                       	apVisit-dr17-7025-56464-169.fits             	169	 5	        7025    	56464	apo25m	apogee        	K19_076+07         	apogee            	none                                           	 4466	299.676147	+40.856487	 76.2197451306	  5.9433346057	 0.703237	 0.869245	   10.723	    0.021	   10.290	    0.022	   10.170	    0.017	2MASS         	         	         	         	         	         	         	         	         	         	         	         	         	         	         	   10.234	    0.022	   10.234	    0.022	-1	1	   10.900	    5.000	UCAC4               	    0.006	RJCE_WISE        	    0.006	    0.322	-1744830464	          0	          0	          0	          0	 101.62	       0	2013-06-21T09:49:46	2456464.939	          	          	 0.000000	                  	        	       	        	       	  -57.02164	    0.02673	  -46.098	 10.9239	 5360.3	 3.905	-0.151	  -57.02164	   0.02861	  -46.098	   22.37	  20.63	 4.5527e+00	 1	   0.000	   0.000	   0.000	   0
+
+
+#RESOURCE=yCat_5162
+#Name: V/162
+#Title: LAMOST DR11 catalogs (Luo+, 2026)
+#INFO	ivoid=ivo://cds.vizier/v/162	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/v/162	    IVOID of underlying data collection
+#INFO	creator=Luo A.-L.	    First author or institution
+#INFO	cites=2026RAA..in.prep..L	    Article or Data origin sources
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/V/162	    Dataset landing page
+#INFO	publication_date=2026-07-28	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	V_162_dr11sl:
+#Name: V/162/dr11sl
+#Title: LAMOST LRS A, F, G and K Star Catalog
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	sp	(A2)	Display the LAMOST spectrum	[ucd=meta.ref.url]
+#Column	ObsID	(I10)	[101001/1128116245] Unique Spectra ID (obsid)	[ucd=meta.id]
+#Column	uID	(A15)	Unique source identifier calculated with the "uRA" and "uDE" given in table dr11mel (uid)	[ucd=meta.id;meta.main]
+#Column	gpID	(I19)	Source identifier in the survey of origin (gp_id) (G1)	[ucd=meta.id]
+#Column	Target	(A19)	Target Designation, JHHMMSS.ss+DDMMSS.s (designation)	[ucd=meta.id]
+#Column	Obs.Date	(A10)	Target Observation Date (obsdate)	[ucd=time.epoch;obs]
+#Column	LMJD	(I5)	[55859/60111] Local Modified Julian Day (lmjd)	[ucd=time.epoch]
+#Column	MJD	(I5)	[55858/60110] Modified Julian Day (mjd)	[ucd=time.epoch]
+#Column	PlanID	(a20)	Plan Name (planid)	[ucd=obs.field]
+#Column	spID	(I2)	[1/16] Spectrograph ID (spid)	[ucd=meta.id;instr]
+#Column	FiberID	(I3)	[1/250] Fiber ID (fiberid)	[ucd=meta.id]
+#Column	RAJ2000	(F10.6)	Fiber Pointing Right Ascension (J2000) (ra_obs)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F10.6)	Fiber Pointing Declination (J2000) (dec_obs)	[ucd=pos.eq.dec;meta.main]
+#Column	snru	(F8.2)	[0/999]? S/N of u filter (snru)	[ucd=stat.snr]
+#Column	snrg	(F8.2)	[1/999]? S/N of g filter (snrg)	[ucd=stat.snr]
+#Column	snrr	(F8.2)	[0/999]? S/N of r filter (snrr)	[ucd=stat.snr]
+#Column	snri	(F8.2)	[0/999]? S/N of i filter (snri)	[ucd=stat.snr]
+#Column	snrz	(F8.2)	[0/999]? S/N of z filter (snrz)	[ucd=stat.snr]
+#Column	Class	(A4)	[STAR] Spectral Type (class)	[ucd=src.class]
+#Column	subClass	(A2)	Stellar Sub-Class (subclass) (4)	[ucd=src.class]
+#Column	z	(F13.10)	[-0.002/0.002] Redshift (z) (G3)	[ucd=src.redshift]
+#Column	e_z	(F16.10)	[0/4e-4]? Redshift Uncertainty (z_err) (G3)	[ucd=stat.error;src.redshift]
+#Column	PanSTARRS	(I18)	? The objID in the Pan-STARRS (II/349) catalog (ps_ID)	[ucd=meta.id]
+#Column	gmag	(F9.6)	[-999/28.3]? Pan-STARRS g band magnitude (mag_ps_g) (G2)	[ucd=phot.mag;em.opt.B]
+#Column	rmag	(F9.6)	[-999/25.4]? Pan-STARRS r band magnitude (mag_ps_r) (G2)	[ucd=phot.mag;em.opt.R]
+#Column	imag	(F9.6)	[-999/28.7]? Pan-STARRS i band magnitude (mag_ps_i) (G2)	[ucd=phot.mag;em.opt.I]
+#Column	zmag	(F9.6)	[-999/27.8]? Pan-STARRS z band magnitude (mag_ps_z) (G2)	[ucd=phot.mag;em.opt.I]
+#Column	ymag	(F9.6)	[-999/26.4]? Pan-STARRS y band magnitude (mag_ps_y) (G2)	[ucd=phot.mag;em.IR.J]
+#Column	GaiaDR3	(I19)	? Gaia DR3 (I/355) source identifier (gaia_source_id)	[ucd=meta.id]
+#Column	Gmag	(F9.6)	[5/23]? G-band mean magnitude from Gaia DR3 (I/355) catalog (gaia_g_mean_mag)	[ucd=phot.mag;em.opt]
+#Column	FiberType	(A5)	Fiber Type of target (fibertype) (1)	[ucd=meta.note]
+#Column	offsets	(I1)	[0/1] Whether there is a fiber offset during observation (0=No, 1=Yes) (offsets) (3)	[ucd=meta.code]
+#Column	offsetsv	(F6.3)	[0/9]? If the "offsets" field is true, "offsetsv" gives the offset distance from the target's coordinator in input catalog (table dr11il) (offsets_v) (G5)	[ucd=pos;arith.diff]
+#Column	RAOdeg	(F10.6)	Right Ascension from input catalog (table dr11il) (ra)	[ucd=pos.eq.ra]
+#Column	DEOdeg	(F10.6)	Declination from input catalog (table dr11il) (dec)	[ucd=pos.eq.dec]
+#Column	Teff	(F8.2)	[3241/13500] Effective temperature obtained by the LASP (teff) (2)	[ucd=phys.temperature.effective;meta.modelled]
+#Column	e_Teff	(F8.2)	? Teff uncertainty (teff_err)	[ucd=stat.error;phys.temperature.effective]
+#Column	logg	(F6.3)	[-0.22/4.9] Surface gravity obtained by the LASP (in dex) (logg) (2)	[ucd=phys.gravity;meta.modelled]
+#Column	e_logg	(F9.3)	? logg uncertainty (in dex) (logg_err)	[ucd=stat.error]
+#Column	[Fe/H]	(F6.3)	[-2.5/1] Metallicity obtained by the LASP (in dex) (feh) (2)	[ucd=phys.abund.Z;meta.modelled]
+#Column	e_[Fe/H]	(F9.3)	? Uncertainty (in dex) (feh_err)	[ucd=stat.error;phys.abund.Fe]
+#Column	RV	(F7.2)	[-499.7/497.9] Heliocentric radial velocity obtained by the LASP (rv) (2)	[ucd=spect.dopplerVeloc;pos.heliocentric;meta.modelled]
+#Column	e_RV	(F8.2)	? RV uncertainty (rv_err)	[ucd=stat.error]
+#Column	alpha	(F12.6)	[-0.6/0.6]? Alpha element abundance obtained by the LASP (in dex) (alpha_m) (2)	[ucd=phot.color;em.opt.V;em.line.Halpha]
+#Column	e_alpha	(F12.6)	? alpha uncertainty (in dex) (alpha_m_err)	[ucd=stat.error;pos.eq.ra]
+#Column	vsini	(F9.3)	[110/350]? Projected rotation velocity obtained by the LASP (vsini_lasp) (2)	[ucd=phys.veloc.rotat;meta.modelled]
+recno	sp	ObsID	uID	gpID	Target	Obs.Date	LMJD	MJD	PlanID	spID	FiberID	RAJ2000	DEJ2000	snru	snrg	snrr	snri	snrz	Class	subClass	z	e_z	PanSTARRS	gmag	rmag	imag	zmag	ymag	GaiaDR3	Gmag	FiberType	offsets	offsetsv	RAOdeg	DEOdeg	Teff	e_Teff	logg	e_logg	[Fe/H]	e_[Fe/H]	RV	e_RV	alpha	e_alpha	vsini
+ 	 	 	 	 	 	"Y:M:D"	d	d	 	 	 	deg	deg	 	 	 	 	 	 	 	 	 	 	mag	mag	mag	mag	mag	 	mag	 	 	arcsec	deg	deg	K	K	[cm/s2]	[cm/s2]	[-]	[-]	km/s	km/s	 	 	km/s
+--------	--	----------	---------------	-------------------	-------------------	----------	-----	-----	--------------------	--	---	----------	----------	--------	--------	--------	--------	--------	----	--	-------------	----------------	------------------	---------	---------	---------	---------	---------	-------------------	---------	-----	-	------	----------	----------	--------	--------	------	---------	------	---------	-------	--------	------------	------------	---------
+  406631	sp	  52413013	G14085251607121	2052494368884003840	J193605.10+394928.4	2012-06-15	56094	56093	kepler05B56094      	13	 13	294.021250	 39.824583	    0.00	    6.29	   12.12	   19.64	   15.12	STAR	K5	-0.0001072742	    0.0000231827	155792940205770859	-999.0000	-999.0000	18.136700	-999.0000	-999.0000	2052494368884003840	13.284863	Obj  	0	 0.000	294.021250	 39.824583	 4365.61	  120.35	 4.461	    0.203	-0.396	    0.133	 -32.16	    6.95	            	            	
+  408589	sp	  52508149	L14080067223444	           52508149	J192959.23+382745.6	2012-06-15	56094	56093	kepler05B56094_2    	 8	149	292.496792	 38.462694	   18.41	  139.81	  211.01	  269.63	  222.96	STAR	G7	-0.0000551048	    0.0000548046	154152924972245794	-999.0000	-999.0000	14.657100	-999.0000	-999.0000	2051945850018200448	12.339108	Obj  	0	 0.000	292.496792	 38.462694	 5908.88	  101.72	 3.999	    0.136	-0.057	    0.076	 -16.52	   16.43	            	            	
+ 1342939	sp	 157206195	G14058577016016	2086464673973284736	J195236.27+475526.0	2013-09-14	56550	56549	KP194045N483045V02  	 6	195	298.151133	 47.923894	   27.83	   76.77	   84.44	   99.99	   84.28	STAR	G0	-0.0002826289	    0.0000138763	165502981509339539	14.046600	15.038700	13.589000	13.478400	13.428900	2086464673973284736	13.659314	Obj  	0	 0.000	298.151133	 47.923894	 5680.15	   30.97	 3.974	    0.044	-0.679	    0.026	 -84.73	    4.16	    0.299095	    0.009831	
+ 1370180	sp	 158805036	G14063939842120	2079141067539129472	J195631.24+444440.8	2013-09-25	56561	56560	KP195920N454621V01  	 5	 36	299.130208	 44.744667	   92.99	  324.77	  366.96	  401.43	  287.92	STAR	A6	-0.0000205142	    0.0000068381	161692991304104561	14.383100	-999.0000	12.630500	-999.0000	-999.0000	2079141067539129472	11.602900	Obj  	0	 0.000	299.130208	 44.744667	 8086.78	   11.24	 3.997	    0.014	-0.166	    0.006	  -6.15	    2.05	            	            	
+ 1381274	sp	 159602248	G14081802572511	2102202464934586752	J191557.97+411322.9	2013-09-26	56562	56561	KP192102N424113V02  	 2	248	288.991583	 41.223028	   39.39	  119.36	  168.13	  201.96	  140.60	STAR	G0	-0.0000843250	    0.0000118082	157462889912328348	-999.0000	-999.0000	-999.0000	-999.0000	-999.0000	2102202464934586752	12.679776	Obj  	0	 0.000	288.991583	 41.223028	 5955.22	   23.26	 4.024	    0.032	-0.108	    0.018	 -25.28	    3.54	   -0.127789	    0.011148	
+ 1382731	sp	 159611238	G14083857304892	2126983842117404672	J192133.16+442808.4	2013-09-26	56562	56561	KP192102N424113V02  	11	238	290.388167	 44.469000	    6.82	   37.10	   58.49	   72.77	   47.58	STAR	G1	-0.0001866958	    0.0000195802	161362903881443466	14.011600	13.597200	13.486000	13.426900	13.395100	2126983842117404672	13.603016	Obj  	0	 0.000	290.388167	 44.469000	 5925.15	   45.28	 3.789	    0.061	 0.153	    0.043	 -55.97	    5.87	   -0.049640	    0.027846	
+ 2405372	sp	 238008006	G14031981936135	2107224484293049472	J185530.19+455908.8	2014-05-02	56780	56779	KP185111N464417V01  	 8	  6	283.875792	 45.985778	    8.24	   47.83	   85.53	   97.76	   67.73	STAR	F7	-0.0000749852	    0.0000149103	163182838759554338	-999.0000	-999.0000	-999.0000	-999.0000	-999.0000	2107224484293049472	11.574818	Obj  	0	 0.000	283.875792	 45.985778	 6148.47	   32.89	 3.932	    0.047	-0.253	    0.029	 -22.48	    4.47	   -0.007584	    0.018725	
+ 2418707	sp	 241010081	G14029956266207	2130428543325774208	J190955.51+463654.2	2014-05-20	56798	56797	KP192314N471144V01  	10	 81	287.481292	 46.615083	    3.35	   19.82	   35.78	   46.65	   33.78	STAR	G3	-0.0003017421	    0.0000213481	163932874810959483	18.336300	-999.0000	-999.0000	-999.0000	-999.0000	2130428543325774208	13.534214	Obj  	0	 0.000	287.481292	 46.615083	 5361.36	   76.48	 3.547	    0.123	-0.690	    0.081	 -90.46	    6.40	    0.293173	    0.025256	
+ 2418958	sp	 241013010	G14077266074685	2128645616504761984	J193605.13+475531.4	2014-05-20	56798	56797	KP192314N471144V01  	13	 10	294.021375	 47.925389	    6.61	   80.28	  152.21	  178.78	  143.34	STAR	K1	-0.0000446642	    0.0000106407	165512940218141017	-999.0000	-999.0000	-999.0000	-999.0000	-999.0000	2128645616504761984	11.775299	Obj  	0	 0.000	294.021375	 47.925389	 5033.86	   23.65	 3.513	    0.033	 0.050	    0.020	 -13.39	    3.19	    0.067177	    0.035175	
+ 2481163	sp	 249201185	G14029956266207	2130428543325774208	J190955.51+463654.2	2014-09-18	56919	56918	KP190651N485531V01  	 1	185	287.481292	 46.615083	   26.43	   99.88	  143.64	  138.50	  105.64	STAR	G3	-0.0003613833	    0.0000116414	163932874810959483	18.336300	-999.0000	-999.0000	-999.0000	-999.0000	2130428543325774208	13.534214	Obj  	0	 0.000	287.481292	 46.615083	 5432.66	   24.40	 3.717	    0.034	-0.670	    0.020	-108.34	    3.49	    0.284797	    0.008395	
+ 2481857	sp	 249205172	G14031068272600	2131133948754549376	J190621.90+481313.0	2014-09-18	56919	56918	KP190651N485531V01  	 5	172	286.591250	 48.220278	   43.06	  173.26	  246.22	  265.08	  176.77	STAR	G2	 0.0000398943	    0.0000124753	165862865908654836	-999.0000	-999.0000	-999.0000	-999.0000	-999.0000	2131133948754549376	12.955499	Obj  	0	 0.000	286.591250	 48.220278	 5967.11	   21.48	 4.081	    0.028	-0.163	    0.015	  11.96	    3.74	   -0.106713	    0.012664	
+ 3516726	sp	 347109059	G14031068272600	2131133948754549376	J190621.90+481312.9	2015-05-20	57163	57162	HD190126N465605V01  	 9	 59	286.591265	 48.220267	   18.33	   67.55	  115.80	  125.39	   83.68	STAR	G2	 0.0000277525	    0.0000118749	165862865908654836	-999.0000	-999.0000	-999.0000	-999.0000	-999.0000	2131133948754549376	12.955499	Obj  	0	 0.000	286.591265	 48.220267	 5968.86	   26.66	 4.040	    0.038	-0.164	    0.023	   8.32	    3.56	   -0.032228	    0.011788	
+ 3535671	sp	 350901185	G14029956266207	2130428543325774208	J190955.44+463654.2	2015-05-30	57173	57172	KP190651N485531V02  	 1	185	287.481033	 46.615081	    5.62	   25.85	   28.59	   32.20	   22.64	STAR	G3	-0.0003620838	    0.0000306212	163932874810959483	18.336300	-999.0000	-999.0000	-999.0000	-999.0000	2130428543325774208	13.534214	Obj  	0	 0.000	287.481033	 46.615081	 5465.28	   92.33	 3.870	    0.141	-0.634	    0.095	-108.55	    9.18	    0.238819	    0.026720	
+ 3536184	sp	 350905172	G14031068272600	2131133948754549376	J190621.89+481312.9	2015-05-30	57173	57172	KP190651N485531V02  	 5	172	286.591220	 48.220268	   14.82	   78.32	  127.96	  140.99	   97.35	STAR	G2	 0.0000571729	    0.0000122418	165862865908654836	-999.0000	-999.0000	-999.0000	-999.0000	-999.0000	2131133948754549376	12.955499	Obj  	0	 0.000	286.591220	 48.220268	 6006.44	   27.25	 4.148	    0.038	-0.135	    0.023	  17.14	    3.67	   -0.038016	    0.010250	
+ 3538222	sp	 351005172	G14031068272600	2131133948754549376	J190621.95+481312.7	2015-05-30	57173	57172	KP190651N485531V03  	 5	172	286.591496	 48.220219	   15.63	   78.27	  126.00	  136.22	   94.59	STAR	G2	 0.0000519026	    0.0000130424	165862865908654836	-999.0000	-999.0000	-999.0000	-999.0000	-999.0000	2131133948754549376	12.955499	Obj  	0	 0.000	286.591496	 48.220219	 5973.29	   29.04	 4.117	    0.041	-0.159	    0.024	  15.56	    3.91	   -0.056665	    0.010111	
+ 3628346	sp	 362806195	G14058577016016	2086464673973284736	J195236.23+475526.5	2015-10-01	57297	57296	KP194045N483045V04  	 6	195	298.150970	 47.924030	   18.73	   78.40	  113.06	  128.42	   88.20	STAR	G2	-0.0002865649	    0.0000124753	165502981509339539	14.046600	15.038700	13.589000	13.478400	13.428900	2086464673973284736	13.659314	Obj  	0	 0.000	298.150970	 47.924030	 5704.29	   27.82	 3.997	    0.039	-0.637	    0.023	 -85.91	    3.74	    0.249194	    0.010880	
+ 3687407	sp	 365808006	G14031981936135	2107224484293049472	J185530.18+455908.8	2015-10-06	57302	57301	KP185111N464417V04  	 8	  6	283.875790	 45.985779	   18.48	   86.37	  122.87	  157.45	  120.69	STAR	F7	-0.0000585739	    0.0000126754	163182838759554338	-999.0000	-999.0000	-999.0000	-999.0000	-999.0000	2107224484293049472	11.574818	Obj  	0	 0.000	283.875790	 45.985779	 6145.07	   27.78	 3.892	    0.039	-0.221	    0.023	 -17.56	    3.80	   -0.039061	    0.010343	
+ 3721508	sp	 369001120	G14080259433692	2101511902914393600	J192338.70+403550.0	2015-10-11	57307	57306	KP192102N424113V03  	 1	120	290.911290	 40.597240	    2.59	   16.01	   32.91	   38.11	   28.78	STAR	G5	-0.0000535370	    0.0000170118	156712909114117668	-999.0000	-999.0000	-999.0000	-999.0000	-999.0000	2101511902914393600	13.104795	Obj  	0	 0.000	290.911290	 40.597240	 4915.67	   67.92	 3.178	    0.112	-0.071	    0.073	 -16.05	    5.10	            	            	
+ 3723381	sp	 369012114	G14086921691428	2126296058934723456	J193132.15+440409.1	2015-10-11	57307	57306	KP192102N424113V03  	12	114	292.883970	 44.069199	   34.90	  114.00	  128.33	  152.58	  109.16	STAR	F5	 0.0000537705	    0.0000117081	160882928842404018	-999.0000	-999.0000	14.342800	-999.0000	-999.0000	2126296058934723456	12.199869	Obj  	0	 0.000	292.883970	 44.069199	 6369.43	   23.41	 4.172	    0.032	-0.477	    0.018	  16.12	    3.51	    0.072012	    0.005447	
+ 3740530	sp	 369810208	G14083030951972	2099409602320728320	J191557.84+382749.8	2015-10-12	57308	57307	KP192409N391242V02  	10	208	288.991013	 38.463861	   17.20	   64.42	   89.69	  106.67	   74.26	STAR	F5	-0.0001263541	    0.0000132425	154152889907366756	-999.0000	-999.0000	-999.0000	-999.0000	17.089500	2099409602320728320	14.029622	Obj  	0	 0.000	288.991013	 38.463861	 6135.11	   29.72	 4.070	    0.042	-0.742	    0.025	 -37.88	    3.97	    0.201597	    0.008531	
+ 5407963	sp	 581813031	G14083857304892	2126983842117404672	J192133.15+442808.4	2017-06-15	57920	57919	KP190808N440210V06  	13	 31	290.388150	 44.469002	    2.85	   27.25	   47.97	   35.13	   29.88	STAR	G2	-0.0001610781	    0.0000149103	161362903881443466	14.011600	13.597200	13.486000	13.426900	13.395100	2126983842117404672	13.603016	Obj  	0	 0.000	290.388150	 44.469002	 5935.79	   43.23	 3.848	    0.065	 0.158	    0.044	 -48.29	    4.47	   -0.163504	    0.024692	
+ 5469167	sp	 594203024	G14077266074685	2128645616504761984	J193605.13+475531.3	2017-10-23	58050	58049	KP194045N483045V06  	 3	 24	294.021390	 47.925388	   40.45	  215.02	  345.49	  440.12	  354.92	STAR	K1	-0.0000471326	    0.0000250507	165512940218141017	-999.0000	-999.0000	-999.0000	-999.0000	-999.0000	2128645616504761984	11.775299	Obj  	0	 0.000	294.021390	 47.925388	 5049.61	   41.31	 3.527	    0.052	 0.077	    0.025	 -14.13	    7.51	    0.121353	    0.048656	
+ 5470264	sp	 594210210	L14078275723725	          594210210	J193047.49+475251.8	2017-10-23	58050	58049	KP194045N483045V06  	10	210	292.697880	 47.881081	    6.24	   37.45	   56.79	   69.96	   48.55	STAR	G7	-0.0002207861	    0.0000165781	165452926981288329	16.674000	-999.0000	14.692600	-999.0000	-999.0000	2128505978527060864	14.888645	Obj  	0	 0.000	292.697880	 47.881081	 5417.93	   38.11	 4.464	    0.051	 0.068	    0.036	 -66.19	    4.97	    0.135017	    0.030209	
+ 7875511	sp	1123909075	G14031068272600	2131133948754549376	J190621.90+481312.9	2023-05-13	60078	60077	HD190126N465605V02  	 9	 75	286.591265	 48.220267	   18.91	   75.29	  112.38	  127.95	   84.19	STAR	G0	 0.0000366921	    0.0000168450	165862865908654836	-999.0000	-999.0000	-999.0000	-999.0000	-999.0000	2131133948754549376	12.955499	Obj  	0	 0.000	286.591265	 48.220267	 6016.85	   37.66	 4.154	    0.053	-0.160	    0.032	  11.00	    5.05	   -0.197620	    0.015343	
+
+#Table	V_162_dr11ml:
+#Name: V/162/dr11ml
+#Title: LAMOST LRS Catalog of gM, dM, and sdM Stars
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	sp	(A2)	Display the LAMOST spectrum	[ucd=meta.ref.url]
+#Column	ObsID	(I10)	[101007/1128116236] Unique Spectra ID (obsid)	[ucd=meta.id]
+#Column	uID	(A15)	Unique source identifier calculated with the "uRA" and "uDE" given in table dr11mel (uid)	[ucd=meta.id;meta.main]
+#Column	gpID	(I19)	Source identifier in the survey of origin (gp_id) (G1)	[ucd=meta.id]
+#Column	Target	(A19)	Target Designation, JHHMMSS.ss+DDMMSS.s (designation)	[ucd=meta.id]
+#Column	Obs.Date	(A10)	Target Observation Date (obsdate)	[ucd=time.epoch;obs]
+#Column	LMJD	(I5)	[55859/60111] Local Modified Julian Day (lmjd)	[ucd=time.epoch]
+#Column	MJD	(I5)	[55858/60110] Modified Julian Day (mjd)	[ucd=time.epoch]
+#Column	PlanID	(a20)	Plan Name (planid)	[ucd=obs.field]
+#Column	spID	(I2)	[1/16] Spectrograph ID (spid)	[ucd=meta.id;instr]
+#Column	FiberID	(I3)	[1/250] Fiber ID (fiberid)	[ucd=meta.id]
+#Column	RAJ2000	(F10.6)	Fiber Pointing Right Ascension (J2000) (ra_obs)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F10.6)	Fiber Pointing Declination (J2000) (dec_obs)	[ucd=pos.eq.dec;meta.main]
+#Column	snru	(F8.2)	[0/999]? S/N of u filter (snru)	[ucd=stat.snr]
+#Column	snrg	(F8.2)	[0/999]? S/N of g filter (snrg)	[ucd=stat.snr]
+#Column	snrr	(F8.2)	[0/999]? S/N of r filter (snrr)	[ucd=stat.snr]
+#Column	snri	(F8.2)	[0/999]? S/N of i filter (snri)	[ucd=stat.snr]
+#Column	snrz	(F8.2)	[0/999]? S/N of z filter (snrz)	[ucd=stat.snr]
+#Column	Class	(A4)	[STAR] Spectral Type (class)	[ucd=src.class]
+#Column	subClass	(A4)	Stellar Sub-Class (subclass) (1)	[ucd=src.class]
+#Column	z	(F16.10)	[-9999/4.56]? Redshift estimated by the LAMOST 1D pipeline (z) (G3)	[ucd=src.redshift]
+#Column	e_z	(F16.10)	[-9999/46883]? Redshift uncertainty estimated by the LAMOST 1D pipeline (z_err) (G3)	[ucd=stat.error;src.redshift]
+#Column	PanSTARRS	(I18)	? The objID in the Pan-STARRS (II/349) catalog (ps_ID)	[ucd=meta.id]
+#Column	gmag	(F9.6)	[-999/28.4]? Pan-STARRS g band magnitude (mag_ps_g) (G2)	[ucd=phot.mag;em.opt.B]
+#Column	rmag	(F9.6)	[-999/22.92]? Pan-STARRS r band magnitude (mag_ps_r) (G2)	[ucd=phot.mag;em.opt.R]
+#Column	imag	(F9.6)	[-999/27.9]? Pan-STARRS i band magnitude (mag_ps_i) (G2)	[ucd=phot.mag;em.opt.I]
+#Column	zmag	(F9.6)	[-999/26.3]? Pan-STARRS z band magnitude (mag_ps_z) (G2)	[ucd=phot.mag;em.opt.I]
+#Column	ymag	(F9.6)	[-999/24.6]? Pan-STARRS y band magnitude (mag_ps_y) (G2)	[ucd=phot.mag;em.IR.J]
+#Column	GaiaDR3	(I19)	? Gaia DR3 (I/355) source identifier (gaia_source_id)	[ucd=meta.id]
+#Column	Gmag	(F9.6)	[4/23]? G-band mean magnitude from Gaia DR3 (I/355) catalog (gaia_g_mean_mag)	[ucd=phot.mag;em.opt]
+#Column	FiberType	(A5)	Fiber Type of target (fibertype) (2)	[ucd=meta.note]
+#Column	offsets	(I1)	[0/1] Whether there is a fiber offset during observation (0=No, 1=Yes) (offsets) (3)	[ucd=meta.code]
+#Column	offsetsv	(F6.3)	[0/9]? If the "offsets" field is true, "offsetsv" gives the offset distance from the target's coordinator in input catalog (table dr11il) (offsets_v) (G5)	[ucd=pos;arith.diff]
+#Column	RAOdeg	(F10.6)	Right Ascension from input catalog (table dr11il) (ra)	[ucd=pos.eq.ra]
+#Column	DEOdeg	(F10.6)	Declination from input catalog (table dr11il) (dec)	[ucd=pos.eq.dec]
+#Column	Teff	(F8.2)	? Effective temperature obtained by the minimum chi-square estimation (teff) (4)	[ucd=phys.temperature.effective;meta.modelled]
+#Column	e_Teff	(F8.2)	? Teff uncertainty estimated with the method LASP used (teff_err)	[ucd=stat.error;phys.temperature.effective]
+#Column	logg	(F9.3)	? Surface gravity obtained by the minimu chi-square estimation (in dex) (logg) (4)	[ucd=phys.gravity;meta.modelled]
+#Column	e_logg	(F9.3)	? logg uncertainty estimated with the method LASP used (in dex) (logg_err)	[ucd=stat.error]
+#Column	Z	(F12.6)	? Metallicity obtained by the minimum chi-square estimation (m_h) (4)	[ucd=phys.abund.Z;meta.modelled]
+#Column	e_Z	(F12.6)	? Metallicity Uncertainty estimated with the method LASP used (m_h_err)	[ucd=stat.error;src.redshift]
+#Column	EWHa	(F12.6)	? Halpha line equivalent width (ewha) (5)	[ucd=spect.line.eqWidth]
+#Column	e_EWHa	(F13.6)	? EWHa uncertainty (ewha_err) (5)	[ucd=stat.error]
+#Column	TiO5	(F12.6)	? Spectral index of TiO5 (tio5) (5)	[ucd=spect.index]
+#Column	CaH2	(F12.6)	? Spectral index of CaH2 (cah2) (5)	[ucd=spect.index]
+#Column	CaH3	(F12.6)	? Spectral index of CaH3 (cah3) (5)	[ucd=spect.index]
+#Column	TiO1	(F12.6)	? Spectral index of TiO1 (tio1) (5)	[ucd=spect.index]
+#Column	TiO2	(F12.6)	? Spectral index of TiO2 (tio2) (5)	[ucd=spect.index]
+#Column	TiO3	(F13.6)	Spectral index of TiO3 (tio3) (5)	[ucd=spect.index]
+#Column	TiO4	(F12.6)	? Spectral index of TiO4 (tio4) (5)	[ucd=spect.index]
+#Column	CaH1	(F12.6)	? Spectral index of CaH1 (cah1) (5)	[ucd=spect.index]
+#Column	CaOH	(F12.6)	? Spectral index of CaOH (caoh) (5)	[ucd=spect.index]
+#Column	e_TiO5	(F13.6)	? TiO5 uncertainty (tio5_err) (5)	[ucd=stat.error]
+#Column	e_CaH2	(F13.6)	? CaH2 uncertainty (cah2_err) (5)	[ucd=stat.error]
+#Column	e_CaH3	(F13.6)	? CaH3 uncertainty (cah3_err) (5)	[ucd=stat.error]
+#Column	e_TiO1	(F13.6)	? TiO1 uncertainty (tio1_err) (5)	[ucd=stat.error]
+#Column	e_TiO2	(F13.6)	? TiO2 uncertainty (tio2_err) (5)	[ucd=stat.error]
+#Column	e_TiO3	(F13.6)	? TiO3 uncertainty (tio3_err) (5)	[ucd=stat.error]
+#Column	e_TiO4	(F13.6)	? TiO4 uncertainty (tio4_err) (5)	[ucd=stat.error]
+#Column	e_CaH1	(F13.6)	? CAH1 uncertainty (cah1_err) (5)	[ucd=stat.error]
+#Column	e_CaOH	(F13.6)	? CaOH uncertainty (caoh_err) (5)	[ucd=stat.error]
+#Column	zeta	(F12.6)	? Metallicity sensitive parameter (zeta) (5)	[ucd=phys.abund.Z]
+#Column	e_zeta	(F13.6)	? zeta uncertainty (zeta_err) (5)	[ucd=stat.error]
+#Column	MA	(F8.2)	[0/1]? Magnetic activity (type) (6)	[ucd=meta.code]
+#Column	NA	(F12.6)	? Line index of Na Line (na) (5)	[ucd=spect.index]
+#Table	V_162_dr11al:
+#Name: V/162/dr11al
+#Title: LAMOST LRS Line-Index Catalog of A Type Stars
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	sp	(A2)	Display the LAMOST spectrum	[ucd=meta.ref.url]
+#Column	ObsID	(I10)	[101013/1128116176] Unique Spectra ID (obsid)	[ucd=meta.id]
+#Column	uID	(A15)	Unique source identifier calculated with the "uRA" and "uDE" given in table dr11mel (uid)	[ucd=meta.id;meta.main]
+#Column	gpID	(I19)	Source identifier in the survey of origin (gp_id) (G1)	[ucd=meta.id]
+#Column	Target	(A19)	Target Designation, JHHMMSS.ss+DDMMSS.s (designation)	[ucd=meta.id]
+#Column	Obs.Date	(A10)	Target Observation Date (obsdate)	[ucd=time.epoch;obs]
+#Column	LMJD	(I5)	[55859/60111] Local Modified Julian Day (lmjd)	[ucd=time.epoch]
+#Column	MJD	(I5)	[55858/60110] Modified Julian Day (mjd)	[ucd=time.epoch]
+#Column	PlanID	(a20)	Plan Name (planid)	[ucd=obs.field]
+#Column	spID	(I2)	[1/16] Spectrograph ID (spid)	[ucd=meta.id;instr]
+#Column	FiberID	(I3)	[1/250] Fiber ID (fiberid)	[ucd=meta.id]
+#Column	RAJ2000	(F10.6)	Fiber Pointing Right Ascension (J2000) (ra_obs)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F10.6)	Fiber Pointing Declination (J2000) (dec_obs)	[ucd=pos.eq.dec;meta.main]
+#Column	snru	(F8.2)	[0/999]? S/N of u filter (snru)	[ucd=stat.snr]
+#Column	snrg	(F8.2)	[0/999]? S/N of g filter (snrg)	[ucd=stat.snr]
+#Column	snrr	(F8.2)	[0/999]? S/N of r filter (snrr)	[ucd=stat.snr]
+#Column	snri	(F8.2)	[0/999]? S/N of i filter (snri)	[ucd=stat.snr]
+#Column	snrz	(F8.2)	[0/999]? S/N of z filter (snrz)	[ucd=stat.snr]
+#Column	Class	(A4)	[STAR] Spectral Type (class)	[ucd=src.class]
+#Column	subClass	(A4)	Stellar Sub-Class (subclass) (1)	[ucd=src.class]
+#Column	z	(F16.10)	[-0.005/2.88]? Redshift (z) (G3)	[ucd=src.redshift]
+#Column	e_z	(F17.10)	[0/186814]? Redshift Uncertainty (z_err) (G3)	[ucd=stat.error;src.redshift]
+#Column	PanSTARRS	(I18)	? The objID in the Pan-STARRS (II/349) catalog (ps_ID)	[ucd=spect.index]
+#Column	gmag	(F9.6)	[-999/28.6]? Pan-STARRS g band magnitude (mag_ps_g) (G2)	[ucd=phot.mag;em.opt.B]
+#Column	rmag	(F9.6)	[-999/23.2]? Pan-STARRS r band magnitude (mag_ps_r) (G2)	[ucd=phot.mag;em.opt.R]
+#Column	imag	(F9.6)	[-999/28.61]? Pan-STARRS i band magnitude (mag_ps_i) (G2)	[ucd=phot.mag;em.opt.I]
+#Column	zmag	(F9.6)	[-999/27.1]? Pan-STARRS z band magnitude (mag_ps_z) (G2)	[ucd=phot.mag;em.opt.I]
+#Column	ymag	(F9.6)	[-999/25.4]? Pan-STARRS y band magnitude (mag_ps_y) (G2)	[ucd=phot.mag;em.IR.J]
+#Column	GaiaDR3	(I19)	? Gaia DR3 (I/355) source identifier (gaia_source_id)	[ucd=meta.id]
+#Column	Gmag	(F9.6)	[6/23]? G-band mean magnitude from Gaia DR3 (I/355) catalog (gaia_g_mean_mag)	[ucd=phot.mag;em.opt]
+#Column	FiberType	(A5)	Fiber Type of target (fibertype) (2)	[ucd=meta.note]
+#Column	offsets	(I1)	[0/1] Whether there is a fiber offset during observation (0=No, 1=Yes) (offsets) (3)	[ucd=meta.code]
+#Column	offsetsv	(F6.3)	[0/9] If the "offsets" field is true, "offsetsv" gives the offset distance from the target's coordinator in input catalog (table dr11il) (offsets_v)	[ucd=pos;arith.diff]
+#Column	RAOdeg	(F10.6)	Right Ascension from input catalog (table dr11il) (ra)	[ucd=pos.eq.ra]
+#Column	DEOdeg	(F10.6)	Declination from input catalog (table dr11il) (dec)	[ucd=pos.eq.dec]
+#Column	KP12	(F10.2)	[-118250/145753] Ca II K line index with band widths of 12{AA} (kp12)	[ucd=spect.index]
+#Column	KP18	(F10.2)	[-118397/139873] Ca II K line index with band widths of 18{AA} (kp18)	[ucd=spect.index]
+#Column	KP6	(F9.2)	[-63852/27334] Ca II K line index with band widths of 6{AA} (kp6)	[ucd=spect.index]
+#Column	Hdelta12	(F9.2)	[-54589/35918] Hdelta Line Index with band widths of 12{AA} (hdelta12)	[ucd=spect.index]
+#Column	Hdelta24	(F9.2)	[-80482/144199] Hdelta Line Index with band widths of 24{AA} (hdelta24)	[ucd=spect.index]
+#Column	Hdelta48	(F10.2)	[-1e+06/144280] Hdelta Line Index with band widths of 48{AA} (hdelta48)	[ucd=spect.index]
+#Column	Hdelta64	(F10.2)	[-1e+06/144312] Hdelta Line Index with band widths of 64{AA} (hdelta64)	[ucd=spect.index]
+#Column	Hgamma12	(F9.2)	[-24449/40101] Hgamma Line Index with band widths of 12{AA} (hgamma12)	[ucd=spect.index;em.line.Hgamma]
+#Column	Hgamma24	(F9.2)	[-49031/39932] Hgamma Line Index with band widths of 24{AA} (hgamma24)	[ucd=spect.index;em.line.Hgamma]
+#Column	Hgamma48	(F10.2)	[-238912/42480] Hgamma Line Index with band widths of 48{AA} (hgamma48)	[ucd=spect.index;em.line.Hgamma]
+#Column	Hgamma54	(F10.2)	[-238964/62075] Hgamma Line Index with band widths of 54{AA} (hgamma54)	[ucd=spect.index;em.line.Hgamma]
+#Column	Hbeta12	(F10.2)	[-109289/19110] Hbeta Line Index with band widths of 12{AA} (hbeta12)	[ucd=spect.index;em.line.Hbeta]
+#Column	Hbeta24	(F10.2)	[-112119/20585] Hbeta Line Index with band widths of 24{AA} (hbeta24)	[ucd=spect.index;em.line.Hbeta]
+#Column	Hbeta48	(F10.2)	[-113648/118876] Hbeta Line Index with band widths of 48{AA} (hbeta48)	[ucd=spect.index;em.line.Hbeta]
+#Column	Hbeta60	(F10.2)	[-114214/119278] Hbeta Line Index with band widths of 60{AA} (hbeta60)	[ucd=spect.index;em.line.Hbeta]
+#Column	Halpha12	(F8.2)	? Halpha Line Index with band widths of 12{AA} (halpha12)	[ucd=spect.index;em.line.Halpha]
+#Column	Halpha24	(F8.2)	? Halpha Line Index with band widths of 24{AA} (halpha24)	[ucd=spect.index;em.line.Halpha]
+#Column	Halpha48	(F9.2)	[-16421/10365] Halpha Line Index with band widths of 48{AA} (halpha48)	[ucd=spect.index;em.line.Halpha]
+#Column	Halpha70	(F9.2)	[-16754/10495] Halpha Line Index with band widths of 70{AA} (halpha70)	[ucd=spect.index;em.line.Halpha]
+#Column	Pa13	(F9.2)	[-50904/27849] Paschen line index from local continuum at 8467.5 with band widths of 13.0{AA} (paschen13)	[ucd=spect.index]
+#Column	Pa142	(F9.2)	[-38106/1e+06] Paschen line index from local continuum at 8598.0 with band widths of 42.0{AA} (paschen142)	[ucd=spect.index]
+#Column	Pa242	(F10.2)	[-598443/290509] Paschen line index from local continuum at 8751.0 with band widths of 42.0{AA} (paschen242)	[ucd=spect.index]
+#Column	HaD0.2	(F8.2)	? Width at 20% below the local continuum of Halpha line (halpha_d02)	[ucd=spect.line.width]
+#Column	HbD0.2	(F8.2)	? Width at 20% below the local continuum of beta line (hbeta_d02)	[ucd=spect.line.width]
+#Column	HgD0.2	(F8.2)	? Width at 20% below the local continuum of Hgamma line (hgamma_d02)	[ucd=spect.line.width]
+#Column	HdD0.2	(F8.2)	? Width at 20% below the local continuum of Hdelta line (hdelta_d02)	[ucd=spect.line.width]
+recno	sp	ObsID	uID	gpID	Target	Obs.Date	LMJD	MJD	PlanID	spID	FiberID	RAJ2000	DEJ2000	snru	snrg	snrr	snri	snrz	Class	subClass	z	e_z	PanSTARRS	gmag	rmag	imag	zmag	ymag	GaiaDR3	Gmag	FiberType	offsets	offsetsv	RAOdeg	DEOdeg	KP12	KP18	KP6	Hdelta12	Hdelta24	Hdelta48	Hdelta64	Hgamma12	Hgamma24	Hgamma48	Hgamma54	Hbeta12	Hbeta24	Hbeta48	Hbeta60	Halpha12	Halpha24	Halpha48	Halpha70	Pa13	Pa142	Pa242	HaD0.2	HbD0.2	HgD0.2	HdD0.2
+ 	 	 	 	 	 	"Y:M:D"	d	d	 	 	 	deg	deg	 	 	 	 	 	 	 	 	 	 	mag	mag	mag	mag	mag	 	mag	 	 	arcsec	deg	deg	0.1nm	0.1nm	0.1nm	0.1nm	0.1nm	0.1nm	0.1nm	0.1nm	0.1nm	0.1nm	0.1nm	0.1nm	0.1nm	0.1nm	0.1nm	0.1nm	0.1nm	0.1nm	0.1nm	0.1nm	0.1nm	0.1nm	0.1nm	0.1nm	0.1nm	0.1nm
+--------	--	----------	---------------	-------------------	-------------------	----------	-----	-----	--------------------	--	---	----------	----------	--------	--------	--------	--------	--------	----	----	----------------	-----------------	------------------	---------	---------	---------	---------	---------	-------------------	---------	-----	-	------	----------	----------	----------	----------	---------	---------	---------	----------	----------	---------	---------	----------	----------	----------	----------	----------	----------	--------	--------	---------	---------	---------	---------	----------	--------	--------	--------	--------
+  138024	sp	 158805036	G14063939842120	2079141067539129472	J195631.24+444440.8	2013-09-25	56561	56560	KP195920N454621V01  	 5	 36	299.130208	 44.744667	   92.99	  324.77	  366.96	  401.43	  287.92	STAR	A6  	   -0.0000205142	     0.0000068381	161692991304104561	14.383100	-999.0000	12.630500	-999.0000	-999.0000	2079141067539129472	11.602900	Obj  	0	 0.000	299.130208	 44.744667	      3.11	      3.01	     2.48	     6.10	    10.69	     14.67	     16.41	     6.45	    10.89	     15.92	     16.75	      5.84	      9.46	     13.79	     14.87	    4.48	    7.58	    11.12	    12.86	     0.30	     1.98	      4.25	   33.73	   37.99	   40.73	   30.51
+
+#Table	V_162_dr11sm:
+#Name: V/162/dr11sm
+#Title: LAMOST MRS Parameter Catalogue
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	sp	(A2)	Display the LAMOST spectrum	[ucd=meta.ref.url]
+#Column	MObsID	(A11)	Unique ID for each medium-resolution spectrum in each exposure (mobsid)	[ucd=meta.id]
+#Column	ObsID	(I10)	[588902003/1127016245] Unique spectrum ID for each observation of each target (obsid)	[ucd=meta.id]
+#Column	uID	(A15)	Unique source identifier calculated with the "uRA" and "uDE" in table dr11mem (uid)	[ucd=meta.id;meta.main]
+#Column	gpID	(I19)	Source identifier in the survey of origin (gp_id) (G1)	[ucd=meta.id]
+#Column	Target	(A19)	Target designation, JHHMMSS.ss+DDMMSS.s (designation)	[ucd=meta.id]
+#Column	Obs.Date	(A10)	Target observation date (obsdate)	[ucd=time.epoch;obs]
+#Column	LMJD	(I5)	[58025/60105] Local modified Julian day (lmjd)	[ucd=time.epoch]
+#Column	MJD	(I5)	[58024/60104] Modified Julian day (mjd)	[ucd=time.epoch]
+#Column	PlanID	(a20)	Plan name (planid)	[ucd=obs.field]
+#Column	spID	(I2)	[1/16] Spectrograph ID (spid)	[ucd=meta.id;instr]
+#Column	FiberID	(I3)	[1/250] Fiber ID (fiberid)	[ucd=meta.id]
+#Column	Band	(A1)	Having two values of B and R, which represent B and R band spectra (band) (1)	[ucd=instr.bandpass]
+#Column	RAJ2000	(F10.6)	Fiber Pointing Right Ascension (J2000) (ra_obs)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F10.6)	Fiber Pointing Declination (J2000) (dec_obs)	[ucd=pos.eq.dec;meta.main]
+#Column	snr	(F6.2)	[0/999] The median value of all pixel S/Ns in B band spectrum or R band (snr)	[ucd=stat.snr]
+#Column	GaiaDR3	(I19)	? Gaia DR3 (I/355) source identifier (gaia_source_id)	[ucd=meta.id]
+#Column	Gmag	(F9.6)	[4/22]? Mean G band magnitude from the Gaia DR3 (I/355) catalog (gaia_g_mean_mag)	[ucd=phot.mag;em.opt]
+#Column	BPmag	(F9.6)	[4.9/22.6]? Mean BP magnitude from the Gaia DR3 (I/355) catalog (gaia_bp_mean_mag)	[ucd=phot.mag;em.opt.B]
+#Column	RPmag	(F9.6)	[3.9/20.2]? Mean RP magnitude from the Gaia DR3 (I/355) catalog (gaia_rp_mean_mag)	[ucd=phot.mag;em.opt.R]
+#Column	FiberType	(A5)	Fiber Type of target (fibertype) (2)	[ucd=meta.note]
+#Column	offsets	(I1)	[0/1] Whether there is a fiber offset during observation (0=No, 1=Yes) (offsets) (3)	[ucd=meta.code]
+#Column	offsetsv	(F6.3)	[0/3.64] If the "offsets" field is true, "offsetsv" gives the offset distance from the target's coordinator in input catalog (table dr11im) (offsets_v)	[ucd=pos;arith.diff]
+#Column	RAOdeg	(F10.6)	Right Ascension from input catalog (table dr11im) (ra)	[ucd=pos.eq.ra]
+#Column	DEOdeg	(F10.6)	Declination from input catalog (table dr11im) (dec)	[ucd=pos.eq.dec]
+#Column	Tefflasp	(F8.2)	? Effective temperature given by the LASP (teff_lasp)	[ucd=phys.temperature.effective]
+#Column	e_Tefflasp	(F8.2)	? Tefflasp uncertainty (teff_lasp_err)	[ucd=stat.error]
+#Column	logglasp	(F9.3)	? Surface gravity given by the LASP (logg_lasp)	[ucd=phys.gravity]
+#Column	e_logglasp	(F9.3)	? logglasp uncertainty (logg_lasp_err)	[ucd=stat.error]
+#Column	[Fe/H]lasp	(F9.3)	? Metallicity given by the LASP (feh_lasp)	[ucd=phys.abund.Fe]
+#Column	e_[Fe/H]lasp	(F9.3)	? lasp uncertainty (feh_lasp_err)	[ucd=stat.error;phys.abund.Fe]
+#Column	vsinilasp	(F9.3)	? Projected rotation velocity given by the LASP (vsini_lasp)	[ucd=phys.veloc.rotat]
+#Column	e_vsinilasp	(F9.3)	? vsinilasp uncertainty (vsini_lasp_err)	[ucd=stat.error]
+#Column	RVb0	(F8.2)	? Radial velocity of B band spectra measured with 483 selected KURUCZ synthetic templates (rv_b0)	[ucd=phys.veloc;pos.heliocentric]
+#Column	e_RVb0	(F8.2)	? Uncertainty of RVb0 measured by the method LASP used (rv_b0_err)	[ucd=stat.error]
+#Column	RVb1	(F8.2)	? Radial velocity after zero-point correction of RVb0 (rv_b1)	[ucd=phys.veloc;pos.heliocentric]
+#Column	e_RVb1	(F8.2)	? Uncertainty of RVb1 measured by the error propagation (rv_b1_err)	[ucd=stat.error]
+#Column	fRVb	(I5)	? Radial velocity flag for B band spectra (rv_b_flag) (7)	[ucd=meta.code]
+#Column	RVr0	(F8.2)	? Radial velocity of R band spectra measured with 483 selected KURUCZ synthetic templates (rv_r0)	[ucd=phys.veloc;pos.heliocentric]
+#Column	e_RVr0	(F8.2)	? Uncertainty of RVr0 measured by the method LASP used (rv_r0_err)	[ucd=stat.error]
+#Column	RVr1	(F8.2)	? Radial velocity after zero-point correction of RVr0 (rv_r1)	[ucd=phys.veloc;pos.heliocentric]
+#Column	e_RVr1	(F8.2)	? Uncertainty of RVr1 measured by the error propagation (rv_r1_err)	[ucd=stat.error]
+#Column	fRVr	(I5)	? Radial velocity flag for R band spectra (rv_r_flag) (7)	[ucd=meta.code]
+#Column	RVbr0	(F8.2)	? Radial velocity of B and R band spectra measured with 483 selected KURUCZ synthetic templates (rv_br0)	[ucd=phys.veloc;pos.heliocentric]
+#Column	e_RVbr0	(F8.2)	? Uncertainty of RVbr0 measured by the method LASP used (rv_br0_err)	[ucd=stat.error]
+#Column	RVbr1	(F8.2)	? Radial velocity after zero-point correction of RVbr0 (rv_br1)	[ucd=phys.veloc;pos.heliocentric]
+#Column	e_RVbr1	(F8.2)	? Uncertainty of RVbr1 measured by the error propagation (rv_br1_err)	[ucd=stat.error]
+#Column	fRVbr	(I5)	? Radial velocity flag for B and R band spectra (rv_br_flag) (7)	[ucd=meta.code]
+#Column	RVlasp0	(F8.2)	? Radial velocity measured by LASP (rv_lasp0)	[ucd=phys.veloc;pos.heliocentric]
+#Column	e_RVlasp0	(F8.2)	? Uncertainty of RVlasp0 also given by the LASP used (rv_lasp0_err)	[ucd=stat.error]
+#Column	RVlasp1	(F8.2)	? Radial velocity after zero-point correction of RVlasp0 (rv_lasp1)	[ucd=phys.veloc;pos.heliocentric]
+#Column	e_RVlasp1	(F8.2)	? Uncertainty of RVlasp1 measured by the error propagation (rv_lasp1_err)	[ucd=stat.error]
+#Column	coadd	(I1)	[1] A flag to show whether it is a coadd spectrum (All 1=Yes) (coadd)	[ucd=meta.code]
+#Column	FiberMask	(I5)	? Possible fiber problems (fibermask) (4)	[ucd=meta.note]
+#Column	alphacnn	(F9.3)	? Alpha element abundance estimated by the CNN method (alpha_m_cnn)	[ucd=pos.eq.ra;meta.modelled]
+#Column	Zcnn	(F9.3)	? Metallicity estimated by the CNN method (m_h_cnn)	[ucd=phys.abund.Z]
+#Column	Teffcnn	(F8.2)	? Effective temperature estimated by the CNN method (teff_cnn)	[ucd=phys.temperature.effective;meta.modelled]
+#Column	loggcnn	(F9.3)	? Surface gravity estimated by the CNN method (logg_cnn)	[ucd=phys.gravity;meta.modelled]
+#Column	[Fe/H]cnn	(F9.3)	? Fe abundance estimated by the CNN method (feh_cnn)	[ucd=phys.abund.Fe]
+#Column	[C/Fe]	(F12.6)	? Individual element abundance of [C/Fe] estimated by the CNN method (c_fe)	[ucd=phys.abund]
+#Column	[N/Fe]	(F12.6)	? Individual element abundance of [N/Fe] estimated by the CNN method (n_fe)	[ucd=phys.abund]
+#Column	[O/Fe]	(F12.6)	? Individual element abundance of [O/Fe] estimated by the CNN method (o_fe)	[ucd=phys.abund]
+#Column	[Mg/Fe]	(F12.6)	? Individual element abundance of [Mg/Fe] estimated by the CNN method (mg_fe)	[ucd=phys.abund]
+#Column	[Al/Fe]	(F12.6)	? Individual element abundance of [Al/Fe] estimated by the CNN method (al_fe)	[ucd=phys.abund]
+#Column	[Si/Fe]	(F12.6)	? Individual element abundance of [Si/Fe] estimated by the CNN method (si_fe)	[ucd=phys.abund]
+#Column	[S/Fe]	(F12.6)	? Individual element abundance of [S/Fe] estimated by the CNN method (s_fe)	[ucd=phys.abund]
+#Column	[Ca/Fe]	(F12.6)	? Individual element abundance of [Ca/Fe] estimated by the CNN method (ca_fe)	[ucd=phys.abund]
+#Column	[Ti/Fe]	(F12.6)	? Individual element abundance of [Ti/Fe] estimated by the CNN method (ti_fe)	[ucd=phys.abund]
+#Column	[Cr/Fe]	(F12.6)	? Individual element abundance of [Cr/Fe] estimated by the CNN method (cr_fe)	[ucd=phys.abund]
+#Column	[Ni/Fe]	(F12.6)	? Individual element abundance of [Ni/Fe] estimated by the CNN method (ni_fe)	[ucd=phys.abund]
+#Column	[Cu/Fe]	(F12.6)	? Individual element abundance of [Cu/Fe] estimated by the CNN method (cu_fe)	[ucd=phys.abund]
+#Column	alphalasp	(F12.6)	? Alpha element abundance estimated by the LASP (alpha_m_lasp)	[ucd=pos.eq.ra;meta.modelled]
+#Column	e_alphalasp	(F12.6)	? alphalasp uncertainty (alpha_m_lasp_err)	[ucd=stat.error]
+#Column	SepMoon	(F5.1)	[10.3/173.1] Angular distance of each target to the moon (moon_angle)	[ucd=pos.angDistance]
+#Column	DateMoon	(I2)	[7/24] The date of Chinese lunar calendar, which represents the moon phase (lunardate) (5)	[ucd=pos.lunar.occult]
+#Column	f_SepMoon	(I1)	[0/1] Flag on SepMoon (moon_flg) (6)	[ucd=meta.code]
+recno	sp	MObsID	ObsID	uID	gpID	Target	Obs.Date	LMJD	MJD	PlanID	spID	FiberID	Band	RAJ2000	DEJ2000	snr	GaiaDR3	Gmag	BPmag	RPmag	FiberType	offsets	offsetsv	RAOdeg	DEOdeg	Tefflasp	e_Tefflasp	logglasp	e_logglasp	[Fe/H]lasp	e_[Fe/H]lasp	vsinilasp	e_vsinilasp	RVb0	e_RVb0	RVb1	e_RVb1	fRVb	RVr0	e_RVr0	RVr1	e_RVr1	fRVr	RVbr0	e_RVbr0	RVbr1	e_RVbr1	fRVbr	RVlasp0	e_RVlasp0	RVlasp1	e_RVlasp1	coadd	FiberMask	alphacnn	Zcnn	Teffcnn	loggcnn	[Fe/H]cnn	[C/Fe]	[N/Fe]	[O/Fe]	[Mg/Fe]	[Al/Fe]	[Si/Fe]	[S/Fe]	[Ca/Fe]	[Ti/Fe]	[Cr/Fe]	[Ni/Fe]	[Cu/Fe]	alphalasp	e_alphalasp	SepMoon	DateMoon	f_SepMoon
+ 	 	 	 	 	 	 	"Y:M:D"	d	d	 	 	 	 	deg	deg	 	 	mag	mag	mag	 	 	arcsec	deg	deg	K	K	[cm/s2]	[cm/s2]	[-]	[-]	km/s	km/s	km/s	km/s	km/s	km/s	 	km/s	km/s	km/s	km/s	 	km/s	km/s	km/s	km/s	 	km/s	km/s	km/s	km/s	 	 	[-]	[-]	K	[cm/s2]	[-]	[-]	[-]	[-]	[-]	[-]	[-]	[-]	[-]	[-]	[-]	[-]	[-]	[-]	[-]	deg	 	
+--------	--	-----------	----------	---------------	-------------------	-------------------	----------	-----	-----	--------------------	--	---	-	----------	----------	------	-------------------	---------	---------	---------	-----	-	------	----------	----------	--------	--------	---------	---------	---------	---------	---------	---------	--------	--------	--------	--------	-----	--------	--------	--------	--------	-----	--------	--------	--------	--------	-----	--------	--------	--------	--------	-	-----	---------	---------	--------	---------	---------	------------	------------	------------	------------	------------	------------	------------	------------	------------	------------	------------	------------	------------	------------	-----	--	-
+  320863	sp	665302055B 	 665302055	G14081802572511	2102202464934586752	J191557.94+411322.7	2018-05-24	58263	58262	HIP9511901          	 2	 55	B	288.991450	 41.222973	 56.71	2102202464934586752	12.679800	12.992800	12.201800	Obj  	0	 0.000	288.991455	 41.222973	 5940.40	   22.10	    4.001	    0.024	   -0.162	    0.015	         	         	  -21.40	    0.45	  -21.75	    0.69	    0	  -21.83	    1.11	  -21.59	    1.52	    0	  -21.44	    0.77	  -21.62	    0.89	    0	  -22.37	    0.48	  -21.81	    0.52	1	     	    0.010	   -0.135	 5828.69	    4.079	   -0.129	   -0.010060	   -0.051160	            	    0.016610	            	   -0.003230	            	    0.073260	            	            	   -0.005890	            	    0.044094	    0.011441	 98.2	10	0
+  663730	sp	666902055B 	 666902055	G14081802572511	2102202464934586752	J191557.94+411322.7	2018-05-31	58270	58269	HIP95119KP01        	 2	 55	B	288.991450	 41.222973	 68.93	2102202464934586752	12.679800	12.992800	12.201800	Obj  	0	 0.000	288.991455	 41.222973	 5887.29	   30.62	    3.936	    0.031	   -0.202	    0.020	         	         	  -27.08	    0.42	  -21.38	    0.92	    0	  -27.93	    0.63	  -22.85	    1.32	    0	  -27.19	    0.70	  -21.59	    1.03	    0	  -27.63	    0.68	  -20.48	    0.81	1	     	    0.014	   -0.132	 5874.99	    4.034	   -0.130	   -0.018150	   -0.058840	            	    0.023610	            	    0.023830	            	    0.034140	            	            	    0.013810	            	    0.037989	    0.012707	 64.9	17	0
+  739496	sp	591809056B 	 591809056	G14077266074685	2128645616504761984	J193605.13+475531.3	2017-10-04	58031	58030	HIP9587901          	 9	 56	B	294.021390	 47.925388	 64.77	2128645616504761984	11.775300	12.259900	11.131000	Obj  	0	 0.000	294.021390	 47.925388	 4938.88	   60.34	    3.399	    0.063	   -0.064	    0.040	         	         	  -17.64	    0.78	  -11.07	    1.12	    0	  -16.36	    0.54	  -11.56	    1.33	    0	  -17.38	    0.99	  -11.38	    1.33	    0	  -18.51	    1.33	  -11.34	    1.73	1	     	    0.000	    0.009	 5051.89	    3.376	    0.007	   -0.085810	    0.062090	            	    0.014180	            	   -0.012750	            	    0.039650	            	            	    0.007950	            	    0.065566	    0.046566	 76.1	15	0
+  760034	sp	824612020B 	 824612020	G14082129733255	2101184248450436864	J192133.23+403549.4	2020-06-05	59006	59005	HIP94481H272801     	12	 20	B	290.388490	 40.597073	 12.60	2101184248450436864	14.493800	14.815000	13.999000	Obj  	0	 0.000	290.388490	 40.597073	 5742.38	   52.82	    4.148	    0.070	   -0.617	    0.043	         	         	 -132.07	    1.34	 -132.41	    1.73	    0	 -137.20	    2.08	 -138.38	    2.53	    0	 -133.09	    1.27	 -133.57	    1.58	    0	 -133.03	    0.95	 -132.74	    1.60	1	     	    0.186	   -0.498	 5881.91	    4.365	   -0.500	    0.131940	    0.056940	            	    0.265200	            	    0.195940	            	    0.092540	            	            	    0.073820	            	            	            	 68.7	14	0
+  779310	sp	666502055B 	 666502055	G14081802572511	2102202464934586752	J191557.94+411322.7	2018-05-30	58269	58268	HIP95119KP01        	 2	 55	B	288.991450	 41.222973	 69.67	2102202464934586752	12.679800	12.992800	12.201800	Obj  	0	 0.000	288.991455	 41.222973	 5908.52	   30.23	    3.952	    0.031	   -0.164	    0.020	         	         	  -27.14	    0.42	  -21.44	    0.92	    0	  -26.75	    0.59	  -21.68	    1.30	    0	  -27.03	    0.69	  -21.43	    1.02	    0	  -27.73	    0.67	  -20.58	    0.81	1	     	    0.014	   -0.135	 5841.49	    4.078	   -0.137	    0.012410	    0.074210	            	    0.022290	            	    0.019190	            	    0.048240	            	            	    0.025950	            	    0.028503	    0.013282	 67.5	16	0
+ 1944117	sp	665902055B 	 665902055	G14081802572511	2102202464934586752	J191557.94+411322.7	2018-05-28	58267	58266	HIP95119KP01        	 2	 55	B	288.991450	 41.222973	 96.92	2102202464934586752	12.679800	12.992800	12.201800	Obj  	0	 0.000	288.991455	 41.222973	 5875.37	   50.22	    3.920	    0.046	   -0.192	    0.030	         	         	  -26.92	    0.33	  -21.22	    0.89	    0	  -27.01	    0.45	  -21.94	    1.24	    0	  -26.93	    0.57	  -21.33	    0.95	    0	  -27.94	    1.13	  -20.79	    1.22	1	     	    0.017	   -0.118	 5903.53	    4.116	   -0.120	    0.013300	    0.092700	            	    0.034940	            	    0.031660	            	    0.002190	            	            	    0.032160	            	    0.029023	    0.013090	 75.8	14	0
+ 1996181	sp	666202055B 	 666202055	G14081802572511	2102202464934586752	J191557.94+411322.7	2018-05-29	58268	58267	HIP95119KP01        	 2	 55	B	288.991450	 41.222973	 84.30	2102202464934586752	12.679800	12.992800	12.201800	Obj  	0	 0.000	288.991455	 41.222973	 5947.38	   35.34	    3.996	    0.034	   -0.142	    0.022	         	         	  -27.20	    0.36	  -21.50	    0.90	    0	  -27.42	    0.50	  -22.34	    1.26	    0	  -27.20	    0.61	  -21.60	    0.97	    0	  -27.65	    0.79	  -20.50	    0.91	1	     	    0.001	   -0.112	 5897.45	    4.098	   -0.110	    0.011700	   -0.108290	            	    0.007800	            	   -0.000200	            	    0.009130	            	            	    0.004930	            	    0.027191	    0.013246	 71.2	15	0
+ 2323369	sp	1126213010B	1126213010	G14077266074685	2128645616504761984	J193605.13+475531.2	2023-06-04	60100	60099	TD192314N471144K01  	13	 10	B	294.021400	 47.925340	 48.16	2128645616504761984	11.775299	12.259860	11.130959	Obj  	0	 0.000	294.021403	 47.925340	 4953.17	   21.50	    3.391	    0.024	   -0.008	    0.015	         	         	  -12.37	    0.88	  -12.57	    1.10	    0	   -9.91	    1.05	   -9.88	    2.18	    0	  -11.94	    1.10	  -12.15	   45.57	    0	  -12.99	    0.47	  -12.41	    1.29	1	     	   -0.005	    0.005	 5036.00	    3.339	   -0.002	   -0.056320	    0.108730	            	    0.002090	            	   -0.022760	            	    0.049540	            	            	    0.002910	            	    0.051600	    0.067480	 78.9	16	0
+

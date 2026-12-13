@@ -1,0 +1,32 @@
+test,sigma,null,alternative,chi2_null,chi2_alt,n_data,extra_par,delta_chi2,p_value,delta_bic,best_fit
+depth and duration change,white,"shared depth, T14, f","free depth and T14, shared f",391.2,385.3,436.0,4.0,5.84,0.211,-18.47,
+depth and duration change,beta,"shared depth, T14, f","free depth and T14, shared f",331.5,327.5,436.0,4.0,4.02,0.403,-20.29,
+depth changes,white,"shared depth, T14, f","free depth, shared T14, f",391.2,387.8,436.0,2.0,3.38,0.185,-8.78,
+depth changes,beta,"shared depth, T14, f","free depth, shared T14, f",331.5,329.0,436.0,2.0,2.52,0.283,-9.63,
+duration changes,white,"shared depth, T14, f","free T14, shared depth, f",391.2,388.1,436.0,2.0,3.08,0.214,-9.07,
+duration changes,beta,"shared depth, T14, f","free T14, shared depth, f",331.5,329.8,436.0,2.0,1.69,0.429,-10.46,
+behind against grazing front (shape),white,"front: opaque companion, k >= Gaia minimum, shared","behind: companion hidden by star, k >= Gaia minimum, shared",402.8,391.5,436.0,1.0,11.27,0.000787,5.19,
+behind against grazing front (shape),beta,"front: opaque companion, k >= Gaia minimum, shared","behind: companion hidden by star, k >= Gaia minimum, shared",344.5,332.1,436.0,1.0,12.46,0.000416,6.38,
+small body in front against grazing front,white,"front: opaque companion, k >= Gaia minimum, shared","reference: small opaque body in front (any k), shared",402.8,392.3,436.0,0.0,10.5,,10.5,
+small body in front against grazing front,beta,"front: opaque companion, k >= Gaia minimum, shared","reference: small opaque body in front (any k), shared",344.5,332.8,436.0,0.0,11.76,,11.76,
+"behind against grazing front, both at Gaia speed",white,"front at Gaia speed: k >= Gaia minimum, shared","behind at Gaia speed: k >= Gaia minimum, shared",1021.0,394.3,436.0,1.0,626.71,2.59e-138,620.63,
+"behind against grazing front, both at Gaia speed",beta,"front at Gaia speed: k >= Gaia minimum, shared","behind at Gaia speed: k >= Gaia minimum, shared",885.3,335.6,436.0,1.0,549.66,1.49e-121,543.58,
+"fit: shared depth, T14, f",white,,,,391.2,436.0,6.0,,,,0.00074438 0.48007 0.2636 470.35 910.53 1350.7
+"fit: free depth, shared T14, f",white,,,,387.8,436.0,8.0,,,,0.00080405 0.00075941 0.00069796 0.48064 0.26438 470.35 910.53 1350.7
+"fit: free T14, shared depth, f",white,,,,388.1,436.0,8.0,,,,0.00074667 0.53494 0.47082 0.47846 0.27036 470.35 910.53 1350.7
+"fit: free depth and T14, shared f",white,,,,385.3,436.0,10.0,,,,0.00079049 0.00077012 0.00069986 0.52614 0.46811 0.48429 0.27024 470.35 910.53 1350.7
+"fit: front: opaque companion, k >= Gaia minimum, shared",white,,,,402.8,436.0,6.0,,,,0.15862 1.1249 68.464 470.34 910.53 1350.7
+"fit: behind: companion hidden by star, k >= Gaia minimum, shared",white,,,,391.5,436.0,7.0,,,,0.42259 7.6231e-08 385.29 0.00074734 470.35 910.53 1350.7
+"fit: reference: small opaque body in front (any k), shared",white,,,,392.3,436.0,6.0,,,,0.031983 0.95412 111.62 470.35 910.53 1350.7
+"fit: front at Gaia speed: k >= Gaia minimum, shared",white,,,,1021.0,436.0,5.0,,,,0.15862 1.1221 470.33 910.53 1350.6
+"fit: behind at Gaia speed: k >= Gaia minimum, shared",white,,,,394.3,436.0,6.0,,,,0.15862 0.82613 0.00077274 470.35 910.53 1350.7
+"fit: shared depth, T14, f",beta,,,,331.5,436.0,6.0,,,,0.00073645 0.47344 0.25776 470.35 910.53 1350.7
+"fit: free depth, shared T14, f",beta,,,,329.0,436.0,8.0,,,,0.00080243 0.00075908 0.0006975 0.4739 0.25867 470.35 910.53 1350.7
+"fit: free T14, shared depth, f",beta,,,,329.8,436.0,8.0,,,,0.0007373 0.52582 0.4657 0.47366 0.26022 470.35 910.53 1350.7
+"fit: free depth and T14, shared f",beta,,,,327.5,436.0,10.0,,,,0.00078629 0.00076602 0.00069617 0.51763 0.46302 0.47936 0.26042 470.35 910.53 1350.7
+"fit: front: opaque companion, k >= Gaia minimum, shared",beta,,,,344.5,436.0,6.0,,,,0.15862 1.125 69.357 470.34 910.53 1350.7
+"fit: behind: companion hidden by star, k >= Gaia minimum, shared",beta,,,,332.1,436.0,7.0,,,,0.40767 6.5033e-05 388.37 0.00073867 470.35 910.53 1350.7
+"fit: reference: small opaque body in front (any k), shared",beta,,,,332.8,436.0,6.0,,,,0.031738 0.95285 113.81 470.35 910.53 1350.7
+"fit: front at Gaia speed: k >= Gaia minimum, shared",beta,,,,885.3,436.0,5.0,,,,0.15862 1.1223 470.33 910.53 1350.6
+"fit: behind at Gaia speed: k >= Gaia minimum, shared",beta,,,,335.6,436.0,6.0,,,,0.15862 0.82803 0.00076741 470.35 910.53 1350.7
+joint trapezoid ingress fraction (shared shape),white,,,,,,,,,,f 0.270 -0.021 +0.025; 95% upper 0.313; P(f > 0.45) 0.0000; depth 743 ppm; T14 11.65 h
