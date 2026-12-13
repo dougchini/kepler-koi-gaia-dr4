@@ -1,0 +1,42 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-09T15:30:06 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-09T15:30:06	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/AJ/162/184/table3&ID=2M19390184%2B4649520&-out.all	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	MaxTuples=50000	
+
+#RESOURCE=yCat_51620184
+#Name: J/AJ/162/184
+#Title: APOGEE: Properties & radial velocities of binaries (Kounkel+, 2021)
+#INFO	ivoid=ivo://cds.vizier/j/aj/162/184	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/aj/162/184	    IVOID of underlying data collection
+#INFO	creator=Kounkel M.	    First author or institution
+#INFO	cites=bibcode:2021AJ....162..184K	    Article or Data origin sources
+#INFO	journal=AJ	    Journal name
+#INFO	original_date=2021	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AJ/162/184	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/be-52-5r	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-07-02	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_AJ_162_184_table3:
+#Name: J/AJ/162/184/table3
+#Title: Vetted radial velocities of the individual components
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	ID	(A18)	APOGEE identifier	[ucd=meta.id;meta.main]
+#Column	HJD	(D14.7)	[55804/58933] Heliocentric Julian Date; HJD-2400000	[ucd=time.epoch]
+#Column	RVel1	(E10.3)	[-317.9/327.4]? Radial velocity of component 1	[ucd=spect.dopplerVeloc]
+#Column	e_RVel1	(E10.3)	[0/170]? RV1 uncertainty	[ucd=stat.error;spect.dopplerVeloc]
+#Column	RVel2	(E10.3)	[-302.4/329.7]? Radial velocity of component 2	[ucd=spect.dopplerVeloc]
+#Column	e_RVel2	(E10.3)	[0/180]? RV2 uncertainty	[ucd=stat.error;spect.dopplerVeloc]
+#Column	RVel3	(E10.3)	[-3.3e+7/6.8e+9]? Radial velocity of component 3	[ucd=spect.dopplerVeloc]
+#Column	e_RVel3	(E10.3)	[0/2.5e+10]? RV3 uncertainty	[ucd=stat.error;spect.dopplerVeloc]
+#Column	RVel4	(E10.3)	[-98/157.6]? Radial velocity of component 4	[ucd=spect.dopplerVeloc]
+#Column	e_RVel4	(E10.3)	[0/20]? RV4 uncertainty	[ucd=stat.error;spect.dopplerVeloc]

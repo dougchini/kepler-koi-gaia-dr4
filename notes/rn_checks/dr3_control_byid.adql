@@ -1,0 +1,1 @@
+SELECT source_id, nss_solution_type, period FROM gaiadr3.nss_two_body_orbit WHERE source_id IN (2131133948754549376,2128520920714120192,4529668296454482304)

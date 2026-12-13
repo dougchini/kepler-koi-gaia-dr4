@@ -1,0 +1,7 @@
+2026-12-09T15:30:09Z https://data.sdss.org/sas/dr17/apogee/vac/ curl: (56) CONNECT tunnel failed, response 403 http=000
+2026-12-09T15:30:09Z https://mirror.sdss.org/sas/dr17/ curl: (56) CONNECT tunnel failed, response 403 http=000
+2026-12-09T15:30:10Z https://data.sdss5.org/sas/dr17/ curl: (56) CONNECT tunnel failed, response 403 http=000
+2026-12-09T15:30:10Z https://dr17.sdss.org/ curl: (56) CONNECT tunnel failed, response 403 http=000
+2026-12-09T15:30:10Z https://skyserver.sdss.org/dr17/ curl: (56) CONNECT tunnel failed, response 403 http=000
+2026-12-09T15:30:11Z https://www.sdss.org/dr17/ curl: (56) CONNECT tunnel failed, response 403 http=000
+2026-12-09T15:30:11Z https://www.sdss4.org/dr17/ curl: (56) CONNECT tunnel failed, response 403 http=000

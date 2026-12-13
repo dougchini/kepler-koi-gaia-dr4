@@ -1,0 +1,66 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-09T15:30:07 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-09T15:30:07	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/AJ/162/184/tablea1&ID=2M19390184%2B4649520&-out.all	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	MaxTuples=50000	
+
+#RESOURCE=yCat_51620184
+#Name: J/AJ/162/184
+#Title: APOGEE: Properties & radial velocities of binaries (Kounkel+, 2021)
+#INFO	ivoid=ivo://cds.vizier/j/aj/162/184	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/aj/162/184	    IVOID of underlying data collection
+#INFO	creator=Kounkel M.	    First author or institution
+#INFO	cites=bibcode:2021AJ....162..184K	    Article or Data origin sources
+#INFO	journal=AJ	    Journal name
+#INFO	original_date=2021	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AJ/162/184	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/be-52-5r	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-07-02	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_AJ_162_184_tablea1:
+#Name: J/AJ/162/184/tablea1
+#Title: Parameters of the cross-correlation function (CCF) components extracted by the pipeline in DR17 data
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	ID	(A18)	APOGEE identifier	[ucd=meta.id;meta.main]
+#Column	HJD	(F13.7)	[55804/59236] Heliocentric Julian Date; HJD-2400000	[ucd=time.epoch]
+#Column	RAJ2000	(F10.6)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F10.6)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	Amp1	(F7.4)	[0/0.65]? Amplitude of component 1	[ucd=src.var.amplitude]
+#Column	e_Amp1	(F11.4)	[2e-3/4.7e+5]? Amp1 uncertainty	[ucd=stat.error]
+#Column	Amp2	(F7.4)	[0/3.5]? Amplitude of component 2	[ucd=src.var.amplitude]
+#Column	e_Amp2	(E10.3)	[1.8e-3/2.8e+8]? Amp2 uncertainty	[ucd=stat.error]
+#Column	Amp3	(F7.4)	[0/1.03]? Amplitude of component 3	[ucd=src.var.amplitude]
+#Column	e_Amp3	(E10.3)	[6e-3/2.2e+11]? Amp3 uncertainty	[ucd=stat.error]
+#Column	Amp4	(F6.3)	[0/0.3]? Amplitude of component 4	[ucd=src.var.amplitude]
+#Column	e_Amp4	(F6.3)	[0.016/6.6]? Amp4 uncertainty	[ucd=stat.error]
+#Column	RVel1	(F7.2)	[-318/328.7]? Radial velocity of component 1	[ucd=spect.dopplerVeloc]
+#Column	e_RVel1	(F10.2)	[0.6/1e+6]? RVel1 uncertainty	[ucd=stat.error;spect.dopplerVeloc]
+#Column	RVel2	(F7.2)	[-298/329]? Radial velocity of component 2	[ucd=spect.dopplerVeloc]
+#Column	e_RVel2	(E8.1)	[0.6/7.7e+9]? RVel2 uncertainty	[ucd=stat.error;spect.dopplerVeloc]
+#Column	RVel3	(F7.2)	[-179.1/321]? Radial velocity of component 3	[ucd=spect.dopplerVeloc]
+#Column	e_RVel3	(E8.1)	[0.9/1.7e+10]? RVel3 uncertainty	[ucd=stat.error;spect.dopplerVeloc]
+#Column	e_RVel4	(F5.1)	[1.5/100]? RVel4 uncertainty	[ucd=stat.error;spect.dopplerVeloc]
+#Column	RVel4	(F7.2)	[-144/200.8]? Radial velocity of component 4	[ucd=spect.dopplerVeloc]
+#Column	FWHM1	(F7.2)	[0/1861.1]? Full width at half maximum of component 1	[ucd=spect.line.width]
+#Column	e_FWHM1	(F7.1)	[1.4/8.7e+4]? FWHM1 uncertainty	[ucd=stat.error]
+#Column	FWHM2	(F7.2)	[0/1310.3]? Full width at half maximum of component 2	[ucd=spect.line.width]
+#Column	e_FWHM2	(E9.2)	[1e-3/1.5e+11]? FWHM2 uncertainty	[ucd=stat.error]
+#Column	FWHM3	(F6.2)	[0/648]? Full width at half maximum of comp onent 3	[ucd=spect.line.width]
+#Column	e_FWHM3	(E8.1)	[2.3/6.8e+10]? FWHM3 uncertainty	[ucd=stat.error]
+#Column	FWHM4	(F5.2)	[0.11/55]? Full width at half maximum of comp onent 4	[ucd=spect.line.width]
+#Column	e_FWHM4	(F5.1)	[3.5/130]? FWHM4 uncertainty	[ucd=stat.error]
+#Column	Flag1	(I1)	[0/4]? Classification flag for component 1 (1)	[ucd=meta.code.error]
+#Column	Flag2	(I1)	[0/4]? Classification flag for component 2 (1)	[ucd=meta.code.error]
+#Column	Flag3	(I1)	[0/4]? Classification flag for component 3 (1)	[ucd=meta.code.error]
+#Column	Flag4	(I1)	[0/2]? Classification flag for component 4 (1)	[ucd=meta.code.error]
+#Column	N	(I1)	[0/4] Number of components (2)	[ucd=meta.number]
+#Column	DR16comp	(A8)	Comparison to DR16 (3)	[ucd=meta.code]

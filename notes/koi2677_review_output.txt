@@ -1,0 +1,100 @@
+
+===== Part 1: the six dips at the APOGEE crossing speed (cell 18) =====
+files 18 quarters [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+n = 851 ; per window: [140, 142, 144, 140, 143, 142] ; sigma ppm [107, 112, 114, 121, 125, 146] ; red-noise factors [1.0, 1.18, 1.03, 1.0, 1.0, 1.0]
+
+APOGEE speed (a/R1 155.41), k >= 0.2319, PDCSAP, +-1.5 d, quadratic baseline, white errors
+  free trapezoid         chi2   1028.9   depth 1598 ppm, T14 10.27 h, ingress fraction 0.335
+  behind                 chi2   1029.8   k 0.232, b 0.818, hidden depth 1790 ppm
+  front companion        chi2   5002.8   k 0.9000, b 1.859
+  small body in front    chi2   1260.4   k 0.0390, b 0.773
+  behind, speed free     chi2   1020.8   k 0.298, b 0.673, speed 1.22 x the fixed one (a/R1 189.8), hidden depth 1610 ppm
+
+same, errors x red-noise factor
+  free trapezoid         chi2    966.3   depth 1599 ppm, T14 10.28 h, ingress fraction 0.335
+  behind                 chi2    968.5   k 0.232, b 0.817, hidden depth 1786 ppm
+  front companion        chi2   4707.5   k 0.9000, b 1.859
+  small body in front    chi2   1193.1   k 0.0390, b 0.773
+  behind, speed free     chi2    959.9   k 0.311, b 0.657, speed 1.24 x the fixed one (a/R1 193.2), hidden depth 1611 ppm
+
+Gaia speed (a/R1 175.1), k >= 0.2128, white errors
+  free trapezoid         chi2   1028.9   depth 1598 ppm, T14 10.27 h, ingress fraction 0.335
+  behind                 chi2   1021.1   k 0.252, b 0.731, hidden depth 1611 ppm
+  front companion        chi2   5563.9   k 0.9000, b 1.859
+  small body in front    chi2   1270.4   k 0.0380, b 0.700
+  behind, speed free     chi2   1020.8   k 0.298, b 0.673, speed 1.08 x the fixed one (a/R1 189.8), hidden depth 1610 ppm
+took 31 s
+
+===== Part 2: range of k and b, and the fit against crossing speed (cell 20) =====
+ratio of separations, front/behind conjunction: (1 - e sin w)/(1 + e sin w) = 1.6017; speed at the dips / circular = 1.3833
+
+Companion behind at the APOGEE speed, k fixed on a grid:
+     k     b  hidden_depth_ppm   chi2  b_plus_k  max_hidden_frac  b_front  one_plus_k  margin  dchi2
+0.2319 0.818              1790 1029.8     1.050            0.936    1.310       1.232   0.078    0.0
+0.2400 0.826              1853 1031.9     1.066            0.908    1.323       1.240   0.083    2.1
+0.2500 0.837              1940 1034.2     1.087            0.871    1.340       1.250   0.090    4.4
+0.2600 0.848              2036 1036.4     1.108            0.833    1.358       1.260   0.098    6.6
+0.2700 0.860              2141 1038.3     1.130            0.794    1.377       1.270   0.107    8.5
+0.2800 0.873              2254 1039.9     1.153            0.756    1.397       1.280   0.117   10.1
+0.3000 0.898              2505 1042.5     1.198            0.683    1.439       1.300   0.139   12.7
+
+Speed-free solution (k 0.298, b 0.673, 1.22 x APOGEE speed): at the other conjunction b 1.077 against 1 + k = 1.298 -> eclipse of 22322 ppm lasting 11.1 h
+
+Companion behind, k >= 0.2319, against crossing speed:
+ speed_over_apogee  a_over_R1  R1_if_orbit_fixed  chi2_free  k_free  b_free  graze_other_conj_ppm  chi2_no_graze  k_ng  b_ng  fp_ng_ppm
+              0.90      139.9               1.89     1037.4   0.232   0.904                     0         1037.4 0.232 0.904       2313
+              0.95      147.6               1.79     1034.3   0.232   0.862                     0         1034.3 0.232 0.862       2010
+              1.00      155.4               1.70     1029.8   0.232   0.818                     0         1029.8 0.232 0.818       1790
+              1.05      163.2               1.62     1024.2   0.232   0.776                     0         1024.2 0.232 0.776       1650
+              1.10      171.0               1.55     1021.3   0.239   0.746                  1528         1034.2 0.232 0.769       1655
+              1.15      178.7               1.48     1021.0   0.263   0.718                  7224         1048.1 0.900 1.558      17375
+              1.20      186.5               1.42     1020.8   0.288   0.687                 16928         1048.9 0.900 1.523      15036
+              1.25      194.3               1.36     1020.8   0.313   0.653                 31026         1049.9 0.900 1.484      13056
+              1.30      202.0               1.31     1021.1   0.341   0.616                 50143         1051.1 0.900 1.443      11374
+took 9 s
+
+===== Part 3: the other conjunction, 59.4 to 59.7 d after each dip (cell 22 part A, then cell 24 with the sign corrected) =====
+other conjunction, V-shaped graze, 7 h: 5 windows; stacked 3-sigma limit 99 ppm (median over 57-62 d after the dips); most dip-like: 89 +- 31 ppm at +61.40 d (2.9 sigma); most negative -3.2 sigma
+other conjunction, box, 0.4 d: 5 windows; stacked 3-sigma limit 52 ppm (median over 57-62 d after the dips); most dip-like: 46 +- 17 ppm at +60.85 d (2.6 sigma); most negative -3.5 sigma
+other conjunction, dip shape stretched by 1.6 (16.4 h): 5 windows; stacked 3-sigma limit 56 ppm (median over 57-62 d after the dips); most dip-like: 35 +- 17 ppm at +57.85 d (2.0 sigma); most negative -3.2 sigma
+same stack at the dips (dip shape, 10.27 h): depth -1593 +- 17 ppm
+check at the dips (dip shape, 10.27 h): depth 1593 +- 17 ppm
+V-shaped graze, 7 h: 5 windows; 3-sigma limit 99 ppm; at +59.4 d: 57 +- 39 ppm; at +59.7 d: -6 +- 35 ppm; most dip-like in 57-62 d: 95 +- 30 ppm at +58.20 d (3.2 sigma)
+box, 0.4 d: 5 windows; 3-sigma limit 52 ppm; at +59.4 d: 17 +- 21 ppm; at +59.7 d: -11 +- 18 ppm; most dip-like in 57-62 d: 57 +- 16 ppm at +58.25 d (3.5 sigma)
+dip shape stretched by 1.6 (16.4 h): 5 windows; 3-sigma limit 56 ppm; at +59.4 d: 26 +- 23 ppm; at +59.7 d: -14 +- 20 ppm; most dip-like in 57-62 d: 56 +- 17 ppm at +58.25 d (3.2 sigma)
+  window at 255.22 (Q2): -137 +- 38 ppm
+  window at 493.01 (Q5): -86 +- 39 ppm
+  window at 730.80: no usable data
+  window at 968.58 (Q10): -46 +- 36 ppm
+  window at 1206.37 (Q13): -47 +- 37 ppm
+  window at 1444.16 (Q15): 19 +- 36 ppm
+
+===== Part 4: own fit of the APOGEE velocities (cell 26) =====
+{'APOGEE DR17': 21} span 1861 d
+own fit: P 237.717 d, e 0.4557, omega 329.50 deg, K1 10.580 km/s, gamma 7.143; chi2 31.7 for 15 dof; rms 0.095 km/s
+companion-behind conjunction minus the dip at BKJD 910.33: +0.60 d (16-84%: -0.05 to +1.25)
+behind -> in front interval: 59.49 d (58.93 to 60.05)
+companion-in-front conjunction, days after the dip, from the velocities alone: 60.09 (59.22 to 60.97)
+speed at the dips over circular: 1.3831 (1.3754 to 1.3909)
+
+===== Part 5: chi-squared against crossing speed, and the APOGEE fit with the period fixed at Kepler's (paper_figures.ipynb) =====
+n 851; chi2 at the APOGEE speed (4.106 R1/d): free trapezoid 1028.9, behind 1029.8 (k 0.232 b 0.818 fp 1790 ppm), front companion 5002.8 (k 0.900 b 1.859), small body 1260.4 (k 0.0390 b 0.773)
+    v   behind  behind_ng    front  k_front  b_front  d_behind  d_behind_ng  d_front
+0.600 6666.419   1046.720 4298.677    0.311    1.279  5637.498       17.799 3269.755
+0.800 1041.758   1041.758 2855.326    0.311    1.275    12.837       12.837 1826.405
+1.000 1041.818   1041.815 1873.685    0.311    1.272    12.896       12.893  844.764
+1.250 1041.899   1041.897 1209.706    0.311    1.268    12.977       12.976  180.784
+1.500 1041.989   1041.989 1047.929    0.575    1.536    13.068       13.068   19.008
+2.000 1042.158   1042.158 1426.551    0.900    1.862    13.237       13.237  397.630
+2.500 1042.168   1042.168 2359.879    0.900    1.860    13.247       13.247 1330.958
+3.000 1041.613   1041.613 3354.048    0.900    1.859    12.692       12.692 2325.126
+3.500 1039.355   1039.355 4186.719    0.900    1.859    10.433       10.433 3157.798
+3.900 1034.355   1034.355 4746.295    0.900    1.859     5.434        5.434 3717.373
+4.106 1029.786   1029.786 5002.810    0.900    1.859     0.865        0.865 3973.889
+4.300 1024.486   1024.486 5225.186    0.900    1.859    -4.436       -4.436 4196.265
+4.600 1021.150   1044.869 5537.926    0.900    1.859    -7.771       15.948 4509.005
+5.000 1020.812   1049.266 5827.606    0.900    1.860    -8.109       20.345 4798.684
+6.000 1023.895   1056.380 6455.493    0.900    1.860    -5.026       27.458 5426.572
+8.000 1189.124   1546.904 7312.437    0.900    1.859   160.203      517.983 6283.515
+APOGEE fit, period fixed at 237.787 d: e 0.4564, omega 329.55 deg, K1 10.574 km/s, gamma 7.134, rms 0.100 km/s; companion behind +0.20 d from the dips, in front 59.59 d after them
+took 77 s

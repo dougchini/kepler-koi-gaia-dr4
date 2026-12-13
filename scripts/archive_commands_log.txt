@@ -1,0 +1,1043 @@
+# Every archive command run in the original session, in order, exactly as run (extracted from the session transcript).
+# A log for reference, not a script: many were probes or failed attempts, and paths under /tmp point at a scratch folder that no longer exists.
+# The saved results are in gaia_queries/ and other_queries/; see RESTART.md for which file came from which query.
+
+# ---- 2026-12-05T18:30:34.348Z
+ls -la | head -30; python3 -c "import astropy, astroquery, numpy, pandas; print(astropy.__version__, astroquery.__version__, numpy.__version__, pandas.__version__)" 2>&1; for u in "https://vizier.cds.unistra.fr/viz-bin/votable?-source=J/ApJ/815/127&-out.max=1" "https://gea.esac.esa.int/tap-server/tap/tables" "https://tapvizier.cds.unistra.fr/TAPVizieR/tap/availability" "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+top+1+kepid+from+keplerstellar&format=csv" "https://arxiv.org/abs/1512.02559" "https://gaia.ari.uni-heidelberg.de/tap/availability"; do echo "== $u"; curl -sS -m 40 -o /dev/null -w "%{http_code} %{size_download}\n" "$u" 2>&1 | tail -3; done
+
+# ---- 2026-12-05T18:30:58.879Z
+cd /tmp/claude-0/s/981923601787/scratchpad 2>/dev/null || mkdir -p /tmp/claude-0/s/981923601787/scratchpad && cd /tmp/claude-0/s/981923601787/scratchpad; curl -sS -m 60 "https://gea.esac.esa.int/tap-server/tap/tables" -o tables.xml; python3 - <<'EOF'
+import re
+s=open('tables.xml').read()
+names=re.findall(r'<table[^>]*>\s*<name>([^<]+)</name>',s)
+print(len(names))
+for n in names:
+    if 'dr4' in n.lower() or 'dr3.gaia_source' in n.lower() or 'nss' in n.lower(): print(n)
+EOF
+pip --version; pip download astropy -d /tmp/claude-0/s/981923601787/scratchpad/piptest --no-deps -q 2>&1 | tail -2
+
+# ---- 2026-12-05T18:31:14.195Z
+cd /tmp/claude-0/s/981923601787/scratchpad; pip install -q astropy astroquery pandas numpy scipy 2>&1 | tail -2; python3 -c "import astropy, astroquery, numpy, pandas; print(astropy.__version__, astroquery.__version__, numpy.__version__, pandas.__version__)"; 
+q() { curl -sS -m 120 "https://gea.esac.esa.int/tap-server/tap/sync" --data-urlencode "REQUEST=doQuery" --data-urlencode "LANG=ADQL" --data-urlencode "FORMAT=csv" --data-urlencode "QUERY=$1"; echo; }
+q "SELECT TOP 2 source_id, ra, dec, ref_epoch, phot_g_mean_mag, parallax, ruwe FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',290.0,44.0,0.02))"
+q "SELECT table_name, description FROM tap_schema.tables WHERE schema_name='gaiadr4' AND (table_name LIKE '%nss%' OR table_name LIKE '%exoplanet%' OR table_name LIKE '%gaia_source' OR table_name LIKE '%orbit%' OR table_name LIKE '%rv_%' OR table_name LIKE '%all_source%' OR table_name LIKE '%dr3_neigh%')"
+
+# ---- 2026-12-05T18:32:00.225Z
+cd /tmp/claude-0/s/981923601787/scratchpad; 
+q() { curl -sS -m 120 "https://gea.esac.esa.int/tap-server/tap/sync" --data-urlencode "REQUEST=doQuery" --data-urlencode "LANG=ADQL" --data-urlencode "FORMAT=csv" --data-urlencode "QUERY=$1"; echo; }
+for t in gaia_source nss_two_body_orbit nss_acceleration_astro nss_multiple_orbits nss_masses gaia_exoplanet_candidates nss_non_linear_spectro nss_resolved_pair all_source_flags dr3_neighbourhood nss_orbital_alternative_validation_criteria_k1_a0 rvs_two_body_orbit nss_vim_fl; do q "SELECT column_name, unit, description FROM tap_schema.columns WHERE table_name='gaiadr4.$t'" > cols_$t.csv; echo "$t: $(wc -l < cols_$t.csv)"; done
+for u in "https://vizier.cds.unistra.fr/viz-bin/asu-tsv?-source=J/ApJ/815/127&-out.max=3" "https://vizier.cds.unistra.fr/viz-bin/votable?-source=J/AJ/152/206/table1&-out.max=1" "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/AJ/152/206&-out.max=3" "https://cdsarc.cds.unistra.fr/ftp/J/AJ/152/206/ReadMe" "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AJ/152/206" "https://ui.adsabs.harvard.edu/abs/2016AJ....152..206F/abstract" "https://export.arxiv.org/abs/1607.08237" "https://vizier.iucaa.in/viz-bin/asu-tsv?-source=J/AJ/152/206&-out.max=3" "https://vizier.nao.ac.jp/viz-bin/asu-tsv?-source=J/AJ/152/206&-out.max=3" "https://mast.stsci.edu/api/v0/invoke" "https://archive.stsci.edu/kepler/" "https://simbad.cds.unistra.fr/simbad/sim-tap/availability" "https://iopscience.iop.org/article/10.3847/0004-6256/152/6/206" "https://api.adsabs.harvard.edu/v1/search/query" "https://www.cosmos.esa.int/web/gaia/dr4"; do echo "== $u"; curl -sS -m 40 -o /dev/null -w "%{http_code} %{size_download}\n" "$u" 2>&1 | tail -2; done
+
+# ---- 2026-12-05T18:34:52.586Z
+cd /tmp/claude-0/s/981923601787/scratchpad; ls -la cols_*.csv 2>&1; echo; wc -l cols_*.csv 2>&1; echo; head -c 300 cols_gaia_source.csv 2>&1; echo; pgrep -af "curl" || echo "no curl still running"
+
+# ---- 2026-12-05T18:35:01.550Z
+curl -sS -m 50 -o /tmp/claude-0/s/981923601787/scratchpad/p_vizier_tsv.txt -w "%{http_code} %{size_download}\n" "https://vizier.cds.unistra.fr/viz-bin/asu-tsv?-source=J/AJ/152/206&-out.max=3" 2>&1 | tail -3; head -c 400 /tmp/claude-0/s/981923601787/scratchpad/p_vizier_tsv.txt
+
+# ---- 2026-12-05T18:35:02.763Z
+curl -sS -m 50 -o /dev/null -w "%{http_code} %{size_download}\n" "https://tapvizier.cds.unistra.fr/TAPVizieR/tap/availability" 2>&1 | tail -3
+
+# ---- 2026-12-05T18:35:04.451Z
+curl -sS -m 50 -o /tmp/claude-0/s/981923601787/scratchpad/p_cdsarc.txt -w "%{http_code} %{size_download}\n" "https://cdsarc.cds.unistra.fr/ftp/J/AJ/152/206/ReadMe" 2>&1 | tail -3; head -c 300 /tmp/claude-0/s/981923601787/scratchpad/p_cdsarc.txt
+
+# ---- 2026-12-05T18:35:05.766Z
+curl -sS -m 50 -o /dev/null -w "%{http_code} %{size_download}\n" "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/AJ/152/206&-out.max=3" 2>&1 | tail -3
+
+# ---- 2026-12-05T18:35:06.925Z
+curl -sS -m 50 -o /dev/null -w "%{http_code} %{size_download}\n" "https://ui.adsabs.harvard.edu/abs/2016AJ....152..206F/abstract" 2>&1 | tail -3
+
+# ---- 2026-12-05T18:35:08.083Z
+curl -sS -m 50 -o /dev/null -w "%{http_code} %{size_download}\n" "https://mast.stsci.edu/api/v0.1/" 2>&1 | tail -3
+
+# ---- 2026-12-05T18:35:09.242Z
+curl -sS -m 50 -o /dev/null -w "%{http_code} %{size_download}\n" "https://simbad.cds.unistra.fr/simbad/sim-tap/availability" 2>&1 | tail -3
+
+# ---- 2026-12-05T18:35:10.822Z
+curl -sS -m 50 -o /tmp/claude-0/s/981923601787/scratchpad/p_gaia_avail.txt -w "%{http_code} %{size_download}\n" "https://gea.esac.esa.int/tap-server/tap/availability" 2>&1 | tail -3; head -c 400 /tmp/claude-0/s/981923601787/scratchpad/p_gaia_avail.txt
+
+# ---- 2026-12-05T18:35:32.242Z
+curl -sS -m 50 -w "\n%{http_code} %{size_download}\n" "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/AJ/152/206&-out.max=3" 2>&1 | head -c 1500
+
+# ---- 2026-12-05T18:35:41.958Z
+curl -sS -m 50 -w "\n%{http_code} %{size_download}\n" "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/815/127&-out.max=3" 2>&1 | grep -v "^#INFO" | head -60
+
+# ---- 2026-12-05T18:35:43.959Z
+curl -sS -m 50 -w "\n%{http_code} %{size_download}\n" "https://gea.esac.esa.int/tap-server/tap/sync" --data-urlencode "REQUEST=doQuery" --data-urlencode "LANG=ADQL" --data-urlencode "FORMAT=csv" --data-urlencode "QUERY=SELECT column_name FROM tap_schema.columns WHERE table_name='gaiadr4.nss_two_body_orbit'" 2>&1 | head -c 700
+
+# ---- 2026-12-05T18:35:45.488Z
+curl -sS -m 50 -w "\n%{http_code} %{size_download}\n" "https://mast.stsci.edu/api/v0/invoke" --data-urlencode 'request={"service":"Mast.Name.Lookup","params":{"input":"KIC 3239945","format":"json"}}' 2>&1 | head -c 600
+
+# ---- 2026-12-05T18:36:04.991Z
+curl -sS -m 50 "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/815/127&-out.max=3" 2>&1 | grep -i "error\|^[^#]" | head -20
+
+# ---- 2026-12-05T18:36:06.465Z
+curl -sS -m 50 "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJS/229/30&-out.max=2" 2>&1 | grep -v "^#INFO" | head -30
+
+# ---- 2026-12-05T18:36:07.835Z
+curl -sS -m 50 "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-words=Kepler%20long-period%20transiting&-meta&-meta.max=40" 2>&1 | head -60
+
+# ---- 2026-12-05T18:36:12.890Z
+curl -sS -m 50 "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-words=Planet%20Hunters%20Wang&-meta&-meta.max=40" 2>&1 | grep -E "^#(Name|Title|INFO.Error)" | head -40
+
+# ---- 2026-12-05T18:36:14.260Z
+curl -sS -m 50 "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-words=Uehara%20Kepler&-meta&-meta.max=40" 2>&1 | grep -E "^#(Name|Title|INFO.Error)" | head -40
+
+# ---- 2026-12-05T18:36:15.681Z
+curl -sS -m 50 "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-words=Foreman-Mackey&-meta&-meta.max=40" 2>&1 | grep -E "^#(Name|Title|INFO.Error)" | head -40
+
+# ---- 2026-12-05T18:36:17.103Z
+curl -sS -m 50 "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-words=Kawahara%20Masuda&-meta&-meta.max=40" 2>&1 | grep -E "^#(Name|Title|INFO.Error)" | head -40
+
+# ---- 2026-12-05T18:36:18.524Z
+curl -sS -m 50 "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-words=Herman%20Kepler%20transit&-meta&-meta.max=40" 2>&1 | grep -E "^#(Name|Title|INFO.Error)" | head -40
+
+# ---- 2026-12-05T18:36:19.840Z
+curl -sS -m 50 "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-words=Hansen%20Dittmann&-meta&-meta.max=40" 2>&1 | grep -E "^#(Name|Title|INFO.Error)" | head -40
+
+# ---- 2026-12-05T18:36:35.087Z
+mkdir -p /tmp/claude-0/s/981923601787/scratchpad/dl_km19 && curl -sS -m 50 -o /tmp/claude-0/s/981923601787/scratchpad/dl_km19/km19.tsv -w "%{http_code} %{size_download}\n" "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/AJ/157/218&-out.all&-out.max=unlimited" && grep -E "^#(Name|Title|Table|Column)" /tmp/claude-0/s/981923601787/scratchpad/dl_km19/km19.tsv | head -80; grep -vc "^#" /tmp/claude-0/s/981923601787/scratchpad/dl_km19/km19.tsv
+
+# ---- 2026-12-05T18:36:36.618Z
+for u in "https://raw.githubusercontent.com/dfm/peerless/master/README.md" "https://api.github.com/repos/dfm/peerless"; do echo "== $u"; curl -sS -m 25 -o /dev/null -w "%{http_code} %{size_download}\n" "$u" 2>&1 | tail -2; done
+
+# ---- 2026-12-05T18:36:38.146Z
+for u in "https://iopscience.iop.org/article/10.3847/0004-6256/152/6/206" "https://export.arxiv.org/abs/1607.08237"; do echo "== $u"; curl -sS -m 25 -o /dev/null -w "%{http_code} %{size_download}\n" "$u" 2>&1 | tail -2; done
+
+# ---- 2026-12-05T18:36:40.096Z
+for u in "https://zenodo.org/api/records?q=peerless+kepler&size=1" "https://api.semanticscholar.org/graph/v1/paper/arXiv:1607.08237?fields=title" "https://www.cosmos.esa.int/web/gaia/dr4"; do echo "== $u"; curl -sS -m 18 -o /dev/null -w "%{http_code} %{size_download}\n" "$u" 2>&1 | tail -2; done
+
+# ---- 2026-12-05T18:36:56.635Z
+cd /tmp/claude-0/s/981923601787/scratchpad && curl -sS -m 50 "https://export.arxiv.org/api/query?id_list=1512.02559,1602.07848,1607.08237,1904.04980,1901.01974&max_results=10" | python3 -I -c "
+import sys,re
+s=sys.stdin.read()
+for e in re.findall(r'<entry>(.*?)</entry>',s,flags=re.S):
+    i=re.search(r'<id>(.*?)</id>',e).group(1); t=re.sub(r'\s+',' ',re.search(r'<title>(.*?)</title>',e,flags=re.S).group(1)); a=re.findall(r'<name>(.*?)</name>',e)[:3]
+    j=re.search(r'journal_ref[^>]*>(.*?)<',e); print(i,'|',t,'|',a,'|',j.group(1) if j else '')
+"
+
+# ---- 2026-12-05T18:36:59.900Z
+cd /tmp/claude-0/s/981923601787/scratchpad && curl -sS -m 50 "https://export.arxiv.org/api/query?search_query=au:Hansen+AND+au:Dittmann&sortBy=submittedDate&sortOrder=descending&max_results=15" | python3 -I -c "
+import sys,re
+s=sys.stdin.read()
+print(re.search(r'totalResults[^>]*>(\d+)',s).group(1),'results')
+for e in re.findall(r'<entry>(.*?)</entry>',s,flags=re.S):
+    i=re.search(r'<id>(.*?)</id>',e).group(1); t=re.sub(r'\s+',' ',re.search(r'<title>(.*?)</title>',e,flags=re.S).group(1)); a=re.findall(r'<name>(.*?)</name>',e)[:4]
+    p=re.search(r'<published>(.*?)</published>',e).group(1); print(i,'|',p[:10],'|',t,'|',a)
+"
+
+# ---- 2026-12-05T18:37:06.753Z
+d=/tmp/claude-0/s/981923601787/scratchpad/dl_wang15; mkdir -p $d && curl -sS -m 55 -L -o $d/src.bin -w "%{http_code} %{size_download} %{content_type}\n" "https://export.arxiv.org/e-print/1512.02559" && file $d/src.bin
+
+# ---- 2026-12-05T18:37:08.280Z
+d=/tmp/claude-0/s/981923601787/scratchpad/dl_uehara16; mkdir -p $d && curl -sS -m 55 -L -o $d/src.bin -w "%{http_code} %{size_download} %{content_type}\n" "https://export.arxiv.org/e-print/1602.07848" && file $d/src.bin
+
+# ---- 2026-12-05T18:37:09.808Z
+d=/tmp/claude-0/s/981923601787/scratchpad/dl_fm16; mkdir -p $d && curl -sS -m 55 -L -o $d/src.bin -w "%{http_code} %{size_download} %{content_type}\n" "https://export.arxiv.org/e-print/1607.08237" && file $d/src.bin
+
+# ---- 2026-12-05T18:37:11.387Z
+d=/tmp/claude-0/s/981923601787/scratchpad/dl_herman19; mkdir -p $d && curl -sS -m 55 -L -o $d/src.bin -w "%{http_code} %{size_download} %{content_type}\n" "https://export.arxiv.org/e-print/1901.01974" && file $d/src.bin
+
+# ---- 2026-12-05T18:37:12.862Z
+d=/tmp/claude-0/s/981923601787/scratchpad/dl_hd26; mkdir -p $d && curl -sS -m 55 -L -o $d/src.bin -w "%{http_code} %{size_download} %{content_type}\n" "https://export.arxiv.org/e-print/2608.23425" && file $d/src.bin
+
+# ---- 2026-12-05T18:38:13.704Z
+mkdir -p /tmp/claude-0/s/981923601787/scratchpad/scripts /tmp/claude-0/s/981923601787/scratchpad/gaia && cat > /tmp/claude-0/s/981923601787/scratchpad/scripts/gq.sh <<'EOF'
+#!/bin/bash
+# usage: gq.sh "ADQL" outfile   -- one synchronous Gaia TAP query, 55 s cap, reports status
+out="$2"
+code=$(curl -sS -m 55 -o "$out" -w "%{http_code}" "https://gea.esac.esa.int/tap-server/tap/sync" \
+  --data-urlencode "REQUEST=doQuery" --data-urlencode "LANG=ADQL" --data-urlencode "FORMAT=csv" \
+  --data-urlencode "QUERY=$1" 2>"$out.err")
+rc=$?
+if [ $rc -ne 0 ]; then echo "FAIL curl rc=$rc $(cat "$out.err")"; exit 1; fi
+if [ "$code" != "200" ] || head -c 200 "$out" | grep -qi "<html\|<?xml"; then
+  echo "FAIL http=$code: $(sed -e 's/<style.*<\/style>//' -e 's/<[^>]*>/ /g' "$out" | tr -s ' \n' ' ' | grep -o 'Message:.\{0,200\}\|ERROR.\{0,200\}' | head -1)"; exit 2; fi
+echo "OK http=$code rows=$(( $(wc -l < "$out") - 1 )) -> $out"
+EOF
+chmod +x /tmp/claude-0/s/981923601787/scratchpad/scripts/gq.sh; cd /tmp/claude-0/s/981923601787/scratchpad && scripts/gq.sh "SELECT column_name, unit, description FROM tap_schema.columns WHERE table_name='gaiadr4.gaia_source'" gaia/cols_gaia_source.csv
+
+# ---- 2026-12-05T18:38:16.183Z
+d=/tmp/claude-0/s/981923601787/scratchpad/dl_km19src; mkdir -p $d/x && curl -sS -m 50 -L -o $d/src.bin -w "%{http_code} %{size_download} %{content_type}\n" "https://export.arxiv.org/e-print/1904.04980" && file $d/src.bin | cut -c1-200 && tar -xzf $d/src.bin -C $d/x --no-same-owner --no-same-permissions 2>&1 | head -2; cd $d/x && find . -type f \( -name "*.tex" -o -name "*.txt" -o -name "*.csv" -o -name "*.dat" \) | xargs wc -l | tail -20
+
+# ---- 2026-12-05T18:40:23.054Z
+mkdir -p /tmp/claude-0/s/981923601787/scratchpad/dl_kic && cd /tmp/claude-0/s/981923601787/scratchpad/dl_kic && curl -sS -m 50 -o kic_pilot.tsv -w "%{http_code} %{size_download}\n" "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=V/133/kic&-out=KIC,RAJ2000,DEJ2000,pmRA,pmDE,kepmag,Teff,logg,R*&-out.max=50&KIC=3239945,8410697,8505215,10321319,6191521,12406749,5005121,3346436,10602068,4772953" && grep -v "^#" kic_pilot.tsv | head -20; grep -i "error\|^#Column" kic_pilot.tsv | cut -c1-150 | head -12
+
+# ---- 2026-12-05T18:40:27.955Z
+cd /tmp/claude-0/s/981923601787/scratchpad/dl_kic && curl -sS -m 50 "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=V/133/kic&-out=KIC,RAJ2000,DEJ2000,pmRA,pmDE,kepmag,Teff,logg&-out.max=50&KIC=3239945" | grep -v "^#" | head
+
+# ---- 2026-12-05T18:40:30.853Z
+cd /tmp/claude-0/s/981923601787/scratchpad/dl_kic && curl -sS -m 50 -G "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv" --data-urlencode "-source=V/133/kic" --data-urlencode "-out=KIC,RAJ2000,DEJ2000,pmRA,pmDE,kepmag,Teff,logg" --data-urlencode "-out.max=50" --data-urlencode "KIC==,3239945,8410697,8505215,10321319,6191521,12406749,5005121,3346436,10602068,4772953" -o kic_pilot.tsv -w "%{http_code} %{size_download}\n"; grep -v "^#" kic_pilot.tsv | head -20; grep -i "error" kic_pilot.tsv | head -3
+
+# ---- 2026-12-05T18:40:39.557Z
+curl -sS -m 50 -G "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv" --data-urlencode "-source=V/133/kic" --data-urlencode "-out=KIC,RAJ2000,DEJ2000,pmRA,pmDE,kepmag,Teff,logg" --data-urlencode "-out.max=50" --data-urlencode "KIC=,3239945,8410697,8505215" | grep -v "^#" | head
+
+# ---- 2026-12-05T18:40:41.246Z
+curl -sS -m 50 -G "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv" --data-urlencode "-source=V/133/kic" --data-urlencode "-out=KIC,RAJ2000,DEJ2000,pmRA,pmDE,kepmag,Teff,logg" --data-urlencode "-out.max=50" --data-urlencode "KIC=3239945|8410697|8505215" | grep -v "^#" | head
+
+# ---- 2026-12-05T18:40:50.371Z
+cat > /tmp/claude-0/s/981923601787/scratchpad/scripts/kic1.sh <<'EOF'
+#!/bin/bash
+# usage: kic1.sh KIC  -- one VizieR (Harvard mirror) lookup of a KIC star, 50 s cap
+d=/tmp/claude-0/s/981923601787/scratchpad/dl_kic
+code=$(curl -sS -m 50 -o "$d/kic_$1.tsv" -w "%{http_code}" "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=V/133/kic&-out=KIC,RAJ2000,DEJ2000,pmRA,pmDE,kepmag,Teff,logg&-out.max=5&KIC=$1")
+row=$(grep -v "^#" "$d/kic_$1.tsv" | grep -E "^ *$1" | head -1)
+if [ -n "$row" ]; then echo "OK $row"; else echo "FAIL http=$code $(grep -i error "$d/kic_$1.tsv" | head -1)"; fi
+EOF
+chmod +x /tmp/claude-0/s/981923601787/scratchpad/scripts/kic1.sh; /tmp/claude-0/s/981923601787/scratchpad/scripts/kic1.sh 3239945
+
+# ---- 2026-12-05T18:41:36.814Z
+cat > /tmp/claude-0/s/981923601787/scratchpad/scripts/cone.sh <<'EOF'
+#!/bin/bash
+# usage: cone.sh KIC RA DEC  -- one Gaia DR4 cone search (5 arcsec) around a KIC position
+S=/tmp/claude-0/s/981923601787/scratchpad
+COLS="source_id, ra, dec, ref_epoch, parallax, parallax_error, pmra, pmra_error, pmdec, pmdec_error, phot_g_mean_mag, bp_rp, ruwe, astrometric_excess_noise, astrometric_gof_al, astrometric_chi2_al, astrometric_n_good_obs_al, astrometric_matched_transits, visibility_periods_used, astrometric_params, astrometric_sigma5d_max, astrometry_origin, unreliable_astrometry, blended, ipd_frac_multi_peak, ipd_gof_harmonic_amplitude, ipd_frac_odd_win, ipd_frac_high_gof, radial_velocity, radial_velocity_error, rv_nb_transits, rv_renormalised_gof, rv_assumed_sb2, fraction_double_lined, teff, logg, mh, distance_gspphot, phot_variable_flag, phot_variable_best_class"
+"$S/scripts/gq.sh" "SELECT $COLS FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',$2,$3,0.0013889))" "$S/gaia/cone_$1.csv"
+EOF
+chmod +x /tmp/claude-0/s/981923601787/scratchpad/scripts/cone.sh; /tmp/claude-0/s/981923601787/scratchpad/scripts/cone.sh 3239945 292.658420 38.345390
+
+# ---- 2026-12-05T18:41:38.077Z
+sleep 2; /tmp/claude-0/s/981923601787/scratchpad/scripts/cone.sh 8410697 282.185820 44.434479
+
+# ---- 2026-12-05T18:41:39.236Z
+sleep 4; /tmp/claude-0/s/981923601787/scratchpad/scripts/cone.sh 8505215 295.434330 44.531120
+
+# ---- 2026-12-05T18:41:40.397Z
+sleep 6; /tmp/claude-0/s/981923601787/scratchpad/scripts/cone.sh 10321319 282.798190 47.477379
+
+# ---- 2026-12-05T18:41:41.395Z
+sleep 8; /tmp/claude-0/s/981923601787/scratchpad/scripts/cone.sh 6191521 287.154300 41.565788
+
+# ---- 2026-12-05T18:43:05.166Z
+/tmp/claude-0/s/981923601787/scratchpad/scripts/cone.sh 12406749 290.854130 51.222809
+
+# ---- 2026-12-05T18:43:06.426Z
+sleep 2; /tmp/claude-0/s/981923601787/scratchpad/scripts/cone.sh 5005121 289.979340 40.142830
+
+# ---- 2026-12-05T18:43:07.585Z
+sleep 4; /tmp/claude-0/s/981923601787/scratchpad/scripts/cone.sh 3346436 292.496800 38.462700
+
+# ---- 2026-12-05T18:43:08.796Z
+sleep 6; /tmp/claude-0/s/981923601787/scratchpad/scripts/cone.sh 10602068 292.697880 47.881081
+
+# ---- 2026-12-05T18:43:09.953Z
+sleep 8; /tmp/claude-0/s/981923601787/scratchpad/scripts/cone.sh 4772953 297.938020 39.829159
+
+# ---- 2026-12-05T18:44:39.524Z
+cat > /tmp/claude-0/s/981923601787/scratchpad/scripts/byid.sh <<'EOF'
+#!/bin/bash
+# usage: byid.sh TABLE [COLUMNS]  -- one Gaia DR4 query of TABLE for the pilot source_ids
+S=/tmp/claude-0/s/981923601787/scratchpad
+IDS="2051933102555095936,2051945850018200448,2073472947674384640,2101148411242230272,2102411578301719808,2105415302330571008,2079664813030608640,2107639442553470208,2128505978527060864,2136207095405014912"
+"$S/scripts/gq.sh" "SELECT ${2:-*} FROM gaiadr4.$1 WHERE source_id IN ($IDS)" "$S/gaia/pilot_$1.csv"
+EOF
+chmod +x /tmp/claude-0/s/981923601787/scratchpad/scripts/byid.sh; /tmp/claude-0/s/981923601787/scratchpad/scripts/byid.sh all_source_flags "source_id, in_gaia_source, non_single_star, phot_variable_flag, phot_variable_best_class, sea_env_flag, has_epoch_astrometry, has_epoch_rv, has_all_source_rvs_rv"
+
+# ---- 2026-12-05T18:44:40.734Z
+sleep 2; /tmp/claude-0/s/981923601787/scratchpad/scripts/byid.sh nss_two_body_orbit
+
+# ---- 2026-12-05T18:44:41.946Z
+sleep 4; /tmp/claude-0/s/981923601787/scratchpad/scripts/byid.sh nss_acceleration_astro
+
+# ---- 2026-12-05T18:44:43.262Z
+sleep 6; /tmp/claude-0/s/981923601787/scratchpad/scripts/byid.sh gaia_exoplanet_candidates
+
+# ---- 2026-12-05T18:44:44.367Z
+sleep 8; /tmp/claude-0/s/981923601787/scratchpad/scripts/byid.sh nss_masses
+
+# ---- 2026-12-05T18:45:51.044Z
+/tmp/claude-0/s/981923601787/scratchpad/scripts/byid.sh nss_multiple_orbits "source_id, solution_type"
+
+# ---- 2026-12-05T18:45:52.358Z
+sleep 2; /tmp/claude-0/s/981923601787/scratchpad/scripts/byid.sh nss_non_linear_spectro "source_id, solution_type"
+
+# ---- 2026-12-05T18:45:53.674Z
+sleep 4; /tmp/claude-0/s/981923601787/scratchpad/scripts/byid.sh nss_resolved_pair "source_id, solution_type"
+
+# ---- 2026-12-05T18:45:55.041Z
+sleep 6; /tmp/claude-0/s/981923601787/scratchpad/scripts/byid.sh nss_vim_fl "source_id, solution_type"
+
+# ---- 2026-12-05T18:45:56.200Z
+sleep 8; /tmp/claude-0/s/981923601787/scratchpad/scripts/byid.sh all_source_astrometry
+
+# ---- 2026-12-05T18:48:25.030Z
+cd /tmp/claude-0/s/981923601787/scratchpad && mkdir -p dl_doc && for u in "https://gea.esac.esa.int/archive/documentation/GDR4/index.html" "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_main_source_catalogue/ssec_dm_all_source_flags.html"; do curl -sS -m 25 -o dl_doc/$(basename $u) -w "%{http_code} %{size_download} $u\n" "$u"; done; python3 -I -c "
+import re
+s=open('/tmp/claude-0/s/981923601787/scratchpad/dl_doc/index.html',errors='replace').read()
+print(re.sub(r'\s+',' ',re.sub(r'<script.*?</script>|<style.*?</style>|<[^>]+>',' ',s,flags=re.S))[:600])
+print(sorted(set(re.findall(r'href=\"([^\"#]+)\"',s)))[:40])"
+
+# ---- 2026-12-05T18:48:44.624Z
+cat > /tmp/claude-0/s/981923601787/scratchpad/scripts/doc.sh <<'EOF'
+#!/bin/bash
+# usage: doc.sh RELATIVE_PATH NAME -- fetch one Gaia DR4 documentation page and convert to plain text
+d=/tmp/claude-0/s/981923601787/scratchpad/dl_doc
+code=$(curl -sS -m 50 -o "$d/$2.html" -w "%{http_code}" "https://gea.esac.esa.int/archive/documentation/GDR4/$1")
+python3 -I -c "
+import re,sys,html
+s=open(sys.argv[1],errors='replace').read()
+m=re.search(r'<main.*?</main>|<article.*?</article>',s,flags=re.S)
+s=m.group(0) if m else s
+s=re.sub(r'<script.*?</script>|<style.*?</style>|<annotation.*?</annotation>','',s,flags=re.S)
+s=re.sub(r'<(br|/p|/div|/li|/tr|/h\d|/dt|/dd)[^>]*>','\n',s); s=html.unescape(re.sub(r'<[^>]+>',' ',s))
+s=re.sub(r'[ \t]+',' ',s); s=re.sub(r'\n\s*\n+','\n',s)
+open(sys.argv[2],'w').write(s)
+" "$d/$2.html" "$d/$2.txt"
+echo "http=$code $(wc -c < "$d/$2.txt") chars -> $d/$2.txt"
+EOF
+chmod +x /tmp/claude-0/s/981923601787/scratchpad/scripts/doc.sh; /tmp/claude-0/s/981923601787/scratchpad/scripts/doc.sh "Gaia_archive/chap_datamodel/sec_dm_all--source_catalogues/ssec_dm_all_source_flags.html" dm_flags && grep -n -i -A14 "non_single_star" /tmp/claude-0/s/981923601787/scratchpad/dl_doc/dm_flags.txt | cut -c1-600 | head -50
+
+# ---- 2026-12-05T18:50:39.939Z
+mkdir -p /tmp/claude-0/s/981923601787/scratchpad/epoch && cd /tmp/claude-0/s/981923601787/scratchpad/epoch && curl -sS -m 55 -o ep_test.bin -w "%{http_code} %{size_download} %{content_type}\n" "https://gea.esac.esa.int/data-server/data?ID=Gaia+DR4+2107639442553470208&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&DATA_STRUCTURE=INDIVIDUAL&FORMAT=csv&RELEASE=Gaia+DR4"; file ep_test.bin | cut -c1-200; head -c 600 ep_test.bin | strings | head -12
+
+# ---- 2026-12-05T18:51:02.461Z
+cd /tmp/claude-0/s/981923601787/scratchpad/epoch && curl -sS -m 55 -o links_test.xml -w "%{http_code} %{size_download} %{content_type}\n" "https://gea.esac.esa.int/data-server/datalink/links?ID=Gaia+DR4+2107639442553470208"; python3 -I -c "
+import re
+s=open('/tmp/claude-0/s/981923601787/scratchpad/epoch/links_test.xml',errors='replace').read()
+for m in re.findall(r'<TR>(.*?)</TR>',s,flags=re.S): print([x[:160] for x in re.findall(r'<TD>(.*?)</TD>',m,flags=re.S)])
+print(s[:300] if '<TR>' not in s else '')"
+
+# ---- 2026-12-05T18:51:16.615Z
+curl -sS -m 55 -v -o /dev/null "https://gea.esac.esa.int/data-server/datalink/links?ID=Gaia+DR4+2107639442553470208" 2>&1 | grep -v "^[{}]\|TLS\|ALPN\|CAfile\|CApath\|certificate\|subject\|issuer\|start date\|expire\|^\* *$" | cut -c1-200 | tail -25
+
+# ---- 2026-12-05T18:51:40.720Z
+cd /tmp/claude-0/s/981923601787/scratchpad/epoch && curl -sS -m 55 -o ep_test.zip -w "%{http_code} %{size_download} %{content_type}\n" "https://gea.esac.esa.int/data-server/data" --data-urlencode "ID=Gaia DR4 2107639442553470208" --data-urlencode "RETRIEVAL_TYPE=EPOCH_ASTROMETRY" --data-urlencode "DATA_STRUCTURE=INDIVIDUAL" --data-urlencode "FORMAT=csv" --data-urlencode "RELEASE=Gaia DR4" --data-urlencode "USE_ZIP_ALWAYS=true" --data-urlencode "VALID_DATA=false" 2>&1 | tail -2; ls -la ep_test.zip 2>/dev/null && file ep_test.zip | cut -c1-150
+
+# ---- 2026-12-05T18:51:42.143Z
+for u in "https://cdn.gea.esac.esa.int/Gaia/gdr4/" "https://gea.esac.esa.int/data-server/"; do curl -sS -m 25 -o /dev/null -w "%{http_code} %{size_download} $u\n" "$u" 2>&1 | tail -1; done
+
+# ---- 2026-12-05T18:52:09.377Z
+cd /tmp/claude-0/s/981923601787/scratchpad/epoch && curl -sS -m 40 -L -o cdn_index.html -w "%{http_code} %{size_download} %{url_effective}\n" "https://cdn.gea.esac.esa.int/Gaia/gdr4/" 2>&1 | tail -2; python3 -I -c "
+import re
+s=open('/tmp/claude-0/s/981923601787/scratchpad/epoch/cdn_index.html',errors='replace').read()
+print(re.findall(r'href=\"([^\"]+)\"',s)[:60]); print(re.sub(r'<[^>]+>',' ',s)[:500])"
+
+# ---- 2026-12-05T18:52:14.889Z
+cd /tmp/claude-0/s/981923601787/scratchpad/epoch && grep -o "https://[a-zA-Z0-9./?=&\${}_-]*" cdn_index.html | sort -u | head; curl -sS -m 40 -o cdn_list.xml -w "%{http_code} %{size_download}\n" "https://gaia-dr4.eu-1.cdn77-storage.com/?prefix=Gaia/gdr4/&delimiter=/" 2>&1 | tail -2; python3 -I -c "
+import re
+s=open('/tmp/claude-0/s/981923601787/scratchpad/epoch/cdn_list.xml',errors='replace').read()
+print(re.findall(r'<Prefix>(.*?)</Prefix>',s)[:80]); print(re.findall(r'<Key>(.*?)</Key>',s)[:20])" 2>&1 | tail -3
+
+# ---- 2026-12-05T18:52:50.656Z
+/tmp/claude-0/s/981923601787/scratchpad/scripts/gq.sh "SELECT source_id, solution_type, period, period_error, eccentricity, inclination, semi_major_axis, semi_major_axis_error, parallax, parallax_error, significance, gof, astrometric_n_good_obs_al, astrometric_jitter, flags FROM gaiadr4.nss_two_body_orbit WHERE ra BETWEEN 279.5 AND 301.8 AND dec BETWEEN 36.5 AND 52.5 AND semi_major_axis IS NOT NULL" /tmp/claude-0/s/981923601787/scratchpad/gaia/calib_orbits_keplerfield.csv
+
+# ---- 2026-12-05T18:52:53.393Z
+sleep 3; /tmp/claude-0/s/981923601787/scratchpad/scripts/gq.sh "SELECT source_id, solution_type, significance, parallax, parallax_error, acceleration_ra, acceleration_ra_error, acceleration_dec, acceleration_dec_error, ruwe, astrometric_n_good_obs_al, visibility_periods_used FROM gaiadr4.nss_acceleration_astro WHERE ra BETWEEN 279.5 AND 301.8 AND dec BETWEEN 36.5 AND 52.5" /tmp/claude-0/s/981923601787/scratchpad/gaia/calib_accel_keplerfield.csv
+
+# ---- 2026-12-05T18:54:26.096Z
+/tmp/claude-0/s/981923601787/scratchpad/scripts/gq.sh "SELECT o.source_id, o.period, o.eccentricity, o.inclination, o.semi_major_axis, o.semi_major_axis_error, o.parallax_error AS plx_err_orbit, o.significance, a.parallax_error AS plx_err_single, a.parallax AS plx_single, a.ruwe AS ruwe_single, a.astrometric_excess_noise AS aen_single, a.visibility_periods_used FROM gaiadr4.nss_two_body_orbit AS o JOIN gaiadr4.all_source_astrometry AS a ON a.source_id = o.source_id WHERE o.ra BETWEEN 279.5 AND 301.8 AND o.dec BETWEEN 36.5 AND 52.5 AND o.solution_type = 'Orbital' AND o.eccentricity < 0.3 AND o.inclination BETWEEN 70 AND 110" /tmp/claude-0/s/981923601787/scratchpad/gaia/calib_orbits_edgeon_join.csv
+
+# ---- 2026-12-05T18:54:29.412Z
+sleep 3; /tmp/claude-0/s/981923601787/scratchpad/scripts/gq.sh "SELECT TOP 20000 c.source_id, c.significance, c.acceleration_ra, c.acceleration_ra_error, c.acceleration_dec, c.acceleration_dec_error, c.parallax_error AS plx_err_accel, a.parallax_error AS plx_err_single, a.ruwe AS ruwe_single FROM gaiadr4.nss_acceleration_astro AS c JOIN gaiadr4.all_source_astrometry AS a ON a.source_id = c.source_id WHERE c.ra BETWEEN 285 AND 295 AND c.dec BETWEEN 40 AND 48" /tmp/claude-0/s/981923601787/scratchpad/gaia/calib_accel_join.csv
+
+# ---- 2026-12-05T18:56:17.130Z
+/tmp/claude-0/s/981923601787/scratchpad/scripts/byid.sh nss_resolved_pair
+
+# ---- 2026-12-05T18:56:18.708Z
+sleep 2; /tmp/claude-0/s/981923601787/scratchpad/scripts/byid.sh nss_two_body_orbit_supp "source_id, solution_type, period, semi_major_axis, significance"
+
+# ---- 2026-12-05T18:56:20.183Z
+sleep 4; /tmp/claude-0/s/981923601787/scratchpad/scripts/byid.sh nss_acceleration_astro_supp "source_id, solution_type, significance"
+
+# ---- 2026-12-05T18:56:21.709Z
+sleep 6; /tmp/claude-0/s/981923601787/scratchpad/scripts/byid.sh rvs_two_body_orbit
+
+# ---- 2026-12-05T18:56:23.236Z
+sleep 8; /tmp/claude-0/s/981923601787/scratchpad/scripts/byid.sh nss_multiple_orbits_supp "source_id, solution_type"
+
+# ---- 2026-12-05T18:56:24.500Z
+sleep 10; /tmp/claude-0/s/981923601787/scratchpad/scripts/byid.sh vari_planetary_transit
+
+# ---- 2026-12-05T19:02:20.073Z
+/tmp/claude-0/s/981923601787/scratchpad/scripts/gq.sh "SELECT FLOOR(significance) AS sig, FLOOR(period/500) AS pbin, COUNT(*) AS n FROM gaiadr4.nss_two_body_orbit WHERE ra BETWEEN 279.5 AND 301.8 AND dec BETWEEN 36.5 AND 52.5 AND solution_type = 'Orbital' AND significance < 80 GROUP BY FLOOR(significance), FLOOR(period/500)" /tmp/claude-0/s/981923601787/scratchpad/gaia/calib_sig_hist_orbits.csv
+
+# ---- 2026-12-05T19:02:23.601Z
+sleep 2; /tmp/claude-0/s/981923601787/scratchpad/scripts/gq.sh "SELECT o.source_id, o.period, o.eccentricity, o.inclination, o.semi_major_axis, o.semi_major_axis_error, o.parallax_error AS plx_err_orbit, o.significance, a.parallax_error AS plx_err_single, a.ruwe AS ruwe_single FROM gaiadr4.nss_two_body_orbit AS o JOIN gaiadr4.all_source_astrometry AS a ON a.source_id = o.source_id WHERE o.ra BETWEEN 279.5 AND 301.8 AND o.dec BETWEEN 36.5 AND 52.5 AND o.solution_type = 'Orbital' AND o.inclination BETWEEN 70 AND 110" /tmp/claude-0/s/981923601787/scratchpad/gaia/calib_orbits_edgeon_alle_join.csv
+
+# ---- 2026-12-05T19:03:01.203Z
+cd /tmp/claude-0/s/981923601787/scratchpad/gaia && head -c 1500 calib_sig_hist_orbits.csv | sed -e 's/<[^>]*>/ /g' | tr -s ' \n' ' ' | cut -c1-700; echo; /tmp/claude-0/s/981923601787/scratchpad/scripts/gq.sh "SELECT t.sig, t.pbin, COUNT(*) AS n FROM (SELECT FLOOR(significance) AS sig, FLOOR(period/500.0) AS pbin FROM gaiadr4.nss_two_body_orbit WHERE ra BETWEEN 279.5 AND 301.8 AND dec BETWEEN 36.5 AND 52.5 AND solution_type = 'Orbital' AND significance < 80) AS t GROUP BY t.sig, t.pbin" /tmp/claude-0/s/981923601787/scratchpad/gaia/calib_sig_hist_orbits.csv
+
+# ---- 2026-12-05T19:03:04.577Z
+sleep 5; /tmp/claude-0/s/981923601787/scratchpad/scripts/gq.sh "SELECT o.source_id, o.period, o.eccentricity, o.inclination, o.semi_major_axis, o.semi_major_axis_error, o.parallax_error AS plx_err_orbit, o.significance, a.parallax_error AS plx_err_single, a.ruwe AS ruwe_single FROM gaiadr4.nss_two_body_orbit AS o JOIN gaiadr4.all_source_astrometry AS a ON a.source_id = o.source_id WHERE o.ra BETWEEN 279.5 AND 301.8 AND o.dec BETWEEN 36.5 AND 52.5 AND o.solution_type = 'Orbital' AND o.inclination BETWEEN 70 AND 110" /tmp/claude-0/s/981923601787/scratchpad/gaia/calib_orbits_edgeon_alle_join.csv
+
+# ---- 2026-12-05T19:25:36.468Z
+cd /home/user/kepler_gaia_dr4/scripts && for f in gq.sh cone.sh byid.sh kic1.sh match.py merge_lists.py; do echo "=== $f"; cat $f; done; ls /tmp/claude-0/s/981923601787/scratchpad/dl_kic | head; head -c 1500 ../gaia_queries/pilot_match.csv; echo; head -c 600 ../gaia_queries/cone_3239945.csv
+
+# ---- 2026-12-05T19:27:27.700Z
+SP=/tmp/claude-0/s/981923601787/scratchpad; cd $SP/gaia; for f in schema_nss_acceleration_astro.txt schema_gaia_exoplanet_candidates.txt schema_nss_masses.txt schema_nss_resolved_pair.txt; do echo "=== $f"; cut -c1-170 $f; done; echo; grep -o 'name>[a-z_0-9]*mass[a-z_0-9]*<' $SP/tables.xml | sort | uniq -c | head -40; cat $SP/scripts/../scripts/gq.sh >/dev/null; cat /home/user/kepler_gaia_dr4/scripts/schema.py
+
+# ---- 2026-12-05T19:28:18.844Z
+SP=/tmp/claude-0/s/981923601787/scratchpad; mkdir -p $SP/dl_kicmast; curl -sS -m 55 -o $SP/dl_kicmast/test.csv -w "http=%{http_code} bytes=%{size_download}\n" "https://archive.stsci.edu/kepler/kic10/search.php" --data-urlencode "action=Search" --data-urlencode "kic_kepler_id=3239945,3346436,4772953" --data-urlencode "outputformat=CSV" --data-urlencode "max_records=500" --data-urlencode "selectedColumnsCsv=kic_kepler_id,kic_degree_ra,kic_dec,kic_pmra,kic_pmdec,kic_kepmag,kic_teff,kic_logg,kic_radius" 2>&1; head -c 800 $SP/dl_kicmast/test.csv; echo; cat $SP/dl_kic/kic_3239945.tsv | grep -v '^#' | head -8
+
+# ---- 2026-12-05T19:28:24.707Z
+SP=/tmp/claude-0/s/981923601787/scratchpad; IDS=$(python3 -I -c "import csv;print(','.join(r['kic'] for r in csv.DictReader(open('/home/user/kepler_gaia_dr4/stars_merged.csv'))))"); curl -sS -m 55 -o $SP/dl_kicmast/kic_all.csv -w "http=%{http_code} bytes=%{size_download}\n" "https://archive.stsci.edu/kepler/kic10/search.php" --data-urlencode "action=Search" --data-urlencode "kic_kepler_id=$IDS" --data-urlencode "outputformat=CSV" --data-urlencode "coordformat=dec" --data-urlencode "max_records=500" --data-urlencode "selectedColumnsCsv=kic_kepler_id,kic_degree_ra,kic_dec,kic_pmra,kic_pmdec,kic_kepmag,kic_teff,kic_logg,kic_radius" 2>&1; head -4 $SP/dl_kicmast/kic_all.csv; wc -l $SP/dl_kicmast/kic_all.csv
+
+# ---- 2026-12-05T19:28:49.808Z
+D=/home/user/kepler_gaia_dr4; mkdir -p $D/gaia_queries/jobs
+cat > $D/scripts/kic_positions.py <<'EOF'
+"""Turn the MAST KIC lookup (one request for all stars) into kic_positions.csv and a VOTable for TAP upload.
+usage: python3 -I kic_positions.py <mast_csv> <stars_merged.csv> <outdir>"""
+import sys, csv
+src, stars, out = sys.argv[1:4]
+want = [int(r['kic']) for r in csv.DictReader(open(stars))]
+rows = {}
+for i, r in enumerate(csv.reader(open(src))):
+    if i < 2 or not r or not r[0].strip().isdigit(): continue
+    rows[int(r[0])] = dict(kic=int(r[0]), ra=float(r[1]), dec=float(r[2]), kepmag=float(r[5]) if r[5] else float('nan'))
+missing = [k for k in want if k not in rows]
+print('stars wanted', len(want), '| KIC positions found', len([k for k in want if k in rows]), '| missing', missing)
+with open(out + '/kic_positions.csv', 'w', newline='') as f:
+    w = csv.DictWriter(f, fieldnames=['kic', 'ra', 'dec', 'kepmag']); w.writeheader()
+    for k in want:
+        if k in rows: w.writerow(rows[k])
+with open(out + '/kic_positions.vot', 'w') as f:
+    f.write('<?xml version="1.0"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3"><RESOURCE><TABLE>\n'
+            '<FIELD name="kic" datatype="long"/><FIELD name="kra" datatype="double" unit="deg"/><FIELD name="kdec" datatype="double" unit="deg"/>\n<DATA><TABLEDATA>\n')
+    for k in want:
+        if k in rows: f.write(f'<TR><TD>{k}</TD><TD>{rows[k]["ra"]}</TD><TD>{rows[k]["dec"]}</TD></TR>\n')
+    f.write('</TABLEDATA></DATA></TABLE></RESOURCE></VOTABLE>\n')
+EOF
+cat > $D/scripts/gasync_submit.sh <<'EOF'
+#!/bin/bash
+# usage: gasync_submit.sh NAME "ADQL" [UPLOAD_VOTABLE]  -- submit one asynchronous Gaia TAP job (50 s cap); job URL saved for gasync_get.sh
+# Resumable: does nothing if the result file already exists, and does not resubmit a job that is still known.
+Q=/home/user/kepler_gaia_dr4/gaia_queries; name="$1"
+if [ -s "$Q/$name.csv" ]; then echo "SKIP $name: result already saved ($(( $(wc -l < "$Q/$name.csv") - 1 )) rows)"; exit 0; fi
+if [ -s "$Q/jobs/$name.url" ]; then echo "SKIP $name: job already submitted $(cat "$Q/jobs/$name.url")"; exit 0; fi
+args=(-F "REQUEST=doQuery" -F "LANG=ADQL" -F "FORMAT=csv" -F "PHASE=RUN" --form-string "QUERY=$2")
+if [ -n "$3" ]; then args+=(-F "UPLOAD=up,param:up" -F "up=@$3;type=application/x-votable+xml"); fi
+hdr=$(curl -sS -m 50 -D - -o "$Q/jobs/$name.submit" "https://gea.esac.esa.int/tap-server/tap/async" "${args[@]}" 2>"$Q/jobs/$name.err"); rc=$?
+loc=$(echo "$hdr" | tr -d '\r' | grep -i '^location:' | head -1 | sed 's/^[Ll]ocation: *//')
+code=$(echo "$hdr" | head -1 | tr -d '\r')
+if [ $rc -ne 0 ] || [ -z "$loc" ]; then echo "FAIL $name rc=$rc $code $(cat "$Q/jobs/$name.err") $(sed -e 's/<[^>]*>/ /g' "$Q/jobs/$name.submit" | tr -s ' \n' ' ' | cut -c1-300)"; exit 1; fi
+echo "$loc" > "$Q/jobs/$name.url"; echo "SUBMITTED $name -> $loc"
+EOF
+cat > $D/scripts/gasync_get.sh <<'EOF'
+#!/bin/bash
+# usage: gasync_get.sh NAME  -- check one asynchronous Gaia TAP job and, if it has finished, save its result (50 s cap)
+Q=/home/user/kepler_gaia_dr4/gaia_queries; name="$1"
+if [ -s "$Q/$name.csv" ]; then echo "SKIP $name: result already saved ($(( $(wc -l < "$Q/$name.csv") - 1 )) rows)"; exit 0; fi
+url=$(cat "$Q/jobs/$name.url" 2>/dev/null); if [ -z "$url" ]; then echo "FAIL $name: no job submitted"; exit 1; fi
+phase=$(curl -sS -m 20 "$url/phase" 2>"$Q/jobs/$name.err"); echo "phase=$phase"
+if [ "$phase" = "ERROR" ] || [ "$phase" = "ABORTED" ]; then curl -sS -m 20 "$url/error" | sed -e 's/<[^>]*>/ /g' | tr -s ' \n' ' ' | cut -c1-400; echo; rm -f "$Q/jobs/$name.url"; exit 2; fi
+[ "$phase" = "COMPLETED" ] || exit 3
+code=$(curl -sS -L -m 28 -o "$Q/jobs/$name.tmp" -w "%{http_code}" "$url/results/result" 2>>"$Q/jobs/$name.err"); rc=$?
+if [ $rc -ne 0 ] || [ "$code" != "200" ] || head -c 200 "$Q/jobs/$name.tmp" | grep -qi "<html\|<?xml"; then echo "FAIL fetch rc=$rc http=$code $(head -c 300 "$Q/jobs/$name.tmp")"; exit 4; fi
+mv "$Q/jobs/$name.tmp" "$Q/$name.csv"; echo "OK rows=$(( $(wc -l < "$Q/$name.csv") - 1 )) -> $Q/$name.csv"
+EOF
+chmod +x $D/scripts/gasync_*.sh; cp /tmp/claude-0/s/981923601787/scratchpad/dl_kicmast/kic_all.csv $D/gaia_queries/mast_kic_all.csv
+python3 -I $D/scripts/kic_positions.py $D/gaia_queries/mast_kic_all.csv $D/stars_merged.csv $D/gaia_queries; head -3 $D/gaia_queries/kic_positions.csv
+
+# ---- 2026-12-05T19:28:54.808Z
+D=/home/user/kepler_gaia_dr4; COLS="g.source_id, g.ra, g.dec, g.ref_epoch, g.parallax, g.parallax_error, g.pmra, g.pmra_error, g.pmdec, g.pmdec_error, g.phot_g_mean_mag, g.bp_rp, g.ruwe, g.astrometric_excess_noise, g.astrometric_gof_al, g.visibility_periods_used, g.astrometric_params, g.astrometry_origin, g.ipd_frac_multi_peak, g.radial_velocity, g.radial_velocity_error, g.rv_nb_transits, g.rv_renormalised_gof, g.rv_assumed_sb2, g.fraction_double_lined, g.teff, g.logg, g.mh"
+$D/scripts/gasync_submit.sh full_cone "SELECT u.kic, u.kra, u.kdec, $COLS FROM tap_upload.up AS u JOIN gaiadr4.gaia_source AS g ON 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',u.kra,u.kdec,0.0013889))" $D/gaia_queries/kic_positions.vot
+
+# ---- 2026-12-05T19:31:22.649Z
+D=/home/user/kepler_gaia_dr4; cat > $D/scripts/cone_chunk.py <<'EOF'
+"""Print the ADQL for one chunk of the position match: 5-arcsec circles around KIC positions, OR'd together.
+usage: python3 -I cone_chunk.py <kic_positions.csv> <chunk_index> <chunk_size>"""
+import sys, csv
+rows = list(csv.DictReader(open(sys.argv[1]))); i, n = int(sys.argv[2]), int(sys.argv[3])
+part = rows[i*n:(i+1)*n]
+COLS = ("source_id, ra, dec, ref_epoch, parallax, parallax_error, pmra, pmra_error, pmdec, pmdec_error, phot_g_mean_mag, bp_rp, ruwe, astrometric_excess_noise, "
+        "astrometric_gof_al, visibility_periods_used, astrometric_params, astrometry_origin, ipd_frac_multi_peak, radial_velocity, radial_velocity_error, rv_nb_transits, "
+        "rv_renormalised_gof, rv_assumed_sb2, fraction_double_lined, teff, logg, mh")
+print(f"SELECT {COLS} FROM gaiadr4.gaia_source WHERE " + " OR ".join(f"1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',{r['ra']},{r['dec']},0.0013889))" for r in part))
+EOF
+t0=$(date +%s); /home/user/kepler_gaia_dr4/scripts/gq.sh "$(python3 -I $D/scripts/cone_chunk.py $D/gaia_queries/kic_positions.csv 0 10)" $D/gaia_queries/jobs/cone_test.csv; echo "seconds: $(( $(date +%s) - t0 ))"
+
+# ---- 2026-12-05T19:31:41.417Z
+D=/home/user/kepler_gaia_dr4; $D/scripts/gasync_submit.sh full_cone_0 "$(python3 -I $D/scripts/cone_chunk.py $D/gaia_queries/kic_positions.csv 0 28)"
+
+# ---- 2026-12-05T19:31:42.734Z
+D=/home/user/kepler_gaia_dr4; $D/scripts/gasync_submit.sh full_cone_1 "$(python3 -I $D/scripts/cone_chunk.py $D/gaia_queries/kic_positions.csv 1 28)"
+
+# ---- 2026-12-05T19:31:44.064Z
+D=/home/user/kepler_gaia_dr4; $D/scripts/gasync_submit.sh full_cone_2 "$(python3 -I $D/scripts/cone_chunk.py $D/gaia_queries/kic_positions.csv 2 28)"
+
+# ---- 2026-12-05T19:31:45.262Z
+D=/home/user/kepler_gaia_dr4; $D/scripts/gasync_submit.sh full_cone_3 "$(python3 -I $D/scripts/cone_chunk.py $D/gaia_queries/kic_positions.csv 3 28)"
+
+# ---- 2026-12-05T19:32:56.727Z
+cd /home/user/kepler_gaia_dr4; SP=/tmp/claude-0/s/981923601787/scratchpad; cut -c1-150 $SP/gaia/schema_gaia_source_environment.txt | head -30; python3 -I -c "
+import pandas as pd
+m=pd.read_csv('gaia_queries/full_match.csv',dtype={'source_id':str})
+print(m[m.astrometry_origin!='all_source_astrometry'][['kic','source_id','astrometry_origin','astrometric_params','phot_g_mean_mag','parallax','ruwe']].to_string(index=False))"
+cat > scripts/byid_full.sh <<'EOF'
+#!/bin/bash
+# usage: byid_full.sh TABLE [COLUMNS] [KEY]  -- submit one async Gaia DR4 job: rows of TABLE for all matched source_ids (batched by source_id)
+D=/home/user/kepler_gaia_dr4; IDS=$(cat $D/gaia_queries/full_ids.txt); key="${3:-source_id}"
+suffix=""; [ "$key" != "source_id" ] && suffix="_by_$key"
+"$D/scripts/gasync_submit.sh" "full_$1$suffix" "SELECT ${2:-*} FROM gaiadr4.$1 WHERE $key IN ($IDS)"
+EOF
+chmod +x scripts/byid_full.sh; wc -c gaia_queries/full_ids.txt
+
+# ---- 2026-12-05T19:33:00.375Z
+/home/user/kepler_gaia_dr4/scripts/byid_full.sh all_source_astrometry
+
+# ---- 2026-12-05T19:33:01.748Z
+/home/user/kepler_gaia_dr4/scripts/byid_full.sh all_source_flags "source_id,in_gaia_source,non_single_star,phot_variable_flag,phot_variable_best_class,sea_env_flag,has_epoch_astrometry"
+
+# ---- 2026-12-05T19:33:02.644Z
+/home/user/kepler_gaia_dr4/scripts/byid_full.sh nss_two_body_orbit
+
+# ---- 2026-12-05T19:33:03.593Z
+/home/user/kepler_gaia_dr4/scripts/byid_full.sh nss_masses
+
+# ---- 2026-12-05T19:33:04.488Z
+/home/user/kepler_gaia_dr4/scripts/byid_full.sh nss_acceleration_astro
+
+# ---- 2026-12-05T19:33:05.436Z
+/home/user/kepler_gaia_dr4/scripts/byid_full.sh nss_resolved_pair
+
+# ---- 2026-12-05T19:33:13.561Z
+/home/user/kepler_gaia_dr4/scripts/byid_full.sh nss_resolved_pair "*" source_id_secondary
+
+# ---- 2026-12-05T19:33:14.562Z
+/home/user/kepler_gaia_dr4/scripts/byid_full.sh gaia_exoplanet_candidates
+
+# ---- 2026-12-05T19:33:15.457Z
+/home/user/kepler_gaia_dr4/scripts/byid_full.sh nss_multiple_orbits
+
+# ---- 2026-12-05T19:33:16.457Z
+/home/user/kepler_gaia_dr4/scripts/byid_full.sh nss_non_linear_spectro
+
+# ---- 2026-12-05T19:33:17.404Z
+/home/user/kepler_gaia_dr4/scripts/byid_full.sh nss_vim_fl
+
+# ---- 2026-12-05T19:33:18.351Z
+/home/user/kepler_gaia_dr4/scripts/byid_full.sh rvs_two_body_orbit
+
+# ---- 2026-12-05T19:33:19.351Z
+/home/user/kepler_gaia_dr4/scripts/byid_full.sh vari_planetary_transit "source_id,solution_id"
+
+# ---- 2026-12-05T19:33:27.557Z
+/home/user/kepler_gaia_dr4/scripts/byid_full.sh nss_two_body_orbit_supp
+
+# ---- 2026-12-05T19:33:28.506Z
+/home/user/kepler_gaia_dr4/scripts/byid_full.sh nss_acceleration_astro_supp
+
+# ---- 2026-12-05T19:33:29.505Z
+/home/user/kepler_gaia_dr4/scripts/byid_full.sh nss_multiple_orbits_supp
+
+# ---- 2026-12-05T19:33:30.610Z
+/home/user/kepler_gaia_dr4/scripts/byid_full.sh ap_xp "source_id,mass_flame,mass_gspphot"
+
+# ---- 2026-12-05T19:33:31.400Z
+/home/user/kepler_gaia_dr4/scripts/byid_full.sh gaia_source_environment
+
+# ---- 2026-12-05T19:35:24.704Z
+scripts/gq.sh "SELECT * FROM gaiadr4.vari_planetary_transit WHERE source_id = 2102063136195478656" gaia_queries/full_vari_planetary_transit_row.csv && python3 -I -c "
+import pandas as pd; r=pd.read_csv('gaia_queries/full_vari_planetary_transit_row.csv').iloc[0]; print(r.dropna().to_string())" | cut -c1-200 | head -60; grep -n '^5351250' candidates_long.csv | cut -c1-200
+
+# ---- 2026-12-05T20:15:35.418Z
+curl -sS --max-time 60 -o /tmp/claude-0/s/981923601787/scratchpad/p_nea.txt -w 'http=%{http_code} bytes=%{size_download} t=%{time_total}\n' 'https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+kepid,kepoi_name,koi_disposition+from+cumulative+where+kepid=10850327&format=csv'; head -5 /tmp/claude-0/s/981923601787/scratchpad/p_nea.txt
+
+# ---- 2026-12-05T20:15:37.950Z
+curl -sS --max-time 60 -o /tmp/claude-0/s/981923601787/scratchpad/p_gaia2.txt -w 'http=%{http_code} bytes=%{size_download} t=%{time_total}\n' --data-urlencode 'REQUEST=doQuery' --data-urlencode 'LANG=ADQL' --data-urlencode 'FORMAT=csv' --data-urlencode "QUERY=SELECT TOP 1 * FROM gaiadr4.nss_two_body_orbit" 'https://gea.esac.esa.int/tap-server/tap/sync'; head -c 3000 /tmp/claude-0/s/981923601787/scratchpad/p_gaia2.txt
+
+# ---- 2026-12-05T20:15:40.372Z
+curl -sS --max-time 60 -o /tmp/claude-0/s/981923601787/scratchpad/p_viz2.txt -w 'http=%{http_code} bytes=%{size_download} t=%{time_total}\n' 'https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/AJ/151/68/catalog&KIC=10850327&-out.all'; grep -v '^#' /tmp/claude-0/s/981923601787/scratchpad/p_viz2.txt | head -8
+
+# ---- 2026-12-05T20:15:41.900Z
+curl -sS --max-time 60 -o /dev/null -w 'http=%{http_code} bytes=%{size_download} t=%{time_total}\n' 'https://archive.stsci.edu/kepler/kic10/search.php?kic_kepler_id=10850327&outputformat=CSV&coordformat=dec&action=Search'
+
+# ---- 2026-12-05T20:15:44.117Z
+cd /home/user/kepler_gaia_dr4/gaia_queries && for f in calib_orbits_edgeon_alle_join.csv calib_orbits_edgeon_join.csv calib_sig_hist_orbits.csv full_nss_two_body_orbit.csv full_match.csv full_cone_0.csv mast_kic_all.csv; do echo "== $f $(wc -l < $f)"; head -1 $f | cut -c1-1500; done; cat ../scripts/gasync_submit.sh ../scripts/gasync_get.sh; cat ../extraction_counts.csv; ls /tmp/claude-0/s/981923601787/scratchpad/dl_wang15
+
+# ---- 2026-12-05T20:16:03.513Z
+curl -sS --max-time 60 -w '\nhttp=%{http_code}\n' 'https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+table_name+from+TAP_SCHEMA.tables&format=csv' | tr '\n' ' ' | cut -c1-3000
+
+# ---- 2026-12-05T20:16:33.037Z
+cd /home/user/kepler_gaia_dr4 && cat scripts/kic1.sh scripts/byid_full.sh scripts/cone_chunk.py; ls gaia_queries/jobs | head -80; grep -rl "calib" scripts | head; grep -h -o "FROM gaiadr4.nss_two_body_orbit[^\"']*" -r scripts /tmp/claude-0/s/981923601787/scratchpad/scripts 2>/dev/null | head -5
+
+# ---- 2026-12-05T20:18:17.496Z
+mkdir -p /home/user/kepler_gaia_dr4/other_queries && /home/user/kepler_gaia_dr4/scripts/gasync_submit.sh control_orbits_keplerfield "SELECT source_id, solution_type, period, period_error, eccentricity, inclination, inclination_error, significance, semi_major_axis, parallax FROM gaiadr4.nss_two_body_orbit WHERE ra BETWEEN 279.5 AND 301.8 AND dec BETWEEN 36.5 AND 52.5 AND inclination IS NOT NULL"
+
+# ---- 2026-12-05T20:18:20.972Z
+O=/home/user/kepler_gaia_dr4/other_queries; curl -sS --max-time 60 -G -o $O/nea_koi_six.csv -w 'http=%{http_code} bytes=%{size_download}\n' --data-urlencode "query=select kepid,kepoi_name,kepler_name,koi_disposition,koi_pdisposition,koi_score,koi_fpflag_nt,koi_fpflag_ss,koi_fpflag_co,koi_fpflag_ec,koi_period,koi_time0bk,koi_duration,koi_depth,koi_prad,koi_num_transits,koi_vet_date,koi_disp_prov,koi_comment,ra,dec,koi_kepmag from cumulative where kepid in (10850327,10683701,9822143,3230491,5536555,6145201)" --data-urlencode "format=csv" 'https://exoplanetarchive.ipac.caltech.edu/TAP/sync'; cat $O/nea_koi_six.csv
+
+# ---- 2026-12-05T20:18:23.499Z
+O=/home/user/kepler_gaia_dr4/other_queries; curl -sS --max-time 60 -G -o $O/nea_tce_six.csv -w 'http=%{http_code} bytes=%{size_download}\n' --data-urlencode "query=select kepid,tce_plnt_num,tce_period,tce_time0bk,tce_duration,tce_depth,tce_model_snr,tce_num_transits from q1_q17_dr25_tce where kepid in (10850327,10683701,9822143,3230491,5536555,6145201)" --data-urlencode "format=csv" 'https://exoplanetarchive.ipac.caltech.edu/TAP/sync'; cat $O/nea_tce_six.csv | head -30
+
+# ---- 2026-12-05T20:18:25.815Z
+O=/home/user/kepler_gaia_dr4/other_queries; curl -sS --max-time 60 -G -o $O/nea_stellar_ten.csv -w 'http=%{http_code} bytes=%{size_download}\n' --data-urlencode "query=select * from q1_q17_dr25_stellar where kepid in (3526901,5871088,8012732,11465813,10850327,10683701,9822143,3230491,5536555,6145201)" --data-urlencode "format=csv" 'https://exoplanetarchive.ipac.caltech.edu/TAP/sync'; head -c 1500 $O/nea_stellar_ten.csv
+
+# ---- 2026-12-05T20:18:29.975Z
+O=/home/user/kepler_gaia_dr4/other_queries; curl -sS --max-time 60 -G -o $O/viz_keb_six.tsv -w 'http=%{http_code} bytes=%{size_download}\n' --data-urlencode '-source=J/AJ/151/68/catalog' --data-urlencode 'KIC=10850327,10683701,9822143,3230491,5536555,6145201' --data-urlencode '-out=KIC,Per,BJD0,Morph,Kpmag,HB,V1,V2,V3b' 'https://vizier.cfa.harvard.edu/viz-bin/asu-tsv'; grep -v '^#' $O/viz_keb_six.tsv | grep -v '^$'; echo "--- sanity: a known catalogue member"; curl -sS --max-time 30 -G --data-urlencode '-source=J/AJ/151/68/catalog' --data-urlencode 'KIC=1026032,10850327' --data-urlencode '-out=KIC,Per,BJD0,Morph' 'https://vizier.cfa.harvard.edu/viz-bin/asu-tsv' | grep -v '^#' | grep -v '^$'
+
+# ---- 2026-12-05T20:18:33.660Z
+O=/home/user/kepler_gaia_dr4/other_queries; curl -sS --max-time 60 -o $O/mast_kic_check4.csv -w 'http=%{http_code} bytes=%{size_download}\n' 'https://archive.stsci.edu/kepler/kic10/search.php?kic_kepler_id=3526901,5871088,8012732,11465813&outputformat=CSV&coordformat=dec&action=Search&max_records=20&selectedColumnsCsv=kic_kepler_id,kic_degree_ra,kic_dec,kic_pmra,kic_pmdec,kic_umag,kic_gmag,kic_rmag,kic_imag,kic_zmag,kic_jmag,kic_hmag,kic_kmag,kic_kepmag,kic_2mass_id,kic_scpid,kic_altid,kic_altsource,kic_galaxy,kic_blend,kic_variable,kic_pq,kic_aq,kic_catkey,kic_tm_designation'; cat $O/mast_kic_check4.csv
+
+# ---- 2026-12-05T20:18:53.015Z
+O=/home/user/kepler_gaia_dr4/other_queries; curl -sS --max-time 60 -G -o $O/nea_stellar_ten.csv -w 'http=%{http_code} bytes=%{size_download}\n' --data-urlencode "query=select kepid,tm_designation,ra,dec,kepmag,gmag,rmag,imag,zmag,jmag,hmag,kmag,teff,logg,radius,mass,st_delivname from keplerstellar where kepid in (3526901,5871088,8012732,11465813,10850327,10683701,9822143,3230491,5536555,6145201) and st_delivname='q1_q17_dr25_stellar'" --data-urlencode "format=csv" 'https://exoplanetarchive.ipac.caltech.edu/TAP/sync'; cat $O/nea_stellar_ten.csv | head -20
+
+# ---- 2026-12-05T20:18:56.595Z
+O=/home/user/kepler_gaia_dr4/other_queries; for k in "3526901 285.554109 38.66474" "5871088 290.09757 41.14272" "8012732 284.729494 43.864217" "11465813 296.698609 49.31648"; do set -- $k; curl -sS --max-time 14 -G -o $O/viz_2mass_$1.tsv -w "$1 http=%{http_code} " --data-urlencode '-source=II/246/out' --data-urlencode "-c=$2 +$3" --data-urlencode '-c.rs=8' --data-urlencode '-out=_r,RAJ2000,DEJ2000,2MASS,Jmag,Hmag,Kmag,Qflg,Cflg,Bflg,prox,pxPA,Date' 'https://vizier.cfa.harvard.edu/viz-bin/asu-tsv'; grep -v '^#' $O/viz_2mass_$1.tsv | grep -v '^$' | tail -n +4; done
+
+# ---- 2026-12-05T20:19:00.124Z
+O=/home/user/kepler_gaia_dr4/gaia_queries; curl -sS --max-time 60 -o $O/check_neighbour_flags.csv -w 'http=%{http_code} bytes=%{size_download}\n' --data-urlencode 'REQUEST=doQuery' --data-urlencode 'LANG=ADQL' --data-urlencode 'FORMAT=csv' --data-urlencode "QUERY=SELECT f.source_id, f.non_single_star, a.parallax, a.parallax_error, a.ruwe, a.astrometric_gof_al, a.astrometric_excess_noise, a.visibility_periods_used, a.astrometric_params FROM gaiadr4.all_source_flags AS f JOIN gaiadr4.all_source_astrometry AS a ON a.source_id = f.source_id WHERE f.source_id IN (2100036942425824768, 2101414012019967104, 2086841394142813056, 2105845146956770560)" 'https://gea.esac.esa.int/tap-server/tap/sync'; cat $O/check_neighbour_flags.csv
+
+# ---- 2026-12-05T20:19:03.338Z
+O=/home/user/kepler_gaia_dr4/gaia_queries; curl -sS --max-time 60 -o $O/check_8012732_cone15.csv -w 'http=%{http_code} bytes=%{size_download}\n' --data-urlencode 'REQUEST=doQuery' --data-urlencode 'LANG=ADQL' --data-urlencode 'FORMAT=csv' --data-urlencode "QUERY=SELECT source_id, ra, dec, parallax, pmra, pmdec, phot_g_mean_mag, bp_rp, ruwe, ipd_frac_multi_peak, ipd_frac_odd_win, phot_bp_rp_excess_factor, duplicated_source FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',284.729494,43.864217,0.0041667))" 'https://gea.esac.esa.int/tap-server/tap/sync'; cat $O/check_8012732_cone15.csv
+
+# ---- 2026-12-05T20:19:50.380Z
+/home/user/kepler_gaia_dr4/scripts/gasync_submit.sh control_count "SELECT COUNT(*) AS n_all, COUNT(inclination) AS n_incl FROM gaiadr4.nss_two_body_orbit WHERE ra BETWEEN 279.5 AND 301.8 AND dec BETWEEN 36.5 AND 52.5"
+
+# ---- 2026-12-05T20:19:52.223Z
+/home/user/kepler_gaia_dr4/scripts/gasync_submit.sh control_orb_0 "SELECT source_id, solution_type, period, period_error, eccentricity, inclination, inclination_error, significance, semi_major_axis, parallax FROM gaiadr4.nss_two_body_orbit WHERE ra >= 279.5 AND ra < 285 AND dec BETWEEN 36.5 AND 52.5 AND inclination IS NOT NULL"
+
+# ---- 2026-12-05T20:19:54.066Z
+/home/user/kepler_gaia_dr4/scripts/gasync_submit.sh control_orb_1 "SELECT source_id, solution_type, period, period_error, eccentricity, inclination, inclination_error, significance, semi_major_axis, parallax FROM gaiadr4.nss_two_body_orbit WHERE ra >= 285 AND ra < 290 AND dec BETWEEN 36.5 AND 52.5 AND inclination IS NOT NULL"
+
+# ---- 2026-12-05T20:19:55.856Z
+/home/user/kepler_gaia_dr4/scripts/gasync_submit.sh control_orb_2 "SELECT source_id, solution_type, period, period_error, eccentricity, inclination, inclination_error, significance, semi_major_axis, parallax FROM gaiadr4.nss_two_body_orbit WHERE ra >= 290 AND ra < 295 AND dec BETWEEN 36.5 AND 52.5 AND inclination IS NOT NULL"
+
+# ---- 2026-12-05T20:19:57.699Z
+/home/user/kepler_gaia_dr4/scripts/gasync_submit.sh control_orb_3 "SELECT source_id, solution_type, period, period_error, eccentricity, inclination, inclination_error, significance, semi_major_axis, parallax FROM gaiadr4.nss_two_body_orbit WHERE ra >= 295 AND ra <= 301.8 AND dec BETWEEN 36.5 AND 52.5 AND inclination IS NOT NULL"
+
+# ---- 2026-12-05T20:20:00.069Z
+/home/user/kepler_gaia_dr4/scripts/gasync_submit.sh check_neighbour_flags "SELECT f.source_id, f.non_single_star, a.parallax, a.parallax_error, a.ruwe, a.astrometric_gof_al, a.astrometric_excess_noise, a.visibility_periods_used, a.astrometric_params FROM gaiadr4.all_source_flags AS f JOIN gaiadr4.all_source_astrometry AS a ON a.source_id = f.source_id WHERE f.source_id IN (2100036942425824768, 2101414012019967104, 2086841394142813056, 2105845146956770560)"
+
+# ---- 2026-12-05T20:20:02.227Z
+/home/user/kepler_gaia_dr4/scripts/gasync_submit.sh check_8012732_cone15 "SELECT source_id, ra, dec, parallax, pmra, pmdec, phot_g_mean_mag, bp_rp, ruwe, ipd_frac_multi_peak, ipd_frac_odd_win, phot_bp_rp_excess_factor, duplicated_source FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',284.729494,43.864217,0.0041667))"
+
+# ---- 2026-12-05T20:20:04.859Z
+O=/home/user/kepler_gaia_dr4/other_queries; curl -sS --max-time 60 -G -o $O/nea_stellar_ten.csv -w 'http=%{http_code} bytes=%{size_download}\n' --data-urlencode "query=select kepid,tm_designation,ra,dec,kepmag,jmag,hmag,kmag,teff,logg,radius,mass,st_delivname from keplerstellar where kepid in (3526901,5871088,8012732,11465813,10850327,10683701,9822143,3230491,5536555,6145201) and st_delivname='q1_q17_dr25_stellar'" --data-urlencode "format=csv" 'https://exoplanetarchive.ipac.caltech.edu/TAP/sync'; cat $O/nea_stellar_ten.csv | head -20
+
+# ---- 2026-12-05T20:20:18.010Z
+cd /home/user/kepler_gaia_dr4/gaia_queries && head -c 60 check_neighbour_flags.csv | tr '\n' ' '; rm -f check_neighbour_flags.csv check_8012732_cone15.csv && /home/user/kepler_gaia_dr4/scripts/gasync_submit.sh check_neighbour_flags "SELECT f.source_id, f.non_single_star, a.parallax, a.parallax_error, a.ruwe, a.astrometric_gof_al, a.astrometric_excess_noise, a.visibility_periods_used, a.astrometric_params FROM gaiadr4.all_source_flags AS f JOIN gaiadr4.all_source_astrometry AS a ON a.source_id = f.source_id WHERE f.source_id IN (2100036942425824768, 2101414012019967104, 2086841394142813056, 2105845146956770560)"
+
+# ---- 2026-12-05T20:20:20.225Z
+sleep 2; /home/user/kepler_gaia_dr4/scripts/gasync_submit.sh check_8012732_cone15 "SELECT source_id, ra, dec, parallax, pmra, pmdec, phot_g_mean_mag, bp_rp, ruwe, ipd_frac_multi_peak, ipd_frac_odd_win, phot_bp_rp_excess_factor, duplicated_source FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',284.729494,43.864217,0.0041667))"
+
+# ---- 2026-12-05T20:22:00.152Z
+rm -f /home/user/kepler_gaia_dr4/gaia_queries/jobs/check_8012732_cone15.url; /home/user/kepler_gaia_dr4/scripts/gasync_submit.sh check_8012732_cone15 "SELECT source_id, ra, dec, parallax, pmra, pmdec, phot_g_mean_mag, bp_rp, ruwe, ipd_frac_multi_peak FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',284.729494,43.864217,0.0041667))"
+
+# ---- 2026-12-05T20:36:11.259Z
+cat scripts/merge_lists.py && cat scripts/kic_positions.py scripts/match_full.py scripts/cone_chunk.py scripts/byid_full.sh scripts/gasync_submit.sh scripts/gasync_get.sh scripts/cone.sh && cat gaia_queries/full_ids.txt | head -c 600 && ls gaia_queries/jobs | head -80 && ls ..
+
+# ---- 2026-12-05T20:36:22.156Z
+cd /home/user && T=/root/.claude/projects/-home-user/f782c487-0be1-55f4-97fb-2fbda85d0d3f.jsonl && python3 -I - "$T" <<'EOF'
+import sys, json, re
+seen=set()
+for line in open(sys.argv[1]):
+    try: j=json.loads(line)
+    except Exception: continue
+    m=j.get('message',{})
+    c=m.get('content') if isinstance(m,dict) else None
+    if not isinstance(c,list): continue
+    for b in c:
+        if isinstance(b,dict) and b.get('type')=='tool_use' and b.get('name')=='Bash':
+            cmd=b['input'].get('command','')
+            if re.search(r'byid_full|mast_kic_all|kicmast|full_ap_xp|vari_planetary_transit_row|full_cone|nea_koi|nea_tce|viz_keb|nea_stellar|viz_2mass|check_neighbour', cmd) and cmd not in seen:
+                seen.add(cmd); print('-----'); print(cmd[:1800])
+EOF
+
+# ---- 2026-12-05T20:37:31.358Z
+cd /home/user/kepler_gaia_dr4 && cat scripts/gq.sh scripts/kic1.sh && python3 -I -c "
+import csv
+k=sorted({int(r['kic']) for r in csv.DictReader(open('stars_merged.csv'))}|{9214713}); print(len(k)); open('other_queries/kic_all.txt','w').write(','.join(map(str,k)))" && wc -c other_queries/kic_all.txt && python3 -I - <<'EOF'
+import pandas as pd, numpy as np
+c=pd.read_csv('/home/user/kepler_gaia_dr4/candidates_long.csv'); r=pd.read_csv('/home/user/kepler_gaia_dr4/results.csv')
+orb=r[r.gaia_period_d.notna()].kic
+for k in orb:
+    x=c[c.kic==k]; print(k, sorted(x.t0_bkjd.dropna().round(2).tolist()), '| periods', x.period_d.tolist(), '| kepmatch', r[r.kic==k].kepler_period_match.iloc[0])
+EOF
+
+# ---- 2026-12-05T20:37:37.597Z
+O=/home/user/kepler_gaia_dr4/other_queries; IDS=$(cat $O/kic_all.txt); curl -sS --max-time 60 -G -o $O/nea_koi_all.csv -w 'http=%{http_code} bytes=%{size_download} time=%{time_total}\n' --data-urlencode "query=select kepid,kepoi_name,kepler_name,koi_disposition,koi_pdisposition,koi_score,koi_fpflag_nt,koi_fpflag_ss,koi_fpflag_co,koi_fpflag_ec,koi_period,koi_time0bk,koi_duration,koi_depth,koi_prad,koi_num_transits,koi_vet_date,koi_disp_prov,koi_comment,ra,dec,koi_kepmag from cumulative where kepid in ($IDS)" --data-urlencode "format=csv" 'https://exoplanetarchive.ipac.caltech.edu/TAP/sync'; head -c 300 $O/nea_koi_all.csv; echo; wc -l $O/nea_koi_all.csv
+
+# ---- 2026-12-05T20:37:40.336Z
+O=/home/user/kepler_gaia_dr4/other_queries; IDS=$(cat $O/kic_all.txt); curl -sS --max-time 60 -G -o $O/viz_keb_all.tsv -w 'http=%{http_code} bytes=%{size_download} time=%{time_total}\n' --data-urlencode '-source=J/AJ/151/68/catalog' --data-urlencode "KIC=$IDS" --data-urlencode '-out.max=1000' --data-urlencode '-out=KIC,Per,BJD0,Morph,Kpmag,HB,V1,V2,V3b' 'https://vizier.cfa.harvard.edu/viz-bin/asu-tsv'; grep -v '^#' $O/viz_keb_all.tsv | grep -v '^$' | head -40
+
+# ---- 2026-12-05T20:37:43.810Z
+Q=/home/user/kepler_gaia_dr4/gaia_queries; IDS=$(cat /home/user/kepler_gaia_dr4/other_queries/kic_all.txt); curl -sS -m 60 -o $Q/mast_kic_113.csv -w "http=%{http_code} bytes=%{size_download} time=%{time_total}\n" "https://archive.stsci.edu/kepler/kic10/search.php" --data-urlencode "action=Search" --data-urlencode "kic_kepler_id=$IDS" --data-urlencode "outputformat=CSV" --data-urlencode "coordformat=dec" --data-urlencode "max_records=500" --data-urlencode "selectedColumnsCsv=kic_kepler_id,kic_degree_ra,kic_dec,kic_pmra,kic_pmdec,kic_kepmag,kic_teff,kic_logg,kic_radius" 2>&1; head -3 $Q/mast_kic_113.csv | cut -c1-300; wc -l $Q/mast_kic_113.csv; grep '^9214713' $Q/mast_kic_113.csv
+
+# ---- 2026-12-05T20:37:45.916Z
+scripts/gq.sh "SELECT TOP 1 source_id, period FROM gaiadr4.nss_two_body_orbit WHERE source_id = 2052819996117320704" /tmp/claude-0/s/981923601787/scratchpad/gaia_sync_probe.csv; cat /tmp/claude-0/s/981923601787/scratchpad/gaia_sync_probe.csv | head -3 | cut -c1-300
+
+# ---- 2026-12-05T20:38:03.514Z
+O=/home/user/kepler_gaia_dr4/other_queries; IDS=$(cat $O/kic_all.txt); curl -sS --max-time 60 -G -o $O/nea_tce_all.csv -w 'http=%{http_code} bytes=%{size_download} time=%{time_total}\n' --data-urlencode "query=select kepid,tce_plnt_num,tce_period,tce_time0bk,tce_duration,tce_depth,tce_model_snr,tce_num_transits from q1_q17_dr25_tce where kepid in ($IDS)" --data-urlencode "format=csv" 'https://exoplanetarchive.ipac.caltech.edu/TAP/sync'; head -3 $O/nea_tce_all.csv; wc -l $O/nea_tce_all.csv
+
+# ---- 2026-12-05T20:38:07.003Z
+printf 'kic,ra,dec,kepmag\n9214713,290.3898300,45.6653300,14.740\n' > /tmp/claude-0/s/981923601787/scratchpad/pos_9214713.csv && scripts/gq.sh "$(python3 -I scripts/cone_chunk.py /tmp/claude-0/s/981923601787/scratchpad/pos_9214713.csv 0 28)" gaia_queries/full_cone_4.csv; cat gaia_queries/full_cone_4.csv | cut -c1-400; python3 -I -c "
+import pandas as pd
+a=pd.read_csv('gaia_queries/mast_kic_all.csv',dtype=str); b=pd.read_csv('gaia_queries/mast_kic_113.csv',dtype=str)
+m=b[b['Kepler ID'].isin(a['Kepler ID'])].reset_index(drop=True); print('existing rows identical:', a.reset_index(drop=True).equals(m), len(a), len(b))"
+
+# ---- 2026-12-05T20:38:25.118Z
+cat > scripts/byid_add.sh <<'EOF'
+#!/bin/bash
+# usage: byid_add.sh SOURCE_ID TABLE [COLUMNS] [KEY]  -- one synchronous Gaia DR4 query (55 s cap): rows of TABLE for one source added after the
+# main run; saved as gaia_queries/add_<SOURCE_ID>_<TABLE>.csv, which results.py reads together with full_<TABLE>.csv
+D=/home/user/kepler_gaia_dr4; key="${4:-source_id}"; suffix=""; [ "$key" != "source_id" ] && suffix="_by_$key"
+"$D/scripts/gq.sh" "SELECT ${3:-*} FROM gaiadr4.$2 WHERE $key = $1" "$D/gaia_queries/add_$1_$2$suffix.csv"
+EOF
+chmod +x scripts/byid_add.sh && scripts/byid_add.sh 2127468417506568192 all_source_astrometry
+
+# ---- 2026-12-05T20:38:26.543Z
+sleep 1; /home/user/kepler_gaia_dr4/scripts/byid_add.sh 2127468417506568192 all_source_flags "source_id,in_gaia_source,non_single_star,phot_variable_flag,phot_variable_best_class,sea_env_flag,has_epoch_astrometry"
+
+# ---- 2026-12-05T20:38:27.594Z
+sleep 1; /home/user/kepler_gaia_dr4/scripts/byid_add.sh 2127468417506568192 nss_two_body_orbit
+
+# ---- 2026-12-05T20:38:28.647Z
+sleep 1; /home/user/kepler_gaia_dr4/scripts/byid_add.sh 2127468417506568192 nss_masses
+
+# ---- 2026-12-05T20:38:29.753Z
+sleep 1; /home/user/kepler_gaia_dr4/scripts/byid_add.sh 2127468417506568192 nss_acceleration_astro
+
+# ---- 2026-12-05T20:38:30.701Z
+sleep 1; /home/user/kepler_gaia_dr4/scripts/byid_add.sh 2127468417506568192 nss_resolved_pair
+
+# ---- 2026-12-05T20:38:48.941Z
+for f in gaia_queries/add_2127468417506568192_*.csv; do if head -c 300 "$f" | grep -qi "<html\|<?xml"; then rm -f "$f" "$f.err"; echo "removed failed $f"; fi; done; rm -f gaia_queries/add_*.csv.err; cat > scripts/byid_add.sh <<'EOF'
+#!/bin/bash
+# usage: byid_add.sh SOURCE_ID TABLE [COLUMNS] [KEY]  -- submit one asynchronous Gaia DR4 job: rows of TABLE for one source added after the
+# main run.  Fetch with gasync_get.sh add_<SOURCE_ID>_<TABLE>; results.py reads the result together with full_<TABLE>.csv
+D=/home/user/kepler_gaia_dr4; key="${4:-source_id}"; suffix=""; [ "$key" != "source_id" ] && suffix="_by_$key"
+"$D/scripts/gasync_submit.sh" "add_$1_$2$suffix" "SELECT ${3:-*} FROM gaiadr4.$2 WHERE $key = $1"
+EOF
+ls gaia_queries/add_* ; scripts/byid_add.sh 2127468417506568192 all_source_astrometry
+
+# ---- 2026-12-05T20:38:54.988Z
+/home/user/kepler_gaia_dr4/scripts/byid_add.sh 2127468417506568192 all_source_flags "source_id,in_gaia_source,non_single_star,phot_variable_flag,phot_variable_best_class,sea_env_flag,has_epoch_astrometry"
+
+# ---- 2026-12-05T20:38:55.990Z
+/home/user/kepler_gaia_dr4/scripts/byid_add.sh 2127468417506568192 nss_two_body_orbit
+
+# ---- 2026-12-05T20:38:56.939Z
+/home/user/kepler_gaia_dr4/scripts/byid_add.sh 2127468417506568192 nss_masses
+
+# ---- 2026-12-05T20:38:57.940Z
+/home/user/kepler_gaia_dr4/scripts/byid_add.sh 2127468417506568192 nss_acceleration_astro
+
+# ---- 2026-12-05T20:38:59.099Z
+/home/user/kepler_gaia_dr4/scripts/byid_add.sh 2127468417506568192 nss_resolved_pair "*" source_id_secondary
+
+# ---- 2026-12-05T20:39:00.151Z
+/home/user/kepler_gaia_dr4/scripts/byid_add.sh 2127468417506568192 gaia_exoplanet_candidates
+
+# ---- 2026-12-05T20:39:01.205Z
+/home/user/kepler_gaia_dr4/scripts/byid_add.sh 2127468417506568192 nss_multiple_orbits
+
+# ---- 2026-12-05T20:39:02.153Z
+/home/user/kepler_gaia_dr4/scripts/byid_add.sh 2127468417506568192 nss_non_linear_spectro
+
+# ---- 2026-12-05T20:39:11.859Z
+/home/user/kepler_gaia_dr4/scripts/byid_add.sh 2127468417506568192 nss_vim_fl
+
+# ---- 2026-12-05T20:39:12.912Z
+/home/user/kepler_gaia_dr4/scripts/byid_add.sh 2127468417506568192 rvs_two_body_orbit
+
+# ---- 2026-12-05T20:39:14.228Z
+/home/user/kepler_gaia_dr4/scripts/gasync_submit.sh add_2127468417506568192_vari_planetary_transit_row "SELECT * FROM gaiadr4.vari_planetary_transit WHERE source_id = 2127468417506568192"
+
+# ---- 2026-12-05T20:39:15.333Z
+/home/user/kepler_gaia_dr4/scripts/byid_add.sh 2127468417506568192 nss_two_body_orbit_supp
+
+# ---- 2026-12-05T20:39:16.386Z
+/home/user/kepler_gaia_dr4/scripts/byid_add.sh 2127468417506568192 nss_acceleration_astro_supp
+
+# ---- 2026-12-05T20:39:17.438Z
+/home/user/kepler_gaia_dr4/scripts/byid_add.sh 2127468417506568192 nss_multiple_orbits_supp
+
+# ---- 2026-12-05T20:39:18.544Z
+/home/user/kepler_gaia_dr4/scripts/byid_add.sh 2127468417506568192 ap_xp "source_id,mass_flame,mass_gspphot"
+
+# ---- 2026-12-05T20:39:19.492Z
+/home/user/kepler_gaia_dr4/scripts/byid_add.sh 2127468417506568192 gaia_source_environment
+
+# ---- 2026-12-05T20:40:00.403Z
+O=/home/user/kepler_gaia_dr4/other_queries; curl -sS --max-time 60 -G -o $O/nea_stellar_9214713.csv -w 'http=%{http_code} bytes=%{size_download}\n' --data-urlencode "query=select kepid,tm_designation,ra,dec,kepmag,jmag,hmag,kmag,teff,logg,radius,mass,st_delivname from keplerstellar where kepid in (9214713) and st_delivname='q1_q17_dr25_stellar'" --data-urlencode "format=csv" 'https://exoplanetarchive.ipac.caltech.edu/TAP/sync'; cat $O/nea_stellar_9214713.csv; grep -E '^9214713' $O/nea_koi_all.csv $O/nea_tce_all.csv
+
+# ---- 2026-12-05T21:09:54.294Z
+head -3 gaia_queries/control_orb_0.csv && wc -l gaia_queries/control_orb_*.csv && cat scripts/control_edgeon.py && head -1 gaia_queries/full_nss_two_body_orbit.csv && head -1 gaia_queries/full_nss_masses.csv && head -1 gaia_queries/full_ap_xp.csv && head -1 candidates_long.csv && head -1 stars_merged.csv && cat scripts/gasync_submit.sh scripts/gasync_get.sh && python3 -I - <<'E'
+import pandas as pd
+r=pd.read_csv('results.csv')
+for k in (3346436,8168680): print(k, r[r.kic==k].verdict.iloc[0], '|', r[r.kic==k].verdict_basis.iloc[0][:700])
+E
+
+# ---- 2026-12-05T21:11:40.970Z
+curl -sS -m 50 -o /tmp/claude-0/s/981923601787/scratchpad/r_nea.txt -w "NEA http=%{http_code} t=%{time_total}\n" "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+count(*)+from+ps&format=csv"; head -c 200 /tmp/claude-0/s/981923601787/scratchpad/r_nea.txt
+
+# ---- 2026-12-05T21:11:43.078Z
+curl -sS -m 50 -o /tmp/claude-0/s/981923601787/scratchpad/r_mast.txt -w "MAST http=%{http_code} t=%{time_total}\n" "https://archive.stsci.edu/missions/kepler/lightcurves/0108/010850327/"; grep -o 'kplr[0-9]*-[0-9]*_[a-z]*\.fits' /tmp/claude-0/s/981923601787/scratchpad/r_mast.txt | sort -u | head -40
+
+# ---- 2026-12-05T21:11:45.707Z
+curl -sS -m 50 -o /tmp/claude-0/s/981923601787/scratchpad/r_simh.txt -w "SIMBAD-Harvard http=%{http_code} t=%{time_total}\n" --get "https://simbad.harvard.edu/simbad/sim-tap/sync" --data-urlencode "request=doQuery" --data-urlencode "lang=adql" --data-urlencode "format=csv" --data-urlencode "query=SELECT main_id, otype, nbref FROM basic JOIN ident ON oidref=oid WHERE id='KIC 10850327'"; head -c 400 /tmp/claude-0/s/981923601787/scratchpad/r_simh.txt
+
+# ---- 2026-12-05T21:11:48.129Z
+curl -sS -m 50 -o /tmp/claude-0/s/981923601787/scratchpad/r_simc.txt -w "SIMBAD-CDS http=%{http_code} t=%{time_total}\n" --get "https://simbad.cds.unistra.fr/simbad/sim-tap/sync" --data-urlencode "request=doQuery" --data-urlencode "lang=adql" --data-urlencode "format=csv" --data-urlencode "query=SELECT main_id, otype, nbref FROM basic JOIN ident ON oidref=oid WHERE id='KIC 10850327'"; head -c 400 /tmp/claude-0/s/981923601787/scratchpad/r_simc.txt
+
+# ---- 2026-12-05T21:11:50.339Z
+curl -sS -m 50 -o /tmp/claude-0/s/981923601787/scratchpad/r_ads.txt -w "ADS-API http=%{http_code} t=%{time_total}\n" --get "https://api.adsabs.harvard.edu/v1/search/query" --data-urlencode 'q=full:"KIC 10850327"' --data-urlencode "fl=bibcode,title,year" --data-urlencode "rows=5"; head -c 400 /tmp/claude-0/s/981923601787/scratchpad/r_ads.txt
+
+# ---- 2026-12-05T21:11:53.077Z
+curl -sS -m 50 -o /tmp/claude-0/s/981923601787/scratchpad/r_viz.txt -w "VizieR-Harvard http=%{http_code} t=%{time_total}\n" --get "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv" --data-urlencode "-source=J/AJ/159/280/table2" --data-urlencode "-out.max=3" --data-urlencode "-out.all=1" --data-urlencode "KIC=10850327"; grep -v '^#' /tmp/claude-0/s/981923601787/scratchpad/r_viz.txt | head -12
+
+# ---- 2026-12-05T21:11:55.024Z
+curl -sS -m 50 -o /tmp/claude-0/s/981923601787/scratchpad/r_arxiv.txt -w "arXiv http=%{http_code} t=%{time_total}\n" "https://export.arxiv.org/api/query?id_list=2401.03021"; grep -o '<title>[^<]*' /tmp/claude-0/s/981923601787/scratchpad/r_arxiv.txt | head -3
+
+# ---- 2026-12-05T21:11:57.672Z
+curl -sS -m 50 -o /tmp/claude-0/s/981923601787/scratchpad/r_gaia.txt -w "Gaia http=%{http_code} t=%{time_total}\n" --get "https://gea.esac.esa.int/tap-server/tap/sync" --data-urlencode "REQUEST=doQuery" --data-urlencode "LANG=ADQL" --data-urlencode "FORMAT=csv" --data-urlencode "QUERY=SELECT TOP 1 source_id FROM gaiadr4.nss_two_body_orbit"; head -c 300 /tmp/claude-0/s/981923601787/scratchpad/r_gaia.txt | sed -e 's/<[^>]*>/ /g' | tr -s ' \n' ' '
+
+# ---- 2026-12-05T21:12:18.817Z
+curl -sS -m 50 -o /tmp/claude-0/s/981923601787/scratchpad/r_ses.txt -w "Sesame-Harvard http=%{http_code} t=%{time_total}\n" "https://vizier.cfa.harvard.edu/viz-bin/nph-sesame/-oxp/S?KIC%2010850327"; head -c 1500 /tmp/claude-0/s/981923601787/scratchpad/r_ses.txt
+
+# ---- 2026-12-05T21:13:00.941Z
+curl -sS -m 50 -o /tmp/claude-0/s/981923601787/scratchpad/r_bhac.txt -w "VizieR http=%{http_code} t=%{time_total}\n" --get "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv" --data-urlencode "-source=J/A+A/577/A42" --data-urlencode "-meta.all=1" --data-urlencode "-out.max=1"; grep -E '^#(Table|Name|Title|Column)' /tmp/claude-0/s/981923601787/scratchpad/r_bhac.txt | cut -c1-200 | head -80
+
+# ---- 2026-12-05T21:15:26.073Z
+mkdir -p /home/user/kepler_gaia_dr4/lightcurves && cd /home/user/kepler_gaia_dr4/scripts && cat > lc_list.sh <<'E'
+#!/bin/bash
+# usage: lc_list.sh KIC -- save the MAST directory listing of one star's Kepler light-curve files (one request, 50 s cap)
+L=/home/user/kepler_gaia_dr4/lightcurves; k=$(printf "%09d" "$1"); mkdir -p "$L/$1"
+code=$(curl -sS -m 50 -o "$L/$1/listing.html" -w "%{http_code}" "https://archive.stsci.edu/missions/kepler/lightcurves/${k:0:4}/$k/")
+grep -o "kplr${k}-[0-9]*_llc\.fits" "$L/$1/listing.html" | sort -u > "$L/$1/files.txt"
+echo "KIC $1 http=$code long-cadence files: $(wc -l < "$L/$1/files.txt")"
+E
+cat > lc_get.sh <<'E'
+#!/bin/bash
+# usage: lc_get.sh KIC FILENAME -- download one Kepler long-cadence light-curve file from MAST (one request, 55 s cap); skips a file already saved
+L=/home/user/kepler_gaia_dr4/lightcurves; k=$(printf "%09d" "$1"); f="$L/$1/$2"
+if [ -s "$f" ]; then echo "SKIP $2"; exit 0; fi
+code=$(curl -sS -m 55 -o "$f.tmp" -w "%{http_code}" "https://archive.stsci.edu/missions/kepler/lightcurves/${k:0:4}/$k/$2"); rc=$?
+if [ $rc -ne 0 ] || [ "$code" != "200" ] || [ "$(head -c 6 "$f.tmp")" != "SIMPLE" ]; then echo "FAIL $2 rc=$rc http=$code"; rm -f "$f.tmp"; exit 1; fi
+mv "$f.tmp" "$f"; echo "OK $2 $(wc -c < "$f") bytes"
+E
+chmod +x lc_list.sh lc_get.sh; python3 -I -c "
+import pandas as pd
+r=pd.read_csv('/home/user/kepler_gaia_dr4/results.csv'); print(','.join(str(k) for k in r[r.gaia_period_d.notna()].kic))"
+
+# ---- 2026-12-05T21:15:33.473Z
+curl -sS -m 50 -o /home/user/kepler_gaia_dr4/other_queries/viz_berger20_orbit.tsv -w "VizieR Berger20 http=%{http_code} t=%{time_total}\n" --get "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv" --data-urlencode "-source=J/AJ/159/280/table2" --data-urlencode "-out.max=100" --data-urlencode "-out=KIC,Mass,Teff,logg,Rad,E_Rad,e_Rad,Lum,Avmag,GOF" --data-urlencode "KIC=3230491,3346436,4754691,5359568,5536555,5652983,5951458,6145201,7947784,8168680,8426957,8648356,9306307,9388752,9822143,10602068,10683701,10724544,10850327"; grep -v '^#' /home/user/kepler_gaia_dr4/other_queries/viz_berger20_orbit.tsv | grep -c '^ *[0-9]'
+
+# ---- 2026-12-05T21:15:36.418Z
+curl -sS -m 50 -o /tmp/claude-0/s/981923601787/scratchpad/r_mann.txt -w "VizieR Mann15 http=%{http_code} t=%{time_total}\n" --get "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv" --data-urlencode "-source=J/ApJ/804/64" --data-urlencode "-meta.all=1" --data-urlencode "-out.max=2" --data-urlencode "-out.all=1"; grep -v '^#INFO' /tmp/claude-0/s/981923601787/scratchpad/r_mann.txt | cut -c1-900 | head -60
+
+# ---- 2026-12-05T21:15:38.787Z
+curl -sS -m 50 -o /tmp/claude-0/s/981923601787/scratchpad/r_neatab.txt -w "NEA tables http=%{http_code} t=%{time_total}\n" --get "https://exoplanetarchive.ipac.caltech.edu/TAP/sync" --data-urlencode "query=select table_name,description from TAP_SCHEMA.tables" --data-urlencode "format=csv"; cut -c1-160 /tmp/claude-0/s/981923601787/scratchpad/r_neatab.txt | head -80
+
+# ---- 2026-12-05T21:15:40.996Z
+/home/user/kepler_gaia_dr4/scripts/gasync_submit.sh doc_cols_orbit_angles "SELECT table_name, column_name, description, unit FROM tap_schema.columns WHERE (table_name LIKE '%rvs_two_body_orbit' OR table_name LIKE '%nss_two_body_orbit') AND (column_name IN ('arg_periastron','inclination','pos_ascending_node','t_periastron','semi_amplitude_primary','semi_major_axis'))"
+
+# ---- 2026-12-05T21:20:37.911Z
+curl -sS -m 50 -o /home/user/kepler_gaia_dr4/other_queries/viz_mann15_stars.tsv -w "VizieR Mann15 http=%{http_code} t=%{time_total}\n" --get "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv" --data-urlencode "-source=J/ApJ/804/64/stars" --data-urlencode "-out.max=500" --data-urlencode "-out.all=1"; grep -v '^#' /home/user/kepler_gaia_dr4/other_queries/viz_mann15_stars.tsv | sed -n '2,3p;5,7p' | cut -c1-700; grep -c . /home/user/kepler_gaia_dr4/other_queries/viz_mann15_stars.tsv; grep '^#Column' /tmp/claude-0/s/981923601787/scratchpad/r_mann.txt | sed -n '40,80p' | cut -c1-160
+
+# ---- 2026-12-05T21:20:40.964Z
+curl -sS -m 50 -o /home/user/kepler_gaia_dr4/other_queries/nea_stellar_orbit.csv -w "NEA keplerstellar http=%{http_code} t=%{time_total}\n" --get "https://exoplanetarchive.ipac.caltech.edu/TAP/sync" --data-urlencode "query=select kepid,teff,logg,radius,mass,kepmag,av from keplerstellar where st_delivname='q1_q17_dr25_stellar' and kepid in (3230491,3346436,4754691,5359568,5536555,5652983,5951458,6145201,7947784,8168680,8426957,8648356,9306307,9388752,9822143,10602068,10683701,10724544,10850327)" --data-urlencode "format=csv"; cat /home/user/kepler_gaia_dr4/other_queries/nea_stellar_orbit.csv
+
+# ---- 2026-12-05T21:30:07.547Z
+curl -sS -m 50 -o /home/user/kepler_gaia_dr4/other_queries/nea_ps_pos_five.csv -w "NEA ps by position http=%{http_code} t=%{time_total}\n" --get "https://exoplanetarchive.ipac.caltech.edu/TAP/sync" --data-urlencode "query=select pl_name,hostname,default_flag,ra,dec,discoverymethod,disc_year,disc_refname,pl_orbper,pl_orbpererr1,pl_orbeccen,pl_bmassj,pl_bmassprov,pl_radj,pl_refname,soltype from ps where contains(point('icrs',ra,dec),circle('icrs',286.591255,48.220270,0.003))=1 or contains(point('icrs',ra,dec),circle('icrs',294.80,47.90,0.0001))=1" --data-urlencode "format=csv"; head -c 1500 /home/user/kepler_gaia_dr4/other_queries/nea_ps_pos_five.csv; cd /home/user/kepler_gaia_dr4 && python3 -I -c "
+import pandas as pd
+m=pd.read_csv('gaia_queries/full_match.csv'); print(m[m.kic.isin([10850327,10683701,9822143,3230491,5951458])][['kic','kra','kdec','ra','dec']].to_string())"
+
+# ---- 2026-12-05T21:30:10.339Z
+curl -sS -m 50 -o /tmp/claude-0/s/981923601787/scratchpad/r_neaalias.txt -w "NEA object_aliases cols http=%{http_code} t=%{time_total}\n" --get "https://exoplanetarchive.ipac.caltech.edu/TAP/sync" --data-urlencode "query=select table_name,column_name,description from TAP_SCHEMA.columns where table_name='object_aliases' or table_name='keplernames'" --data-urlencode "format=csv"; cut -c1-200 /tmp/claude-0/s/981923601787/scratchpad/r_neaalias.txt | head -40
+
+# ---- 2026-12-05T21:30:29.454Z
+curl -sS -m 50 -o /home/user/kepler_gaia_dr4/other_queries/nea_ps_pos_five.csv -w "NEA ps by position http=%{http_code} t=%{time_total}\n" --get "https://exoplanetarchive.ipac.caltech.edu/TAP/sync" --data-urlencode "query=select pl_name,hostname,default_flag,ra,dec,discoverymethod,disc_year,disc_refname,pl_orbper,pl_orbeccen,pl_bmassj,pl_bmassprov,pl_radj,pl_refname from ps where (ra between 286.588 and 286.594 and dec between 48.218 and 48.222) or (ra between 298.148 and 298.154 and dec between 47.922 and 47.926) or (ra between 287.478 and 287.484 and dec between 46.613 and 46.617) or (ra between 290.180 and 290.186 and dec between 38.320 and 38.324) or (ra between 288.989 and 288.995 and dec between 41.221 and 41.225)" --data-urlencode "format=csv"; head -c 3000 /home/user/kepler_gaia_dr4/other_queries/nea_ps_pos_five.csv | sed -e 's/<[^>]*>/ /g' | cut -c1-900
+
+# ---- 2026-12-05T21:30:32.767Z
+curl -sS -m 50 -o /home/user/kepler_gaia_dr4/other_queries/nea_toi_pos_five.csv -w "NEA toi by position http=%{http_code} t=%{time_total}\n" --get "https://exoplanetarchive.ipac.caltech.edu/TAP/sync" --data-urlencode "query=select toi,tid,tfopwg_disp,ra,dec,pl_orbper from toi where (ra between 286.588 and 286.594 and dec between 48.218 and 48.222) or (ra between 298.148 and 298.154 and dec between 47.922 and 47.926) or (ra between 287.478 and 287.484 and dec between 46.613 and 46.617) or (ra between 290.180 and 290.186 and dec between 38.320 and 38.324) or (ra between 288.989 and 288.995 and dec between 41.221 and 41.225)" --data-urlencode "format=csv"; head -c 800 /home/user/kepler_gaia_dr4/other_queries/nea_toi_pos_five.csv | sed -e 's/<[^>]*>/ /g' | cut -c1-600
+
+# ---- 2026-12-05T21:30:35.242Z
+curl -sS -m 50 -o /home/user/kepler_gaia_dr4/other_queries/nea_keplernames_five.csv -w "NEA keplernames http=%{http_code} t=%{time_total}\n" --get "https://exoplanetarchive.ipac.caltech.edu/TAP/sync" --data-urlencode "query=select * from keplernames where kepid in (10850327,10683701,9822143,3230491,5951458)" --data-urlencode "format=csv"; head -c 800 /home/user/kepler_gaia_dr4/other_queries/nea_keplernames_five.csv | sed -e 's/<[^>]*>/ /g' | cut -c1-600
+
+# ---- 2026-12-05T21:30:37.822Z
+curl -sS -m 50 -o /home/user/kepler_gaia_dr4/other_queries/nea_alias_10850327.json -w "NEA alias lookup http=%{http_code} t=%{time_total}\n" --get "https://exoplanetarchive.ipac.caltech.edu/cgi-bin/Lookup/nph-aliaslookup.py" --data-urlencode "objname=KIC 10850327"; head -c 900 /home/user/kepler_gaia_dr4/other_queries/nea_alias_10850327.json | sed -e 's/<[^>]*>/ /g' | tr -s ' \n' ' ' | cut -c1-700
+
+# ---- 2026-12-05T21:30:40.719Z
+curl -sS -m 50 -o /home/user/kepler_gaia_dr4/other_queries/nea_fpwg_test.csv -w "NEA legacy API fpwg http=%{http_code} t=%{time_total}\n" --get "https://exoplanetarchive.ipac.caltech.edu/cgi-bin/nstedAPI/nph-nstedAPI" --data-urlencode "table=fpwg" --data-urlencode "where=kepid=10850327 or kepid=3230491 or kepid=10683701 or kepid=9822143 or kepid=5951458" --data-urlencode "format=csv"; head -c 600 /home/user/kepler_gaia_dr4/other_queries/nea_fpwg_test.csv | sed -e 's/<[^>]*>/ /g' | tr -s ' \n' ' ' | cut -c1-500
+
+# ---- 2026-12-05T21:31:02.958Z
+curl -sS -m 50 -o /home/user/kepler_gaia_dr4/other_queries/nea_ps_name_five.csv -w "NEA ps by name http=%{http_code} t=%{time_total}\n" --get "https://exoplanetarchive.ipac.caltech.edu/TAP/sync" --data-urlencode "query=select pl_name,hostname,default_flag,ra,dec,discoverymethod,disc_year,disc_refname,pl_orbper,pl_orbeccen,pl_bmassj,pl_bmassprov,pl_radj,pl_refname,pl_controv_flag from ps where hostname like '%10850327%' or hostname like '%10683701%' or hostname like '%9822143%' or hostname like '%3230491%' or hostname like '%5951458%' or hostname like 'KOI-5833%' or hostname like 'KOI-1096%'" --data-urlencode "format=csv"; sed -e 's/<a [^>]*>//g; s/<\/a>//g' /home/user/kepler_gaia_dr4/other_queries/nea_ps_name_five.csv | cut -c1-700 | head -20
+
+# ---- 2026-12-05T21:31:05.914Z
+curl -sS -m 50 -o /home/user/kepler_gaia_dr4/other_queries/nea_alias_5951458.json -w "NEA alias lookup http=%{http_code} t=%{time_total}\n" --get "https://exoplanetarchive.ipac.caltech.edu/cgi-bin/Lookup/nph-aliaslookup.py" --data-urlencode "objname=KIC 5951458"; python3 -I -c "
+import json,sys
+d=json.load(open('/home/user/kepler_gaia_dr4/other_queries/nea_alias_5951458.json')); print(json.dumps(d['manifest'])[:600]); print(json.dumps(d.get('system',{}))[:1500])"
+
+# ---- 2026-12-05T21:31:08.015Z
+curl -sS -m 50 -o /home/user/kepler_gaia_dr4/other_queries/nea_alias_10683701.json -w "NEA alias lookup http=%{http_code} t=%{time_total}\n" --get "https://exoplanetarchive.ipac.caltech.edu/cgi-bin/Lookup/nph-aliaslookup.py" --data-urlencode "objname=KIC 10683701"; python3 -I -c "
+import json
+d=json.load(open('/home/user/kepler_gaia_dr4/other_queries/nea_alias_10683701.json')); print(json.dumps(d['manifest'])[:600]); print(json.dumps(d.get('system',{}))[:600])"
+
+# ---- 2026-12-05T21:31:10.438Z
+curl -sS -m 50 -o /home/user/kepler_gaia_dr4/other_queries/nea_alias_9822143.json -w "NEA alias lookup http=%{http_code} t=%{time_total}\n" --get "https://exoplanetarchive.ipac.caltech.edu/cgi-bin/Lookup/nph-aliaslookup.py" --data-urlencode "objname=KIC 9822143"; python3 -I -c "
+import json
+d=json.load(open('/home/user/kepler_gaia_dr4/other_queries/nea_alias_9822143.json')); print(json.dumps(d['manifest'])[:600]); print(json.dumps(d.get('system',{}))[:600])"
+
+# ---- 2026-12-05T21:31:12.912Z
+curl -sS -m 50 -o /home/user/kepler_gaia_dr4/other_queries/nea_alias_3230491.json -w "NEA alias lookup http=%{http_code} t=%{time_total}\n" --get "https://exoplanetarchive.ipac.caltech.edu/cgi-bin/Lookup/nph-aliaslookup.py" --data-urlencode "objname=KIC 3230491"; python3 -I -c "
+import json
+d=json.load(open('/home/user/kepler_gaia_dr4/other_queries/nea_alias_3230491.json')); print(json.dumps(d['manifest'])[:600]); print(json.dumps(d.get('system',{}))[:900])"
+
+# ---- 2026-12-05T21:31:39.808Z
+curl -sS -m 50 -o /home/user/kepler_gaia_dr4/other_queries/nea_ps_5951458.csv -w "NEA ps KIC 5951458 http=%{http_code} t=%{time_total}\n" --get "https://exoplanetarchive.ipac.caltech.edu/TAP/sync" --data-urlencode "query=select pl_name,hostname,default_flag,ra,dec,discoverymethod,disc_year,pl_orbper,pl_orbeccen,pl_bmassj,pl_bmassprov,pl_radj,pl_refname,pl_controv_flag,sy_snum from ps where pl_name='KIC 5951458 b' or pl_name='Kepler-456 b' or hostname='KIC 5951458' or hostname='Kepler-456'" --data-urlencode "format=csv"; sed -e 's/<a [^>]*>//g; s/<\/a>//g' /home/user/kepler_gaia_dr4/other_queries/nea_ps_5951458.csv | cut -c1-600
+
+# ---- 2026-12-05T21:31:50.981Z
+curl -sS -m 50 -o /home/user/kepler_gaia_dr4/other_queries/nea_removed_targets.html -w "NEA removed targets page http=%{http_code} t=%{time_total} bytes=%{size_download}\n" "https://exoplanetarchive.ipac.caltech.edu/docs/removed_targets.html"; python3 -I - <<'E'
+import re,html
+s=open('/home/user/kepler_gaia_dr4/other_queries/nea_removed_targets.html',errors='replace').read()
+t=html.unescape(re.sub(r'<[^>]+>',' ',re.sub(r'<(script|style).*?</\1>','',s,flags=re.S))); t=re.sub(r'\s+',' ',t)
+print(len(t), t[:300])
+for key in ('5951458','Kepler-456','10850327','5833','10683701','9822143','3230491','1096'):
+    for m in re.finditer(key,t): print(key,'->',t[max(0,m.start()-250):m.start()+450]); print()
+E
+
+# ---- 2026-12-05T21:31:53.824Z
+curl -sS -m 50 -o /tmp/claude-0/s/981923601787/scratchpad/r_pskic.txt -w "NEA ps sanity http=%{http_code} t=%{time_total}\n" --get "https://exoplanetarchive.ipac.caltech.edu/TAP/sync" --data-urlencode "query=select hostname,count(*) as n from ps where hostname like 'KIC %' group by hostname" --data-urlencode "format=csv"; head -30 /tmp/claude-0/s/981923601787/scratchpad/r_pskic.txt
+
+# ---- 2026-12-05T21:32:28.366Z
+python3 -I - <<'E'
+import pandas as pd
+r=pd.read_csv('results.csv',dtype={'gaia_dr4_source_id':str}); ids=r.gaia_dr4_source_id.dropna()
+q="select pl_name,hostname,gaia_id,default_flag,discoverymethod,disc_year,pl_orbper,pl_bmassj,pl_bmassprov,pl_radj,pl_refname from ps where default_flag=1 and gaia_id in ("+",".join(f"'Gaia DR2 {i}'" for i in ids)+")"
+open('other_queries/nea_ps_all_query.txt','w').write(q); print(len(ids), len(q))
+E
+curl -sS -m 50 -o other_queries/nea_ps_all.csv -w "NEA ps all stars http=%{http_code} t=%{time_total}\n" --get "https://exoplanetarchive.ipac.caltech.edu/TAP/sync" --data-urlencode "query@other_queries/nea_ps_all_query.txt" --data-urlencode "format=csv"; head -c 300 other_queries/nea_ps_all.csv | sed -e 's/<[^>]*>/ /g'; echo; wc -l other_queries/nea_ps_all.csv
+
+# ---- 2026-12-05T21:32:31.156Z
+curl -sS -m 50 -o /home/user/kepler_gaia_dr4/other_queries/simbad_basic_10850327.csv -w "SIMBAD basic http=%{http_code} t=%{time_total}\n" --get "https://simbad.harvard.edu/simbad/sim-tap/sync" --data-urlencode "request=doQuery" --data-urlencode "lang=adql" --data-urlencode "format=csv" --data-urlencode "query=SELECT b.main_id, b.otype, b.sp_type, b.nbref, o.otype AS other_type FROM basic b JOIN ident i ON i.oidref=b.oid LEFT JOIN otypes o ON o.oidref=b.oid WHERE i.id='KIC 10850327'"; cat /home/user/kepler_gaia_dr4/other_queries/simbad_basic_10850327.csv
+
+# ---- 2026-12-05T21:32:34.104Z
+curl -sS -m 50 -o /home/user/kepler_gaia_dr4/other_queries/simbad_refs_10850327.csv -w "SIMBAD refs http=%{http_code} t=%{time_total}\n" --get "https://simbad.harvard.edu/simbad/sim-tap/sync" --data-urlencode "request=doQuery" --data-urlencode "lang=adql" --data-urlencode "format=csv" --data-urlencode "query=SELECT r.bibcode, r.\"year\", r.title, r.nbobject FROM ref r JOIN has_ref h ON h.oidbibref=r.oidbib JOIN ident i ON i.oidref=h.oidref WHERE i.id='KIC 10850327' ORDER BY r.\"year\", r.bibcode"; cut -c1-170 /home/user/kepler_gaia_dr4/other_queries/simbad_refs_10850327.csv
+
+# ---- 2026-12-05T21:32:37.473Z
+curl -sS -m 50 -o /home/user/kepler_gaia_dr4/other_queries/arxiv_KIC10850327.xml -w "arXiv search http=%{http_code} t=%{time_total}\n" --get "https://export.arxiv.org/api/query" --data-urlencode 'search_query=all:"KIC 10850327" OR all:"KOI-5833" OR all:"KOI 5833"' --data-urlencode "max_results=30"; python3 -I -c "
+import re
+s=open('/home/user/kepler_gaia_dr4/other_queries/arxiv_KIC10850327.xml').read(); print(re.findall(r'<opensearch:totalResults[^>]*>(\d+)',s)); 
+for e in re.findall(r'<entry>(.*?)</entry>',s,flags=re.S): print(re.search(r'<id>(.*?)</id>',e).group(1), '|', ' '.join(re.search(r'<title>(.*?)</title>',e,flags=re.S).group(1).split())[:140])"
+
+# ---- 2026-12-05T21:33:44.566Z
+curl -sS -m 50 -o /home/user/kepler_gaia_dr4/other_queries/simbad_refs_10850327.csv -w "SIMBAD refs http=%{http_code} t=%{time_total}\n" --get "https://simbad.harvard.edu/simbad/sim-tap/sync" --data-urlencode "request=doQuery" --data-urlencode "lang=adql" --data-urlencode "format=csv" --data-urlencode "query=SELECT r.bibcode, r.title, r.nbobject FROM ref r JOIN has_ref h ON h.oidbibref=r.oidbib JOIN ident i ON i.oidref=h.oidref WHERE i.id='KIC 10850327'"; sort /home/user/kepler_gaia_dr4/other_queries/simbad_refs_10850327.csv | cut -c1-170
+
+# ---- 2026-12-05T21:33:47.098Z
+curl -sS -m 50 -o /home/user/kepler_gaia_dr4/other_queries/simbad_types_10850327.csv -w "SIMBAD types http=%{http_code} t=%{time_total}\n" --get "https://simbad.harvard.edu/simbad/sim-tap/sync" --data-urlencode "request=doQuery" --data-urlencode "lang=adql" --data-urlencode "format=csv" --data-urlencode "query=SELECT o.otype FROM otypes o JOIN ident i ON i.oidref=o.oidref WHERE i.id='KIC 10850327'"; cat /home/user/kepler_gaia_dr4/other_queries/simbad_types_10850327.csv | tr '\n' ' '
+
+# ---- 2026-12-05T21:33:49.994Z
+sed -i "s/gaia_id/gaia_dr3_id/g; s/'Gaia DR2 /'Gaia DR3 /g" other_queries/nea_ps_all_query.txt && curl -sS -m 50 -o other_queries/nea_ps_all.csv -w "NEA ps all stars http=%{http_code} t=%{time_total}\n" --get "https://exoplanetarchive.ipac.caltech.edu/TAP/sync" --data-urlencode "query@other_queries/nea_ps_all_query.txt" --data-urlencode "format=csv"; sed -e 's/<a [^>]*>//g; s/<\/a>//g; s/<[^>]*>/ /g' other_queries/nea_ps_all.csv | cut -c1-230 | head -40; wc -l other_queries/nea_ps_all.csv
+
+# ---- 2026-12-05T21:37:44.072Z
+for k in 10850327 10683701 9822143 3230491; do :; done; curl -sS -m 50 -o other_queries/simbad_basic_four.csv -w "SIMBAD basic http=%{http_code} t=%{time_total}\n" --get "https://simbad.harvard.edu/simbad/sim-tap/sync" --data-urlencode "request=doQuery" --data-urlencode "lang=adql" --data-urlencode "format=csv" --data-urlencode "query=SELECT i.id, b.oid, b.main_id, b.otype, b.sp_type, b.nbref FROM basic b JOIN ident i ON i.oidref=b.oid WHERE i.id IN ('KIC 10850327','KIC 10683701','KIC 9822143','KIC 3230491','KIC 5951458')"; cat other_queries/simbad_basic_four.csv
+
+# ---- 2026-12-05T21:37:46.603Z
+curl -sS -m 50 -o other_queries/simbad_refs_10683701.csv -w "SIMBAD refs http=%{http_code} t=%{time_total}\n" --get "https://simbad.harvard.edu/simbad/sim-tap/sync" --data-urlencode "request=doQuery" --data-urlencode "lang=adql" --data-urlencode "format=csv" --data-urlencode "query=SELECT r.bibcode, r.title, r.nbobject FROM ref r JOIN has_ref h ON h.oidbibref=r.oidbib JOIN ident i ON i.oidref=h.oidref WHERE i.id='KIC 10683701'"; sort other_queries/simbad_refs_10683701.csv | cut -c1-170
+
+# ---- 2026-12-05T21:37:49.132Z
+curl -sS -m 50 -o other_queries/simbad_refs_9822143.csv -w "SIMBAD refs http=%{http_code} t=%{time_total}\n" --get "https://simbad.harvard.edu/simbad/sim-tap/sync" --data-urlencode "request=doQuery" --data-urlencode "lang=adql" --data-urlencode "format=csv" --data-urlencode "query=SELECT r.bibcode, r.title, r.nbobject FROM ref r JOIN has_ref h ON h.oidbibref=r.oidbib JOIN ident i ON i.oidref=h.oidref WHERE i.id='KIC 9822143'"; sort other_queries/simbad_refs_9822143.csv | cut -c1-170
+
+# ---- 2026-12-05T21:37:51.660Z
+curl -sS -m 50 -o other_queries/simbad_refs_3230491.csv -w "SIMBAD refs http=%{http_code} t=%{time_total}\n" --get "https://simbad.harvard.edu/simbad/sim-tap/sync" --data-urlencode "request=doQuery" --data-urlencode "lang=adql" --data-urlencode "format=csv" --data-urlencode "query=SELECT r.bibcode, r.title, r.nbobject FROM ref r JOIN has_ref h ON h.oidbibref=r.oidbib JOIN ident i ON i.oidref=h.oidref WHERE i.id='KIC 3230491'"; sort other_queries/simbad_refs_3230491.csv | cut -c1-170
+
+# ---- 2026-12-05T21:38:15.978Z
+curl -sS -m 50 -o other_queries/viz_canas23_apogee.tsv -w "VizieR Canas+2023 http=%{http_code} t=%{time_total} size=%{size_download}\n" "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJS/265/50&-out.all&-out.max=20000"; grep -c . other_queries/viz_canas23_apogee.tsv; grep -n "^#Table\|^#Name\|^#Title" other_queries/viz_canas23_apogee.tsv | head -20; grep -n -w "1096\|3230491\|5833\|10850327\|9822143\|10683701" other_queries/viz_canas23_apogee.tsv | cut -c1-400 | head
+
+# ---- 2026-12-05T21:38:18.664Z
+curl -sS -m 50 -o other_queries/viz_mullally16_falsealarm.tsv -w "VizieR Mullally+2016 http=%{http_code} t=%{time_total} size=%{size_download}\n" "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/PASP/128/G4502&-out.all&-out.max=20000"; grep -n "^#Table\|^#Name\|^#Title" other_queries/viz_mullally16_falsealarm.tsv | head -20; grep -n "5833\|1096\.\|10850327\|3230491" other_queries/viz_mullally16_falsealarm.tsv | cut -c1-400 | head
+
+# ---- 2026-12-05T21:38:21.402Z
+curl -sS -m 50 -o other_queries/viz_morton16_fpp.tsv -w "VizieR Morton+2016 http=%{http_code} t=%{time_total} size=%{size_download}\n" "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/822/86&-out.all&-out.max=20000"; grep -n "^#Table\|^#Name\|^#Title" other_queries/viz_morton16_fpp.tsv | head -20; grep -n "^_\|^KOI\|5833\.01\|1096\.01" other_queries/viz_morton16_fpp.tsv | cut -c1-600 | head
+
+# ---- 2026-12-05T21:38:23.770Z
+curl -sS -m 50 -o other_queries/simbad_otypes_four.csv -w "SIMBAD otypes http=%{http_code} t=%{time_total}\n" --get "https://simbad.harvard.edu/simbad/sim-tap/sync" --data-urlencode "request=doQuery" --data-urlencode "lang=adql" --data-urlencode "format=csv" --data-urlencode "query=SELECT oidref, otype FROM otypes WHERE oidref IN (13691891, 8582100, 8994034, 9740156, 12463579)"; cat other_queries/simbad_otypes_four.csv
+
+# ---- 2026-12-05T21:38:26.140Z
+curl -sS -m 50 -o other_queries/arxiv_KIC3230491.xml -w "arXiv http=%{http_code} t=%{time_total}\n" --get "https://export.arxiv.org/api/query" --data-urlencode 'search_query=all:"KIC 3230491" OR all:"KOI-1096" OR all:"KOI 1096"' --data-urlencode "max_results=20"; grep -o "<opensearch:totalResults[^<]*<[^>]*>\|<title>[^<]*</title>\|<id>[^<]*</id>" other_queries/arxiv_KIC3230491.xml | head -30
+
+# ---- 2026-12-05T21:38:56.903Z
+cd /home/user/kepler_gaia_dr4 && curl -sS -m 50 -o other_queries/viz_mullally16_ReadMe.txt -w "VizieR ReadMe http=%{http_code} t=%{time_total}\n" "https://vizier.cfa.harvard.edu/ftp/cats/J/PASP/128/G4502/ReadMe"; grep -n -A12 "^Note (2)" other_queries/viz_mullally16_ReadMe.txt | head -30; grep -n -B2 -A12 "Description:" other_queries/viz_mullally16_ReadMe.txt | head -40
+
+# ---- 2026-12-05T21:38:59.324Z
+cd /home/user/kepler_gaia_dr4 && curl -sS -m 50 -o other_queries/viz_morton16_ReadMe.txt -w "VizieR ReadMe http=%{http_code} t=%{time_total}\n" "https://vizier.cfa.harvard.edu/ftp/cats/J/ApJ/822/86/ReadMe"; awk '/Byte-by-byte Description of file: table6/,0' other_queries/viz_morton16_ReadMe.txt | grep -n -A40 "^Note (1)" | head -75
+
+# ---- 2026-12-05T21:39:02.588Z
+cd /home/user/kepler_gaia_dr4 && curl -sS -m 50 -o other_queries/viz_apogee17_3230491.tsv -w "VizieR APOGEE DR17 http=%{http_code} t=%{time_total} size=%{size_download}\n" "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=III/286/catalog&-c=290.18304%2B38.32194&-c.rs=3&-out.all"; grep -v "^#" other_queries/viz_apogee17_3230491.tsv | grep . | python3 -I -c "
+import sys
+L=[l.rstrip('\n').split('\t') for l in sys.stdin]
+if len(L)>3:
+    for a,b in zip(L[0],L[3]):
+        if b.strip(): print(a.strip(),'=',b.strip())
+else: print('no row', L[:2])"
+
+# ---- 2026-12-05T21:39:04.906Z
+cd /home/user/kepler_gaia_dr4 && curl -sS -m 50 -o other_queries/arxiv_KIC10683701.xml -w "arXiv http=%{http_code} t=%{time_total}\n" --get "https://export.arxiv.org/api/query" --data-urlencode 'search_query=all:"KIC 10683701" OR all:"KIC 9822143" OR all:"KIC10683701" OR all:"KIC9822143"' --data-urlencode "max_results=20"; grep -o "<opensearch:totalResults[^<]*<[^>]*>\|<title>[^<]*</title>" other_queries/arxiv_KIC10683701.xml | head -30
+
+# ---- 2026-12-05T21:39:20.379Z
+curl -sS -m 50 -o other_queries/viz_apogee17_visits_3230491.tsv -w "VizieR APOGEE visits http=%{http_code} t=%{time_total} size=%{size_download}\n" "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=III/286/allvis&-c=290.18304%2B38.32194&-c.rs=3&-out.all&-out.max=200"; grep "^#Column" other_queries/viz_apogee17_visits_3230491.tsv | cut -c1-150 | head -60; grep -v "^#" other_queries/viz_apogee17_visits_3230491.tsv | grep -c .
+
+# ---- 2026-12-05T21:39:22.591Z
+curl -sS -m 50 -o other_queries/viz_mullally16_ReadMe.txt -w "VizieR ReadMe http=%{http_code} t=%{time_total}\n" "https://vizier.cfa.harvard.edu/viz-bin/ReadMe/J/PASP/128/G4502?format=txt"; grep -n -A14 "^Note (2)" other_queries/viz_mullally16_ReadMe.txt | head -30; grep -n -A14 "^Description:" other_queries/viz_mullally16_ReadMe.txt | head -24
+
+# ---- 2026-12-05T21:39:24.540Z
+curl -sS -m 50 -o other_queries/viz_morton16_ReadMe.txt -w "VizieR ReadMe http=%{http_code} t=%{time_total}\n" "https://vizier.cfa.harvard.edu/viz-bin/ReadMe/J/ApJ/822/86?format=txt"; awk '/Byte-by-byte Description of file: table6/,0' other_queries/viz_morton16_ReadMe.txt | grep -A60 "^Note (1)" | head -80
+
+# ---- 2026-12-05T21:39:36.010Z
+python3 -I - other_queries/viz_apogee17_visits_3230491.tsv <<'EOF'
+import sys
+L = [l.rstrip('\n').split('\t') for l in open(sys.argv[1]) if l.strip() and not l.startswith('#')]
+h = [x.strip() for x in L[0]]; rows = L[3:]
+print(len(rows), 'visits'); want = [c for c in h if c in ('MJD','JD','SNR','HRV','e_HRV','Vrel','e_Vrel','BC','SFlag','RVTeff','Chi2RV','FWHMCC','Ncomp','VType','Vhelio','e_Vhelio','N')]
+print([c for c in h[60:]])
+print('\t'.join(want))
+for r in sorted(rows, key=lambda r: r[h.index('JD')] if 'JD' in h else r[h.index('MJD')]): print('\t'.join(r[h.index(c)].strip() for c in want))
+EOF
+curl -sS -m 20 -o /dev/null -w "ReadMe redirect -> %{redirect_url}\n" "https://vizier.cfa.harvard.edu/viz-bin/ReadMe/J/PASP/128/G4502?format=txt"
+
+# ---- 2026-12-05T21:40:06.531Z
+cat > scripts/apogee_rv_check.py <<'EOF'
+"""Compare APOGEE DR17 visit velocities (VizieR III/286/allvis, saved by a separate curl command) with the radial-velocity curve that
+a star's Gaia DR4 astrometric orbit predicts.   usage: python3 -I apogee_rv_check.py <project_dir> <kic> <visits.tsv>
+Gaia's astrometric orbit fixes the size of the star's own orbit only if the companion is dark (photocentre = star); then
+  K = 2 pi a sin i / (P sqrt(1-e^2)),   v(t) = gamma + K [cos(nu + omega) + e cos omega]
+with the one unknown gamma (systemic velocity) and the two-fold ambiguity omega / omega+180 deg that astrometry cannot resolve.
+Both choices are fitted (gamma free) and compared with a constant-velocity fit.  Visit errors: APOGEE's own, with a 0.2 km/s floor."""
+import sys, os, numpy as np, pandas as pd
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import results as R
+OUT, KIC, TSV = sys.argv[1], int(sys.argv[2]), sys.argv[3]
+L = [l.rstrip('\n').split('\t') for l in open(TSV) if l.strip() and not l.startswith('#')]; h = [x.strip() for x in L[0]]
+v = pd.DataFrame([[x.strip() for x in r] for r in L[3:]], columns=h)
+v = v.assign(jd=v.JD.astype(float), rv=v.VHelio.astype(float), err=np.hypot(v.e_RV.astype(float), 0.2), snr=v.SNR.astype(float)).sort_values('jd')
+s = R.d[R.d.kic == KIC].iloc[0]; oo = R.orb[R.orb.source_id == s.source_id]
+o = oo.loc[oo.assign(has_i=oo.inclination.notna())[['has_i', 'significance']].sort_values(['has_i', 'significance'], ascending=False).index[0]]
+print(f'# KIC {KIC}: Gaia {o.solution_type}: P={o.period:.1f}+-{o.period_error:.1f} d, e={o.eccentricity:.3f}+-{o.eccentricity_error:.3f}, i={o.inclination:.1f}+-{o.inclination_error:.1f}, '
+      f'omega={o.arg_periastron:.1f}+-{o.arg_periastron_error:.1f}, a={o.semi_major_axis:.4f} mas, parallax={o.parallax:.4f} mas, T_peri={o.t_periastron:.1f}+-{o.t_periastron_error:.1f} d from the Gaia reference epoch')
+t = v.jd.values - 2454833.0                      # BKJD
+def model(P, tp, e, w, inc, a_au, flip):
+    M = 2*np.pi*(t - (R.REF_BKJD + tp))/P; E = M.copy()
+    for _ in range(60): E = E - (E - e*np.sin(E) - M)/(1 - e*np.cos(E))
+    nu = 2*np.arctan2(np.sqrt(1+e)*np.sin(E/2), np.sqrt(1-e)*np.cos(E/2)); w = w + (np.pi if flip else 0)
+    K = 2*np.pi*a_au*1.495978707e8*np.sin(inc)/(P*86400*np.sqrt(1-e*e))          # km/s
+    return K*(np.cos(nu + w) + e*np.cos(w)), K
+def fit(pred):
+    wt = 1/v.err.values**2; g = np.sum(wt*(v.rv.values - pred))/wt.sum(); res = v.rv.values - pred - g
+    return g, float(np.sum(wt*res**2)), float(np.sqrt(np.mean(res**2)))
+a_au = o.semi_major_axis/o.parallax
+g0, c0, r0 = fit(np.zeros(len(v))); n = len(v)
+print(f'# {n} visits over {t.max()-t.min():.0f} d = {(t.max()-t.min())/o.period:.2f} Gaia periods; mean {g0:.2f} km/s, rms {r0:.2f} km/s, median visit error {np.median(v.err):.2f} km/s; constant velocity: chi2 = {c0:.0f} for {n-1} d.o.f.')
+out = {}
+for flip in (False, True):
+    pred, K = model(o.period, o.t_periastron, o.eccentricity, np.radians(o.arg_periastron), np.radians(o.inclination), a_au, flip)
+    g, c, r = fit(pred); out[flip] = (pred, g, c, r)
+    print(f'# Gaia orbit, omega {"+180 deg" if flip else "as published"}: K = {abs(K):.2f} km/s, gamma = {g:.2f} km/s, chi2 = {c:.0f} for {n-1} d.o.f., residual rms {r:.2f} km/s')
+# spread of the prediction from the Gaia errors (independent Gaussians), for the better choice of omega
+best = min(out, key=lambda f: out[f][2]); rng = np.random.default_rng(3); chis = []; preds = []
+for _ in range(4000):
+    P = rng.normal(o.period, o.period_error); tp = rng.normal(o.t_periastron, o.t_periastron_error); e = float(np.clip(rng.normal(o.eccentricity, o.eccentricity_error), 0, 0.97))
+    w = np.radians(rng.normal(o.arg_periastron, o.arg_periastron_error)); inc = np.radians(rng.normal(o.inclination, o.inclination_error))
+    a = rng.normal(o.semi_major_axis, getattr(o, 'semi_major_axis_error', 0.0) if np.isfinite(getattr(o, 'semi_major_axis_error', np.nan)) else 0.0)/o.parallax
+    p, _ = model(P, tp, e, w, inc, a, best); chis.append(fit(p)[1]); preds.append(p)
+chis = np.array(chis); preds = np.array(preds); lo, hi = np.percentile(preds, [16, 84], axis=0)
+print(f'# drawing the Gaia elements within their errors (omega {"+180" if best else "as published"}): chi2 median {np.median(chis):.0f}, lowest {chis.min():.0f}; share of draws that beat a constant velocity: {np.mean(chis < c0):.2f}')
+v = v.assign(bkjd=np.round(t, 2), rv_minus_gamma=np.round(v.rv.values - out[best][1], 2), gaia_pred=np.round(out[best][0], 2), pred_16=np.round(lo, 2), pred_84=np.round(hi, 2), gaia_pred_other_omega=np.round(out[not best][0], 2))
+tab = v[['bkjd', 'snr', 'rv', 'err', 'rv_minus_gamma', 'gaia_pred', 'pred_16', 'pred_84', 'gaia_pred_other_omega']].round(2)
+tab.insert(0, 'kic', KIC); tab.to_csv(OUT + f'/apogee_rv_{KIC}.csv', index=False); print(tab.to_csv(index=False), end='')
+EOF
+python3 -I scripts/apogee_rv_check.py /home/user/kepler_gaia_dr4 3230491 other_queries/viz_apogee17_visits_3230491.tsv
+
+# ---- 2026-12-06T00:51:03.601Z
+cd /home/user/kepler_gaia_dr4 && ls gaia_queries/jobs | head -80 | tr '\n' ' '; echo; ls gaia_queries/jobs | wc -l; f=$(ls gaia_queries/jobs | head -1); echo "== $f"; head -c 600 gaia_queries/jobs/$f; echo; cat scripts/gasync_submit.sh; cat scripts/byid_full.sh; ls gaia_queries/*.adql gaia_queries/jobs/*.adql 2>/dev/null | head; wc -c gaia_queries/control_orb_*.csv gaia_queries/calib_*.csv | tail -8; rm -rf scripts/__pycache__
+

@@ -1,0 +1,77 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-09T15:30:09 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-09T15:30:09	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJS/265/50/kois&KIC=9958387&-out.all	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	MaxTuples=50000	
+
+#RESOURCE=yCat_22650050
+#Name: J/ApJS/265/50
+#Title: Low-mass companions to KOIs observed with APOGEE (Canas+, 2023)
+#INFO	ivoid=ivo://cds.vizier/j/apjs/265/50	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/apjs/265/50	    IVOID of underlying data collection
+#INFO	creator=Canas C.I.	    First author or institution
+#INFO	cites=bibcode:2023ApJS..265...50C	    Article or Data origin sources
+#INFO	journal=ApJS	    Journal name
+#INFO	original_date=2023	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJS/265/50	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.22650050	    Dataset identifier that can be used for citation
+#INFO	publication_date=2025-06-23	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_ApJS_265_50_kois:
+#Name: J/ApJS/265/50/kois
+#Title: Kepler photometry used (Table 2), general information (Table 3) and stellar parameters (Table 7) for the 28 KOI host stars
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	APOGEE	(A18)	APOGEE identifier	[ucd=meta.id;meta.main]
+#Column	KIC	(I8)	[3558981/11974540] KIC identifier	[ucd=meta.id]
+#Column	KOI	(I4)	[23/6760] KOI identifier	[ucd=meta.id]
+#Column	Kepler	(A12)	Kepler designation	[ucd=meta.id]
+#Column	Short	(A5)	Kepler short cadence?	[ucd=meta.code]
+#Column	Long	(A5)	Kepler long cadence?	[ucd=meta.code]
+#Column	Gaia	(I19)	Gaia DR3 identifier	[ucd=meta.id]
+#Column	RAJ2000	(A11)	Hour of right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A12)	Degree of declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	pmRA	(F6.2)	[-16.93/19.83] Proper motion in RA	[ucd=pos.pm;pos.eq.ra]
+#Column	e_pmRA	(F5.2)	[0.01/0.3] pmRA uncertainty	[ucd=stat.error;pos.pm;pos.eq.ra]
+#Column	pmDE	(F6.2)	[-16.77/6.68] Proper motion in declination	[ucd=pos.pm;pos.eq.dec]
+#Column	e_pmDE	(F5.2)	[0.01/0.4] pmDE uncertainty	[ucd=stat.error;pos.pm;pos.eq.dec]
+#Column	Dist	(I4)	[474/2140] Geometric distance from Bailer-Jones+ 2021, I/352	[ucd=pos.distance]
+#Column	e_Dist	(I3)	[3/500] Lower uncertainty on Dist	[ucd=stat.error]
+#Column	E_Dist	(I4)	[5/1000]? Upper uncertainty on Dist	[ucd=stat.error;stat.max]
+#Column	RUWE	(F5.2)	[0.92/20.74] Gaia DR3 RUWE	[ucd=stat.error]
+#Column	MaxAv	(F5.2)	[0.16/0.66] Maximum visual extinction determined from Green+ (2019ApJ...887...93G)	[ucd=phys.absorption;stat.max]
+#Column	Det	(a15)	Robo-AO detection? (1)	[ucd=meta.code]
+#Column	r_Det	(A3)	Reference on Det (2)	[ucd=meta.ref;pos.frame]
+#Column	Te	(I4)	[5000/6300] Temperature	[ucd=phys.temperature]
+#Column	e_Te	(I3)	[80/300] Te uncertainty	[ucd=stat.error]
+#Column	[Fe/H]	(F5.2)	[-1.5/0.29] Metallicity	[ucd=phys.abund.Z]
+#Column	e_[Fe/H]	(F5.2)	[0.01/0.1] [Fe/H] uncertainty	[ucd=stat.error;phys.abund.Fe]
+#Column	logg	(F5.2)	[3.67/4.52] Log of surface gravity	[ucd=phys.gravity]
+#Column	e_logg	(F5.2)	[0.02/0.2] Lower uncertainty on logg	[ucd=stat.error]
+#Column	E_logg	(F5.2)	[0.02/0.2] Upper uncertainty on logg	[ucd=stat.error;stat.max]
+#Column	Mass	(F5.2)	[0.78/1.46] Mass	[ucd=phys.mass]
+#Column	e_Mass	(F5.2)	[0.02/0.12] Lower uncertainty on Mass	[ucd=stat.error;phys.mass]
+#Column	E_Mass	(F5.2)	[0.02/0.2] Upper uncertainty on Mass	[ucd=stat.error;stat.max]
+#Column	Rad	(F5.2)	[0.85/2.3] Radius	[ucd=phys.size.radius]
+#Column	e_Rad	(F5.2)	[0.02/0.3] Lower uncertainty on Rad	[ucd=stat.error]
+#Column	E_Rad	(F5.2)	[0.02/0.5] Upper uncertainty on Rad	[ucd=stat.error;stat.max]
+#Column	rho	(F5.2)	[0.11/2] Density, {rho}_*_	[ucd=phys.density]
+#Column	e_rho	(F5.2)	[0.02/0.5] Lower uncertainty on rho	[ucd=stat.error]
+#Column	E_rho	(F5.2)	[0.02/0.7] Upper uncertainty on rho	[ucd=stat.error;stat.max]
+#Column	Age	(F4.1)	[2.2/12.4] Age	[ucd=time.age]
+#Column	e_Age	(F4.1)	[0.5/4] Lower uncertainty on Age	[ucd=stat.error;time.age]
+#Column	E_Age	(F4.1)	[0.7/4] Upper uncertainty on Age	[ucd=stat.error;stat.max]
+#Column	Av	(F5.2)	[0.06/0.55] Dust extinction	[ucd=phys.absorption]
+#Column	e_Av	(F5.2)	[0.03/0.1] Lower uncertainty on Av	[ucd=stat.error]
+#Column	E_Av	(F5.2)	[0.02/0.1] Upper uncertainty on Av	[ucd=stat.error;stat.max]
+#Column	Nrv	(I3)	Number of radial velocity measurements for this KOI system (link to Table 5)	[ucd=meta.number]
+#Column	VP	(A2)	Velocity Plot	[ucd=meta.ref.url]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]

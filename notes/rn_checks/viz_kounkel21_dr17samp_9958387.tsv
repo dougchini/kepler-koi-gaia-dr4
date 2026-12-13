@@ -1,0 +1,42 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-09T15:30:07 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-09T15:30:07	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/AJ/162/184/dr17samp&-c=294.7577052,%2B46.8310541&-c.rs=5&-out.all&-out.add=_r	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	MaxTuples=50000	
+#INFO	-c=294.757705+46.831054,rs=5.	
+#Constraint -out.add=_r
+
+#RESOURCE=yCat_51620184
+#Name: J/AJ/162/184
+#Title: APOGEE: Properties & radial velocities of binaries (Kounkel+, 2021)
+#INFO	ivoid=ivo://cds.vizier/j/aj/162/184	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/aj/162/184	    IVOID of underlying data collection
+#INFO	creator=Kounkel M.	    First author or institution
+#INFO	cites=bibcode:2021AJ....162..184K	    Article or Data origin sources
+#INFO	journal=AJ	    Journal name
+#INFO	original_date=2021	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AJ/162/184	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/be-52-5r	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-07-02	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_AJ_162_184_dr17samp:
+#Name: J/AJ/162/184/dr17samp
+#Title: systems from Table A1 (Table added by CDS)
+#Column	_r	(F5.3)	Distance from center (294.757705+46.831054)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	ID	(A18)	APOGEE identifier	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(F10.6)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F10.6)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	DR16	(I3)	Properties of this system from APOGEE DR16 data (link to Table 1)	[ucd=meta.number]
+#Column	nCCF	(I3)	Number of CCFs from APOGEE DR17 for this system (link to Table A1)	[ucd=meta.number]
+#Column	RV17	(A4)	Radial velocity curves from Table A1 data	[ucd=meta.ref.url]
+#Column	SimbadName	(A23)	Simbad column added by the CDS	[ucd=meta.id]

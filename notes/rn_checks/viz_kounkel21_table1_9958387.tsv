@@ -1,0 +1,74 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-09T15:30:05 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-09T15:30:05	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/AJ/162/184/table1&-c=294.7577052,%2B46.8310541&-c.rs=5&-out.all&-out.add=_r	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	MaxTuples=50000	
+#INFO	-c=294.757705+46.831054,rs=5.	
+#Constraint -out.add=_r
+
+#RESOURCE=yCat_51620184
+#Name: J/AJ/162/184
+#Title: APOGEE: Properties & radial velocities of binaries (Kounkel+, 2021)
+#INFO	ivoid=ivo://cds.vizier/j/aj/162/184	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/aj/162/184	    IVOID of underlying data collection
+#INFO	creator=Kounkel M.	    First author or institution
+#INFO	cites=bibcode:2021AJ....162..184K	    Article or Data origin sources
+#INFO	journal=AJ	    Journal name
+#INFO	original_date=2021	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AJ/162/184	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier/be-52-5r	    Dataset identifier that can be used for citation
+#INFO	publication_date=2026-07-02	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_AJ_162_184_table1:
+#Name: J/AJ/162/184/table1
+#Title: Properties of the identified SB2s and higher order multiples
+#Column	_r	(F5.3)	Distance from center (294.757705+46.831054)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	ID	(A18)	APOGEE identifier	[ucd=meta.id;meta.main]
+#Column	RAJ2000	(F10.6)	Right ascension (J2000)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(F10.6)	Declination (J2000)	[ucd=pos.eq.dec;meta.main]
+#Column	SBn	(I1)	[2/4] Number of deconvolved components for a source (1)	[ucd=meta.number]
+#Column	Nepoch	(I2)	[1/47] Number of epochs available for the source	[ucd=meta.number;time.epoch]
+#Column	DR17	(I3)	System information from APOGEE DR17 data (link to Table A1)	[ucd=meta.number]
+#Column	qW	(F8.3)	[-373.1/79.2]? Mass ratio from a Wilson plot	[ucd=phys.mass;arith.ratio]
+#Column	e_qW	(E10.3)	[0/65947.1]? qW uncertainty	[ucd=stat.error;phys.mass;arith.ratio]
+#Column	RVelW	(F9.3)	[-3748/291]? Barycenter radial velocity from a Wilson plot	[ucd=spect.dopplerVeloc]
+#Column	e_RVelW	(E10.3)	[-58300/2200]? RVelW uncertainty	[ucd=stat.error;spect.dopplerVeloc]
+#Column	Per	(F7.3)	[0.8/348]? Period (2)	[ucd=time.period]
+#Column	e_Per	(E10.3)	[3.1e-7/52]? Per uncertainty	[ucd=stat.error;time.period]
+#Column	T0	(F9.1)	[2.4e+6/2.5e+6]? Time of periastron passage (2)	[ucd=src.orbital.periastron;time.epoch]
+#Column	e_T0	(E10.3)	[8.8e-5/52]? T0 uncertainty	[ucd=stat.error;src.orbital.periastron;time.epoch]
+#Column	e	(E10.3)	[1.07e-5/0.92]? Eccentricity (2)	[ucd=src.orbital.eccentricity]
+#Column	e_e	(E10.3)	[9.5e-6/0.25]? e uncertainty	[ucd=stat.error;src.orbital.eccentricity]
+#Column	omega	(F7.3)	[-46.5/608]? Longitude of periastron (2)	[ucd=src.orbital.periastron]
+#Column	e_omega	(F7.3)	[0.01/271]? omega uncertainty	[ucd=stat.error;src.orbital.periastron]
+#Column	RVel	(F8.3)	[-117.2/243]? Barycenter radial velocity (2)	[ucd=spect.dopplerVeloc]
+#Column	e_RVel	(E10.3)	[3.6e-4/6.4]? RVel uncertainty	[ucd=stat.error;spect.dopplerVeloc]
+#Column	K1	(F7.3)	[7.1/173.1]? Semiamplitude of the velocity for component 1 (2)	[ucd=phys.veloc.orbital]
+#Column	e_K1	(E10.3)	[6.7e-4/71]? K1 uncertainty	[ucd=stat.error;phys.veloc.orbital]
+#Column	K2	(F7.3)	[10.8/169]? Semiamplitude of the velocity for component 2 (2)	[ucd=phys.veloc.orbital]
+#Column	e_K2	(E10.3)	[7.8e-4/40.1]? K2 uncertainty	[ucd=stat.error;phys.veloc.orbital]
+#Column	M1sin3i	(E10.3)	[2.7e-4/4.8]? Inclination-dependent mass of component 1 (2)	[ucd=phys.mass]
+#Column	e_M1sin3i	(E10.3)	[6.3e-6/5.3]? M1sin3i uncertainty	[ucd=stat.error;phys.mass]
+#Column	M2sin3i	(E10.3)	[1.5e-4/6.4]? Inclination-dependent mass of component 2 (2)	[ucd=phys.mass]
+#Column	e_M2sin3i	(E10.3)	[5.4e-6/5.5]? M2sin3i uncertainty	[ucd=stat.error;phys.mass]
+#Column	asini	(E10.3)	[220359/1.9e+8]? Inclination-dependent semi-major axis (2)	[ucd=phys.size.smajAxis]
+#Column	e_asini	(E10.3)	[46.6/4.6e+7]? asini uncertainty	[ucd=stat.error;phys.size.smajAxis]
+#Column	MaxdRV	(F7.3)	[18.3/407.6] Maximum observed separation in RV between the primary and the secondary in any epoch	[ucd=spect.dopplerVeloc;arith.diff]
+#Column	AmpRV1	(E10.3)	[0/354.4]? Observed amplitude of variation in radial velocity of component 1 across all of the available data	[ucd=src.var.amplitude;spect.dopplerVeloc]
+#Column	AmpRV2	(E10.3)	[0/387.5]? Observed amplitude of variation in radial velocity of component 2 across all of the available data	[ucd=src.var.amplitude;spect.dopplerVeloc]
+#Column	MaxT	(F8.3)	[0/2979]? Maximum temporal baseline	[ucd=time.interval]
+#Column	fLOS	(A5)	Line-of-sight coincidence flag (3)	[ucd=meta.code]
+#Column	fVar	(A3)	Flag for a variable light curve in TESS data (4)	[ucd=meta.code;src.var]
+#Column	PerTESS	(F7.3)	[0.22/172.1]? Period derived from TESS light curves for periodic variables	[ucd=time.period]
+#Column	RV16	(A4)	Radial velocity curves from Table 3 data	[ucd=meta.ref.url]
+#Column	SimbadName	(A23)	Simbad column added by the CDS	[ucd=meta.id]

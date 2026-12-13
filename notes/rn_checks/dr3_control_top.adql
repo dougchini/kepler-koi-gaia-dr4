@@ -1,0 +1,1 @@
+SELECT TOP 3 source_id, nss_solution_type, period FROM gaiadr3.nss_two_body_orbit WHERE period BETWEEN 400 AND 450
